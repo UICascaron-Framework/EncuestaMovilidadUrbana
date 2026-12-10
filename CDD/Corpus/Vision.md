@@ -1,6 +1,6 @@
 ---
 id: VIS
-version: 1
+version: 2
 gobierno: humano            # sólo cambia con una K3 decidida (I-6)
 tipo: explicacion
 aprobado:
@@ -9,7 +9,7 @@ rutas: []
 ---
 # Visión del producto
 
-> Sale del intake 1.2 de EncuestaMovilidadUrbana, firmado por el PO el 2026-12-09 (§5). Cada frase cita la sección del intake de la que sale. Falta la firma K3 de esta visión: la pregunta es [`CDD/Testimonios/09-preguntas.md`](../Testimonios/09-preguntas.md).
+> Sale del intake 1.2 de EncuestaMovilidadUrbana, firmado por el PO el 2026-12-09 (§5). Cada frase cita la sección del intake de la que sale. Falta la firma K3 de esta visión: la pregunta es [`CDD/Testimonios/10-Preguntas.md`](../Testimonios/10-Preguntas.md).
 
 ## Índice
 
@@ -62,7 +62,7 @@ El orden de las cuatro primeras sigue las metas del intake: el Product Goal prim
 
 | Fuente | Dónde | Versión |
 |---|---|---|
-| Intake (documento normalizado) | `PROMPTs/intake.md` de [`EncuestaMovilidadUrbana.Documentacion`](https://github.com/UICascaron-Framework/EncuestaMovilidadUrbana.Documentacion), privado | 1.2, aprobado por el PO el 2026-12-09, huella de firma `e70e74d99b41af78a42e1138df1aed4caed90bf1e6c33d3343642e886a92fb52`; testimonio en `PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/08-respuestas.md` del mismo repo |
+| Intake (documento normalizado) | [`CDD/Intake.md`](../Intake.md); su fase previa, en [`EncuestaMovilidadUrbana.Documentacion`](https://github.com/UICascaron-Framework/EncuestaMovilidadUrbana.Documentacion), privado | 1.2, aprobado por el PO el 2026-12-09, huella de firma `e70e74d99b41af78a42e1138df1aed4caed90bf1e6c33d3343642e886a92fb52`; testimonio en `PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/08-respuestas.md` del complementario. En `CDD/Intake.md` está la 1.3, la 1.2 migrada a IA.CDD 0.16.0 con lo privado en referencias, sin cambio de sentido (§15 del intake) |
 | Integrador, planteo y dictamen de la mesa | `PROMPTs/00-Fase-Previa/` del mismo repo | integrador 1.2, planteo 1.1, dictamen 1.1 |
 | Norma | IA.CDD | 0.15.8 (`0aca7c4`), fijada en [`CDD/CDD.lock.md`](../CDD.lock.md) |
 | Material de partida | La demo de [UICascaron](https://github.com/UICascaron-Framework/UICascaron), etiqueta `antes-del-corte` (`648ef6c`) | Inventario en [`ADR-0001`](Decisiones/ADR-0001-Reutilizacion-De-La-Demo.md) |

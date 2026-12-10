@@ -1,9 +1,12 @@
 ---
-cdd_version: 0.15.8         # primer «## X.Y.Z» del CHANGELOG de IA.CDD
-cdd_commit: 0aca7c4        # git -C <FW> rev-parse --short HEAD
+cdd_version: 0.16.0         # primer «## X.Y.Z» del CHANGELOG de IA.CDD
+cdd_commit: 84b99c6        # git -C <FW> rev-parse --short HEAD
 producto: EMU              # prefijo de las parcelas
 complementario: ../EncuestaMovilidadUrbana.Documentacion   # relativa al principal; vacío = hermano <Producto>.Documentacion
 inputs: versionados        # versionados | custodiados (INPUTs del dueño; cdd.py arraigo U8/U9)
+visibilidad: {principal: publico, complementario: privado}   # publico | privado (ADR-0041 §2.4), leída del remoto el 2026-12-10. Principal publico: hay EncuestaMovilidadUrbana.Private; el complementario se abre en la F5.1b, tras su revisión de privacidad (07 §11.8)
+siglas: [EMU, CAT, CON, ENT, EPI, HIS, REG]   # siglas propias para D3: el prefijo de las parcelas (PAR-EMU-NN) y los tipos de requisito de los nombres REQ-<tipo>-<Tema>.md
+terminos: ../EncuestaMovilidadUrbana.Private/Terminos-Privados.txt   # principal publico: lista de términos privados; la lee el gancho pre-push (cdd.py documental --pre-push)
 esqueleto: nuevo           # manda sobre el criterio de cdd.py esqueleto
 conocimientos:             # alias del catálogo, desnudo; «Alias@complementario» si vive en <COM>/Conocimiento/
   - Panel-Estructura
@@ -18,12 +21,12 @@ estilo: Estilo-Web         # alias del conocimiento de Clase estilo, si hay web 
 ajustes:                   # sólo suma | especializa; sustituye hace fallar «cdd.py ancla»
   -
 estructura:                # globs sin dominio que cualquier parcela puede tocar (la compuerta avisa)
-  - cdd/cdd.lock.md
+  - CDD/CDD.lock.md
   - '*.sln'
   - '**/*.csproj'
   - README.md
   - .gitignore
-  - .github/workflows/cdd.yml   # la CI copiada de CDD/Templates/ci/cdd.yml
+  - .github/workflows/cdd.yml   # la CI copiada de CDD/Templates/CI/cdd.yml (no se usa: DEC-002)
   - AGENTS.md
   - LICENSE
   - .github/workflows/compuerta.yml   # la compuerta de este repo (DEC-002)
