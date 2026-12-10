@@ -2,8 +2,8 @@
 
 Este producto se gobierna con **IA.CDD** (Desarrollo Guiado por Corpus).
 
-- Versión de la norma y conocimientos acoplados: `cdd/cdd.lock.md`.
-- Corpus: `cdd/corpus/`. Parcelas: `cdd/parcelas/`. Sprints: `cdd/sprints/`.
+- Versión de la norma y conocimientos acoplados: `CDD/CDD.lock.md`.
+- Corpus: `CDD/Corpus/`. Parcelas: `CDD/Parcelas/`. Sprints: `CDD/Sprints/`.
 - Documentación y prompts del PO: `EncuestaMovilidadUrbana.Documentacion` (privado).
 
 Para trabajar una parcela:

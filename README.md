@@ -10,7 +10,7 @@ Es una prueba de concepto chica a propósito: muestra, con el menor alcance posi
 
 **Fase Previa.** El producto se construye con IA.CDD.
 1. Los requisitos se escriben en el complementario `EncuestaMovilidadUrbana.Documentacion`, que es privado.
-2. El Arranque fija la norma y el corpus en `cdd/`.
+2. El Arranque fija la norma y el corpus en `CDD/`.
 3. El código entra por parcelas.
 
 ## Cómo usa UICascaron
