@@ -1,6 +1,6 @@
 # Ronda 09 · Firma de la visión de EncuestaMovilidadUrbana
 
-> Va en `cdd/testimonios/09-preguntas.md` del repo principal. Es la ronda de la K3 de la visión y del Product Goal (orquestador 01, paso 4), versión 1 de [`cdd/corpus/vision.md`](../corpus/vision.md). La contestás vos. Quien conduce copia tu respuesta, literal y fechada, en `cdd/testimonios/09-respuestas.md`, con la forma de la plantilla de respuestas de IA.CDD, y te la muestra antes de publicarla. No hay plazo ni opción por omisión: sin tu respuesta, la visión no queda firmada y no se abren parcelas.
+> Va en `CDD/Testimonios/09-preguntas.md` del repo principal. Es la ronda de la K3 de la visión y del Product Goal (orquestador 01, paso 4), versión 1 de [`CDD/Corpus/Vision.md`](../Corpus/Vision.md). La contestás vos. Quien conduce copia tu respuesta, literal y fechada, en `CDD/Testimonios/09-respuestas.md`, con la forma de la plantilla de respuestas de IA.CDD, y te la muestra antes de publicarla. No hay plazo ni opción por omisión: sin tu respuesta, la visión no queda firmada y no se abren parcelas.
 >
 > `fecha: 2026-12-10` · `persona: PO de EncuestaMovilidadUrbana` · `entrevistador: conductor del Arranque` · `ronda: 09` · `clase: K3`
 
