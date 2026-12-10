@@ -1,0 +1,37 @@
+---
+id: REQ-HIS-Envio-Automatico
+version: 1
+epica: REQ-EPI-Envio-Sin-Perdida
+gobierno: parcela
+tipo: referencia
+rutas: []
+---
+# REQ-HIS-Envio-Automatico
+
+## Índice
+
+1. [Enunciado](#1-enunciado)
+2. [Criterios](#2-criterios)
+3. [Trazas](#3-trazas)
+4. [Historial](#4-historial)
+
+## 1. Enunciado
+
+Cuando vuelve la señal, lo guardado sale solo al servidor; la app muestra siempre «Por enviar: N».
+
+## 2. Criterios
+
+- Dadas N encuestas guardadas sin señal, cuando vuelve la conexión, entonces salen sin que el encuestador haga nada y «Por enviar» baja a 0 cuando cada una queda confirmada, rechazada o con error (REQ-REG-Estado-De-Lo-No-Confirmado).
+- Dada cualquier pantalla de la app, cuando hay encuestas sin confirmar, entonces «Por enviar: N» está a la vista.
+
+## 3. Trazas
+
+- Sube de: REQ-EPI-Envio-Sin-Perdida.
+- Fuente: intake §4 («Señal y acceso»), §5; planteo D-9, D-10.
+- Implementado en: sin código todavía; entra por parcela.
+
+## 4. Historial
+
+| Versión | Parcela | Cambio |
+|---|---|---|
+| v1 | siembra | Alta |

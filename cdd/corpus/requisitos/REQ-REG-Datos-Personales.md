@@ -1,0 +1,36 @@
+---
+id: REQ-REG-Datos-Personales
+version: 1
+gobierno: parcela
+tipo: referencia
+rutas: []
+---
+# REQ-REG-Datos-Personales
+
+## Índice
+
+1. [Enunciado](#1-enunciado)
+2. [Criterios](#2-criterios)
+3. [Trazas](#3-trazas)
+4. [Historial](#4-historial)
+
+## 1. Enunciado
+
+El teléfono, el nombre y el DNI de la persona son opcionales y el correo no se pide. Sin consentimiento no se guarda ninguno. En el teléfono van cifrados con la criptografía de .NET y la clave en el Keystore; en el servidor, el teléfono y el DNI sólo como huella con clave y el nombre cifrado. Ninguno aparece en paneles ni resultados.
+
+## 2. Criterios
+
+- Dada una persona que da su teléfono, cuando la respuesta llega al servidor, entonces el servidor guarda sólo la huella con clave, nunca el número.
+- Dado un panel o un corte, cuando se muestra, entonces no aparece ningún teléfono, nombre ni DNI.
+
+## 3. Trazas
+
+- Sube de: REQ-HIS-Consentimiento.
+- Fuente: intake §4 («Persona encuestada»; supuestos de la huella y del cifrado), §8 («Cifrado local»).
+- Implementado en: sin código todavía; entra por parcela.
+
+## 4. Historial
+
+| Versión | Parcela | Cambio |
+|---|---|---|
+| v1 | siembra | Alta |

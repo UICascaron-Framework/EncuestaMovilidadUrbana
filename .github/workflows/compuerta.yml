@@ -1,0 +1,33 @@
+# Compuerta de los PR de EncuestaMovilidadUrbana.
+# Controla lo que no necesita la norma de IA.CDD, que es privada: las compuertas de CDD corren en local y su salida va
+# en el PR (cdd/corpus/decisiones/DEC.md, DEC-002).
+name: compuerta
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compuerta:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Ningún ProjectReference sale del repo
+        # El ejemplo consume UICascaron sólo como paquete con versión fija (plan de creación de UICascaron §6.1).
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          raiz = pathlib.Path('.').resolve()
+          malos = []
+          for p in raiz.rglob('*.*proj'):
+              texto = p.read_text(encoding='utf-8', errors='replace')
+              for inc in re.findall(r'<ProjectReference\s+[^>]*Include="([^"]+)"', texto):
+                  destino = (p.parent / inc.replace('\\', '/')).resolve()
+                  if raiz != destino and raiz not in destino.parents:
+                      malos.append('%s -> %s' % (p.relative_to(raiz), inc))
+          for m in malos:
+              print('sale del repo: ' + m)
+          print('%d ProjectReference fuera del repo' % len(malos))
+          sys.exit(1 if malos else 0)
+          PY

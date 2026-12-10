@@ -1,0 +1,36 @@
+---
+id: REQ-HIS-Forzar-Sincronizacion
+version: 1
+epica: REQ-EPI-Envio-Sin-Perdida
+gobierno: parcela
+tipo: referencia
+rutas: []
+---
+# REQ-HIS-Forzar-Sincronizacion
+
+## Índice
+
+1. [Enunciado](#1-enunciado)
+2. [Criterios](#2-criterios)
+3. [Trazas](#3-trazas)
+4. [Historial](#4-historial)
+
+## 1. Enunciado
+
+El encuestador puede forzar la sincronización con un botón.
+
+## 2. Criterios
+
+- Dado un teléfono con señal y encuestas por enviar, cuando el encuestador toca el botón, entonces el envío empieza en ese momento.
+
+## 3. Trazas
+
+- Sube de: REQ-EPI-Envio-Sin-Perdida.
+- Fuente: intake §4 («Señal y acceso»), §6 («Riesgo aceptado»).
+- Implementado en: sin código todavía; entra por parcela.
+
+## 4. Historial
+
+| Versión | Parcela | Cambio |
+|---|---|---|
+| v1 | siembra | Alta |
