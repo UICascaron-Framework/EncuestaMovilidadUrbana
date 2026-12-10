@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | versión | 1.3 |
-| estado | borrador |
+| estado | aprobado |
 | fecha | 2026-12-10 |
 | framework de destino | IA.CDD 0.16.0 (`84b99c6`) |
 
@@ -207,7 +207,9 @@ Diferida: la firma K3 de esta versión va en la ronda 10 del principal, `CDD/Tes
 
 ## 14. Aprobación
 
-Pendiente: la firma K3 de la versión 1.3 (§11). La 1.2 la firmó el PO de EncuestaMovilidadUrbana el 2026-12-09, con huella `e70e74d99b41af78a42e1138df1aed4caed90bf1e6c33d3343642e886a92fb52` y testimonio en `PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/08-respuestas.md` del complementario.
+`aprobado: mesa devolucion-0001 2026-12-10 versión: 1.3 sha256: 9c1bb298f786550f5933dc8350719c97150ea944bc0d8b0804a8c637a84dd49a delegacion: PROMPTs/00-Fase-Previa/03-Normalizado/10-Respuestas.md`
+
+La 1.2 la firmó el PO de EncuestaMovilidadUrbana el 2026-12-09, con huella `e70e74d99b41af78a42e1138df1aed4caed90bf1e6c33d3343642e886a92fb52` y testimonio en `PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/08-respuestas.md` del complementario.
 
 ## 15. Control de cambios
 

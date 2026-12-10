@@ -3,7 +3,7 @@ id: VIS
 version: 2
 gobierno: humano            # sólo cambia con una K3 decidida (I-6)
 tipo: explicacion
-aprobado:
+aprobado: "mesa devolucion-0001 2026-12-10 versión: 2 sha256: 9afffa210340ffb2eab8ac5c1ee08d28ea431bf1b2bd33d0fff19fc6f44eda8e delegacion: CDD/Testimonios/10-Respuestas.md"
 procedencia: humano
 rutas: []
 ---
