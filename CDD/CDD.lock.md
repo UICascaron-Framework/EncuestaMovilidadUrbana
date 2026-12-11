@@ -4,7 +4,7 @@ cdd_commit: 84b99c6        # git -C <FW> rev-parse --short HEAD
 producto: EMU              # prefijo de las parcelas
 complementario: ../EncuestaMovilidadUrbana.Documentacion   # relativa al principal; vacío = hermano <Producto>.Documentacion
 inputs: versionados        # versionados | custodiados (INPUTs del dueño; cdd.py arraigo U8/U9)
-visibilidad: {principal: publico, complementario: privado}   # publico | privado (ADR-0041 §2.4), leída del remoto el 2026-12-10. Principal publico: hay EncuestaMovilidadUrbana.Private; el complementario se abre en la F5.1b, tras su revisión de privacidad (07 §11.8)
+visibilidad: {principal: publico, complementario: publico}   # publico | privado (ADR-0041 §2.4), leída del remoto el 2026-12-11. Principal publico: hay EncuestaMovilidadUrbana.Private. El complementario es público desde el 2026-12-11 (F5.1c, opción C del PO: un solo commit; el historial anterior quedó archivado y privado)
 siglas: [EMU, CAT, CON, ENT, EPI, HIS, REG]   # siglas propias para D3: el prefijo de las parcelas (PAR-EMU-NN) y los tipos de requisito de los nombres REQ-<tipo>-<Tema>.md
 terminos: ../EncuestaMovilidadUrbana.Private/Terminos-Privados.txt   # principal publico: lista de términos privados; la lee el gancho pre-push (cdd.py documental --pre-push)
 esqueleto: nuevo           # manda sobre el criterio de cdd.py esqueleto
