@@ -1,6 +1,6 @@
 ---
 id: ADR-0002
-version: 1
+version: 2
 gobierno: humano             # material: humano; aditiva y reversible: parcela
 estado: propuesto            # K2: lo aprueba el PO en lote en la primera Review
 rutas: []
@@ -31,6 +31,8 @@ En la demo, la unicidad ya comparaba nombre y provincia (`LocalidadRules.cs:28-3
 Opción 1, propuesta por el conductor del Arranque (K2: esquema). La juzgó la mesa del Arranque el 2026-12-10, con revisor, mesa y refutador: la acepta con el esquema de abajo, ya aplicado. La aprueba el PO en lote, en la primera Review.
 
 **Esquema.** El valor de `localidad` en los valores de la respuesta lleva el nombre y la provincia en un solo valor de la opción, sin tocar el contrato del cascarón ni el esquema de definiciones. El servidor los guarda en dos columnas. El formato exacto del valor lo fija la parcela que lo implementa, con una prueba que lo lea de vuelta.
+
+**Observación del PO para la primera Review** (2026-12-10). Las localidades se distinguen normalmente por su código postal: cada una tiene el suyo. Por ejemplo, Paraná, Entre Ríos, tiene el 3100, y Huanguelén, Buenos Aires, el 7545 ([Wikipedia](https://en.wikipedia.org/wiki/Huanguel%C3%A9n), [codigo-postal.co](https://codigo-postal.co/en-us/argentina/buenos-aires/huanguelen/)). Antes de la Review, la mesa verifica si el código postal alcanza solo o si la localidad se identifica con el nombre, la provincia y el código postal, porque localidades chicas pueden compartir el mismo código de cuatro dígitos. Sumar el código postal cambia el esquema de arriba: si la mesa lo propone, este ADR sube de versión con el resultado y va así al lote.
 
 ## 4. Consecuencias
 

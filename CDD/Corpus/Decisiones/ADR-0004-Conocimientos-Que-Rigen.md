@@ -1,8 +1,8 @@
 ---
 id: ADR-0004
-version: 1
+version: 2
 gobierno: humano             # material: humano; aditiva y reversible: parcela
-estado: propuesto            # K1: la juzgó la mesa del Arranque; el PO puede vetarla
+estado: aceptado             # K1: la juzgó la mesa del Arranque; el PO no la objetó (devolución 0002, 2026-12-10 16:23)
 rutas: []
 ---
 # ADR-0004 · Conocimientos que rigen
@@ -25,7 +25,7 @@ El intake dice que el estilo de los paneles está en los conocimientos de la cas
 
 ## 3. Decisión
 
-Opción 1, propuesta por el conductor del Arranque (K1). La juzgó la mesa del Arranque el 2026-12-10, con revisor, mesa y refutador: pidió citar literal cada condición y evaluarla por partes, ya aplicado. El PO puede vetarla.
+Opción 1, propuesta por el conductor del Arranque (K1). La juzgó la mesa del Arranque el 2026-12-10, con revisor, mesa y refutador: pidió citar literal cada condición y evaluarla por partes, ya aplicado. El PO no la objetó (devolución 0002, 2026-12-10 16:23): queda aceptada.
 
 Las versiones son de IA.CDD `0aca7c4` y de IA.Knowledge.Base `9dbc42f`.
 
