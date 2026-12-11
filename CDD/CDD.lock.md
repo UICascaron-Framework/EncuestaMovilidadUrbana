@@ -15,6 +15,9 @@ consulta:                  # de IA.Knowledge.Base, seguidos sin importarlos: «A
   - Template-HTML-Sistema-De-Diseno-V2@IA.Knowledge.Base 3.2 9dbc42f
   - Template-HTML-Panel-De-Control@IA.Knowledge.Base 4.0 9dbc42f
   - Template-HTML-Panel-De-Control-Recorridos@IA.Knowledge.Base 3.1 9dbc42f
+  - Template-Blazor-Interactive-Server-SDD-Default@IA.Knowledge.Base 2.0 9dbc42f
+  - Template-Blazor-Interactive-Server-Sistema-De-Diseno-V2@IA.Knowledge.Base 3.0 9dbc42f
+  - Template-Blazor-Interactive-Server-Panel-De-Control@IA.Knowledge.Base 4.0 9dbc42f
   - Juicio-De-Interfaces-En-Navegador-Real@IA.Knowledge.Base 1.0 9dbc42f
   - Red-Movil-Problematica@IA.Knowledge.Base 2.0 9dbc42f
 estilo: Estilo-Web         # alias del conocimiento de Clase estilo, si hay web o maqueta

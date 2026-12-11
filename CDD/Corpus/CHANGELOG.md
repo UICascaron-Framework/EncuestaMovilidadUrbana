@@ -2,6 +2,10 @@
 
 > Una entrada por parcela cerrada. La compuerta `cdd.py cierre` exige que el PR la agregue y que nombre la parcela.
 
+## 2026-12-11
+
+- conocimientos de los paneles (plan de creación de UICascaron 1.6, §6.8) · ADR-0004 suma a `consulta:` `Template-Blazor-Interactive-Server-SDD-Default` (sólo como padre) y los dos `Template-Blazor-*` que el plan cita para los paneles, con su condición literal evaluada por partes: rigen sólo si se cumplen todas (render Interactive Server, un solo proyecto con su servidor, bibliotecas de componentes compartidos y la hoja V2); se declara el choque entre el recorte del plan y su «Mapa de carga»; la juzgó un auditor y queda en `propuesto` hasta la K3 del PO (I-6), con el lote de la primera Review · lock: tres alias más en `consulta:` · ids: ADR-0004 v2 → v3; ningún REQ cambia.
+
 ## 2026-12-10
 
 - siembra · alta de la visión v1 (sin firma K3 todavía), 54 requisitos v1 (8 épicas, 14 historias, 5 entidades, 4 catálogos, 20 reglas y 3 contratos), ADR-0001 a ADR-0005 y DEC-001 a DEC-006, desde el intake 1.2.
