@@ -1,6 +1,6 @@
 ---
 id: ADR-0005
-version: 1
+version: 2
 gobierno: humano             # material: humano; aditiva y reversible: parcela
 estado: propuesto            # K2: lo aprueba el PO en lote en la primera Review
 rutas: []
@@ -26,6 +26,8 @@ El panel de control tiene ingreso por cuenta (intake §3). La mesa de la Fase Pr
 ## 3. Decisión
 
 Opción 1, propuesta por el conductor del Arranque (K2: dependencia y contrato). La pidió la mesa del Arranque el 2026-12-10, al revisar la siembra. Cumple el conocimiento que rige sin excepción y es lo que pide el plan. La aprueba el PO en lote, en la primera Review.
+
+**Observación del PO para la primera Review** (2026-12-10). El panel tiene su URL y un ingreso propio y sencillo, con usuario y contraseña, parecido al de un panel de gestión anterior. No usa Keycloak. Coincide con la opción 1.
 
 ## 4. Consecuencias
 
