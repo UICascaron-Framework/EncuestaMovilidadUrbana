@@ -1,6 +1,6 @@
 ---
 id: REQ-ENT-Encuestador
-version: 1
+version: 2
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -16,7 +16,7 @@ rutas: []
 
 ## 1. Enunciado
 
-Un encuestador es una cuenta del emisor de cuentas, con estado activo, inhabilitado o dado de baja.
+Un encuestador es una cuenta del servidor (ingreso por la API, intake 1.4 §4), con estado activo, inhabilitado o dado de baja. Versión 2: hasta el intake 1.3 era una cuenta del emisor Keycloak.
 
 ## 2. Criterios
 

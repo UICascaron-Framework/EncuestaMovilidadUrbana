@@ -2,6 +2,10 @@
 
 > Una entrada por parcela cerrada. La compuerta `cdd.py cierre` exige que el PR la agregue y que nombre la parcela.
 
+## 2026-12-18
+
+- decisión del PO (ronda 11, 2026-12-12 17:15) · intake 1.4 y visión v3 sin Keycloak: el encuestador ingresa con usuario y clave contra la API del servidor, la app se desbloquea con la seguridad del teléfono y OIDC con un emisor externo queda sólo teórico (piezas B y A de la ADR-0002 de UICascaron). Ajustan ADR-0003 v2, ADR-0001 v2 (`infra/keycloak` no pasa), ADR-0005 v3 (nota a la opción 2) y las trazas de REQ-REG-Sesion-Sin-Senal. Testimonio en `CDD/Testimonios/11-*`. Firma de la mesa devolucion-0011 con esa delegación y auditor K1. Fuera de parcela.
+
 ## 2026-12-11
 
 - conocimientos de los paneles (plan de creación de UICascaron 1.6, §6.8) · ADR-0004 suma a `consulta:` `Template-Blazor-Interactive-Server-SDD-Default` (sólo como padre) y los dos `Template-Blazor-*` que el plan cita para los paneles, con su condición literal evaluada por partes: rigen sólo si se cumplen todas (render Interactive Server, un solo proyecto con su servidor, bibliotecas de componentes compartidos y la hoja V2); se declara el choque entre el recorte del plan y su «Mapa de carga»; la juzgó un auditor y queda en `propuesto` hasta la K3 del PO (I-6), con el lote de la primera Review · lock: tres alias más en `consulta:` · ids: ADR-0004 v2 → v3; ningún REQ cambia.

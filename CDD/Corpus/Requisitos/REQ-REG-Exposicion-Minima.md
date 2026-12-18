@@ -1,6 +1,6 @@
 ---
 id: REQ-REG-Exposicion-Minima
-version: 1
+version: 2
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -16,7 +16,7 @@ rutas: []
 
 ## 1. Enunciado
 
-En internet se expone lo mínimo: una sola dirección con rutas, la consola del emisor de cuentas sin publicar, bloqueo por intentos y datos simulados con aviso visible.
+En internet se expone lo mínimo: una sola dirección con rutas, ninguna consola de administración publicada (versión 2: hasta el intake 1.3 era la del emisor Keycloak), bloqueo por intentos y datos simulados con aviso visible.
 
 ## 2. Criterios
 
