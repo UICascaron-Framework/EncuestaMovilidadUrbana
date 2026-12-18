@@ -2,7 +2,9 @@
 id: ADR-0004
 version: 3
 gobierno: humano             # material: humano; aditiva y reversible: parcela
-estado: propuesto            # v2 aceptada (K1 de la mesa del Arranque; el PO no la objetó, devolución 0002, 2026-12-10 16:23); la v3 la juzgó un auditor (2026-12-11) y espera la K3 del PO (I-6)
+estado: aceptado             # v2 aceptada (K1 de la mesa del Arranque; el PO no la objetó, devolución 0002, 2026-12-10 16:23); la v3 la juzgó un auditor (2026-12-11) y la aprobó el PO (K3, I-6, 2026-12-12; ronda 12)
+decisiones:
+  - {id: D1, tema: K3 del PO sobre la versión 3 (I-6), clase: K3, sobre: ADR-0004, decide: PO de EncuestaMovilidadUrbana 2026-12-12 aprobada}
 rutas: []
 ---
 # ADR-0004 · Conocimientos que rigen
@@ -27,7 +29,7 @@ El intake dice que el estilo de los paneles está en los conocimientos de la cas
 
 Opción 1, propuesta por el conductor del Arranque (K1). La juzgó la mesa del Arranque el 2026-12-10, con revisor, mesa y refutador: pidió citar literal cada condición y evaluarla por partes, ya aplicado. El PO no la objetó (devolución 0002, 2026-12-10 16:23): queda aceptada.
 
-**Versión 3 (2026-12-11).** Suma a `consulta:` el padre de Blazor y los dos `Template-Blazor-*` que el plan cita para los paneles: desde la 1.6, el plan cita el padre (§6.8). El plan lo decidió con aviso y vencimiento (2026-12-11 10:00), sin objeción. Es aditiva y reversible, dentro de lo aprobado. La juzgó un auditor distinto del productor; su informe, con las citas, va en el PR que la sube. Como este ADR es de `gobierno: humano`, la v3 cambia sólo con una K3 del PO sobre ADR-0004 (I-6): queda en `propuesto` hasta entonces, y va con el lote de la primera Review. Hasta esa decisión rige lo que la v2 aceptó.
+**Versión 3 (2026-12-11).** Suma a `consulta:` el padre de Blazor y los dos `Template-Blazor-*` que el plan cita para los paneles: desde la 1.6, el plan cita el padre (§6.8). El plan lo decidió con aviso y vencimiento (2026-12-11 10:00), sin objeción. Es aditiva y reversible, dentro de lo aprobado. La juzgó un auditor distinto del productor; su informe, con las citas, va en el PR que la sube. Como este ADR es de `gobierno: humano`, la v3 cambia sólo con una K3 del PO sobre ADR-0004 (I-6): queda en `propuesto` hasta entonces, y va con el lote de la primera Review. Hasta esa decisión rige lo que la v2 aceptó. **La K3 del PO está dada:** el 2026-12-12 a las 17:21 aprobó la versión 3 («de mi parte ambos estan aprobados»; testimonio en [`CDD/Testimonios/12-Respuestas.md`](../../Testimonios/12-Respuestas.md), original literal en `REF-0018`, sha256 `789f0d11c8e38871e29536cd70fc7c0bc66cf6568a0cb0112706140c02ccc0f9`).
 
 Las versiones son de IA.CDD `0aca7c4` y de IA.Knowledge.Base `9dbc42f`.
 

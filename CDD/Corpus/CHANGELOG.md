@@ -4,6 +4,7 @@
 
 ## 2026-12-18
 
+- K3 del PO (ronda 12, 2026-12-12 17:21) · ADR-0004 v3 pasa a `aceptado`, con la decisión K3 «sobre ADR-0004» en su encabezado y el párrafo de la v3 que la da por dada. Testimonio en `CDD/Testimonios/12-*`, con el original literal en el repositorio privado (`REF-0018`). Fuera de parcela.
 - decisión del PO (ronda 11, 2026-12-12 17:15) · intake 1.4 y visión v3 sin Keycloak: el encuestador ingresa con usuario y clave contra la API del servidor, la app se desbloquea con la seguridad del teléfono y OIDC con un emisor externo queda sólo teórico (piezas B y A de la ADR-0002 de UICascaron). Ajustan ADR-0003 v2, ADR-0001 v2 (`infra/keycloak` no pasa), ADR-0005 v3 (nota a la opción 2) y las trazas de REQ-REG-Sesion-Sin-Senal. Testimonio en `CDD/Testimonios/11-*`. Firma de la mesa devolucion-0011 con esa delegación y auditor K1. Fuera de parcela.
 
 ## 2026-12-11
