@@ -60,7 +60,7 @@
 
 ## 4. Producto imaginado
 
-- **Piezas.** App de encuestas, panel de control, panel público y servidor (F1:76). El encuestador ingresa con usuario y clave contra la API del servidor, y la app se desbloquea con la seguridad del teléfono. OIDC con un emisor externo queda sólo como teoría: el ejemplo no trae un emisor de cuentas propio (T11:11).
+- **Piezas.** App de encuestas, panel de control, panel público y servidor (F1:76). El encuestador ingresa con usuario y clave contra la API del servidor, y la app se desbloquea con la seguridad del teléfono. OIDC con un emisor externo queda sólo como teoría: el ejemplo no trae un servidor de identidad aparte (T11:11).
 - **Dónde corre.** Las cuatro piezas web, en la dirección REF-0001, por túnel de REF-0002 (R05:20, DT:175).
 - **Persona encuestada.** El teléfono, el nombre y el DNI son opcionales, y el correo no se pide. El teléfono va con la pregunta filtro y el control de repetidos para quien lo da. El consentimiento es obligatorio, y la pantalla dice para qué se usa cada dato (R07:80, R07:62, R07:65, R07:126; W6 arts. 5 y 6). Referencias:
   - el teléfono se pide opcional, explicando para qué se usa (W4);
@@ -133,7 +133,7 @@ Raíz: `PROMPTs/` del complementario, `EncuestaMovilidadUrbana.Documentacion`. E
 | W6 | Ley 25.326, texto actualizado (arts. 4, 5, 6, 9 y 28): https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm |
 | W7 | Ley 17.622, texto actualizado (art. 10, secreto estadístico; práctica de referencia, no obligación para esta PoC): https://servicios.infoleg.gob.ar/infolegInternet/anexos/20000-24999/24962/texact.htm |
 | F10:n | `REF-0005` (sólo su tabla de decisiones del PO) |
-| T11:n | `CDD/Testimonios/11-Respuestas.md` del principal, no del complementario (PO, 2026-12-12, ronda 11, con su original) |
+| T11:n | `00-Fase-Previa/03-Normalizado/11-Respuestas.md` (PO, 2026-12-12, ronda 11, con su original; copia en `CDD/Testimonios/` del principal) |
 
 ## 8. Tecnología
 
@@ -208,9 +208,9 @@ Diferida: la firma K3 de esta versión va en la ronda 10 del principal, `CDD/Tes
 
 ## 14. Aprobación
 
-`aprobado: mesa devolucion-0011 2026-12-18 versión: 1.4 sha256: d83709ec77110bd14868e857f8e74c4991cdbc22b69709b1dd19aa2e0077dcc1 delegacion: CDD/Testimonios/11-Respuestas.md`
+`aprobado: mesa devolucion-0011 2026-12-18 versión: 1.4 sha256: 47510f7c574b7cf4ed7ce4e17847247f73d4e6e8ff638ef4dc1fd6dc9ab3bb80 delegacion: PROMPTs/00-Fase-Previa/03-Normalizado/11-Respuestas.md`
 
-La 1.4 sale de la respuesta del PO de la ronda 11 («hay que corregir eso», T11:11): la mesa firma por esa delegación, con un auditor K1 que comprobó que el cambio dice sólo lo que el PO decidió. La 1.3 la firmó la mesa devolucion-0001 el 2026-12-10, con huella `9c1bb298f786550f5933dc8350719c97150ea944bc0d8b0804a8c637a84dd49a` y la delegación de la ronda 10 (`PROMPTs/00-Fase-Previa/03-Normalizado/10-Respuestas.md`).
+La 1.4 sale de la respuesta del PO de la ronda 11 («hay que corregir eso», T11:11): la mesa firma por esa delegación, con la condición de que un auditor K1 distinto de quien redactó compruebe que el cambio dice sólo lo que el PO decidió (su veredicto va en el PR). La 1.3 la firmó la mesa devolucion-0001 el 2026-12-10, con huella `9c1bb298f786550f5933dc8350719c97150ea944bc0d8b0804a8c637a84dd49a` y la delegación de la ronda 10 (`PROMPTs/00-Fase-Previa/03-Normalizado/10-Respuestas.md`).
 
 La 1.2 la firmó el PO de EncuestaMovilidadUrbana el 2026-12-09, con huella `e70e74d99b41af78a42e1138df1aed4caed90bf1e6c33d3343642e886a92fb52` y testimonio en `PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/08-respuestas.md` del complementario.
 
