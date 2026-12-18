@@ -26,8 +26,8 @@ Sólo el ingreso pide señal. La sesión dura 180 días sin uso, como criterio d
 ## 3. Trazas
 
 - Sube de: REQ-HIS-Primer-Ingreso.
-- Fuente: intake §4 («Señal y acceso»), §8 («Emisor de cuentas»); INT §5 («Ingreso y señal»).
-- Material de partida, en UICascaron @ antes-del-corte (648ef6c) (ADR-0001): `Demo/infra/keycloak/realm-fc-demo.json:11` (la demo vence a los 30 minutos sin uso; acá son 180 días).
+- Fuente: intake §4 («Señal y acceso»), §8 («Ingreso y desbloqueo»; hasta la 1.3, «Emisor de cuentas»); INT §5 («Ingreso y señal»).
+- Material de partida: el ingreso `Api` y el desbloqueo `Sistema` de UICascaron 0.3.0 (ADR-0002, piezas B y A). Hasta el intake 1.3 era el realm de Keycloak de la demo @ antes-del-corte (648ef6c), que salió por la ronda 11.
 - Implementado en: sin código todavía; entra por parcela.
 
 ## 4. Historial

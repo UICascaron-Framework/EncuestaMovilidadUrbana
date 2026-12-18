@@ -1,6 +1,6 @@
 ---
 id: ADR-0003
-version: 1
+version: 2
 gobierno: humano             # material: humano; aditiva y reversible: parcela
 estado: aceptado
 rutas: []
@@ -32,12 +32,12 @@ K3 del PO, con la firma del intake 1.2 del 2026-12-09.
 | Panel de control | .NET 10 con Blazor, con cuenta | intake §8 |
 | Panel público | .NET 10 con Blazor, estático y sin sesión | intake §8 |
 | Servidor y base | .NET 10 con SQLite | intake §8 |
-| Emisor de cuentas | Keycloak, con `offline_access` (180 días sin uso, como criterio de la demo) | intake §8 |
+| Ingreso y desbloqueo | Usuario y clave contra la API del servidor (pieza B de la ADR-0002 de UICascaron), con renovación de 180 días sin uso como criterio de la demo; desbloqueo obligatorio con la seguridad del teléfono (pieza A); OIDC con un emisor externo, sólo teórico. Versión 2: antes decía Keycloak, que salió por la ronda 11 | intake §4, §8 |
 | Despliegue | Docker, en un host sin KVM, detrás de un túnel, con una sola dirección con rutas | intake §4, §8 |
 | Cifrado local | La criptografía de .NET, con la clave en el Keystore, sólo para los datos personales | intake §8 |
 | Costo | Sin gasto mensual nuevo; túneles existentes | intake §8 |
 
-Antes de construir se verifican Keycloak 26.7.5, el algoritmo de cifrado en el emulador y el certificado y el ruteo del túnel (INT §9, R-8).
+Antes de construir se verifican el algoritmo de cifrado en el emulador y el certificado y el ruteo del túnel (INT §9, R-8). Keycloak ya no se verifica: salió en la versión 2.
 
 ## 4. Consecuencias
 

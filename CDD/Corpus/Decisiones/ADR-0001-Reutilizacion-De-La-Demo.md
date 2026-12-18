@@ -1,6 +1,6 @@
 ---
 id: ADR-0001
-version: 1
+version: 2
 gobierno: humano             # material: humano; aditiva y reversible: parcela
 estado: propuesto            # K2: lo aprueba el PO en lote en la primera Review
 rutas: []
@@ -43,7 +43,7 @@ Opción 1, propuesta por el conductor del Arranque (K2: dependencia y esquema). 
 - Cada pieza del inventario (§5) entra por la parcela del requisito que la recibe, y la parcela cita la ruta y el commit de origen.
 - Lo que el intake cambia se cambia en esa parcela, con la prueba que falla antes y pasa después.
 - `Session` y el `SessionId` de `Localidad` y `RespuestaDeEncuesta` no pasan: la demo guardaba los datos por sesión del dispositivo, y acá las localidades son de la coordinación y la sesión es del emisor de cuentas.
-- `infra/keycloak` pasa, porque el intake eligió Keycloak (intake §8). El realm se rehace con el `offline_access` de 180 días. No pasan las cuentas, las claves ni los certificados de la demo. El par propio del ejemplo (plan §5.3) es el de firma del contenido, y la CA de demostración queda sólo para el emulador local.
+- `infra/keycloak` **no pasa** (actualizado el 2026-12-18): el intake 1.4 saca Keycloak por la ronda 11, y el ingreso es con usuario y clave contra la API del servidor. La propia UICascaron lo sacó de su demo en la versión 0.2.0. Antes decía que pasaba con un realm propio de 180 días.
 - `semilla/` no pasa, aunque el plan la nombra como material (§5.3). Es un binario de la demo, firmado con su clave: el índice y el paquete los genera la compilación del ejemplo y los firma su par propio, y la v1 entra por la fila de las definiciones.
 - Dos cambios son propuestas K1 de la mesa, que confirma la parcela: `minutos` dice «por día» desde la v1; y el nombre sale de la definición y pasa, opcional y cifrado, al paso de consentimiento.
 - `DefinicionValidator` y el motor de definiciones son del framework, y se consumen como paquete.
@@ -80,6 +80,6 @@ Todo en UICascaron, etiqueta `antes-del-corte` (`648ef6c`).
 | Recorrido de la app | `Demo/src/UICascaron.Content/Testing/recorrido.mjs`, tramos de la encuesta y de las localidades | — | REQ-HIS-Tomar-Encuesta | Las localidades salen del recorrido de la app: van al del panel (REQ-HIS-Localidades) |
 | Esquema y versiones del cuestionario | `Demo/definiciones/encuesta-movilidad/esquema.json`, `Demo/definiciones/encuesta-movilidad/v1.json`, `Demo/definiciones/encuesta-movilidad/v2.json` | 1-108, 1-167, 1-178 | REQ-CON-Definicion-Del-Cuestionario, REQ-ENT-Edicion | Edición propia: el nombre sale de la definición; `minutos` dice por día desde la v1; la pregunta `comentario` de la v2 no pasa. La v2 del ejemplo trae una opción nueva en una pregunta existente, que es la frontera de DT §2.1.5 (opción de la v2 con base N-1) |
 | Semilla | `Demo/semilla/definiciones/encuesta-movilidad/v1.json`, `Demo/semilla/indice.json`, `Demo/semilla/indice.json.sig`, `Demo/semilla/paquetes/contenido-1.0.0.zip` | — | — | No pasa (§3): `indice.json.sig` es la firma con la clave de la demo; el índice y el paquete los genera la compilación del ejemplo |
-| Emisor de cuentas | `Demo/infra/keycloak/keycloak.sh`, `Demo/infra/keycloak/realm-fc-demo.json` | 1-202, 1-88 | REQ-REG-Sesion-Sin-Senal, REQ-HIS-Encuestadores, REQ-ENT-Encuestador | Realm propio, sin los usuarios de la demo (56-87) y con registro cerrado; las altas, por la API de administración con clave provisoria; `offline_access` de 180 días sin uso y sin máximo absoluto; en el despliegue, modo `start` con base persistente y el ingreso por contraseña directa apagado, y el ensayo con clave sólo en local; el script sin dirección por defecto ni nombres de máquinas |
+| Emisor de cuentas | — (no pasa: el intake 1.4 saca Keycloak; el ingreso es por la API del servidor, con el receptor de UICascaron como referencia didáctica) | — | REQ-REG-Sesion-Sin-Senal, REQ-HIS-Encuestadores, REQ-ENT-Encuestador | Actualizado el 2026-12-18 (ronda 11) |
 | Pruebas de reglas y casos de uso | `Demo/tests/UICascaron.Core.Tests/ReglasTests.cs`, `Demo/tests/UICascaron.Core.Tests/EncuestaServiceTests.cs`, `Demo/tests/UICascaron.Core.Tests/LocalidadServiceTests.cs`, `Demo/tests/UICascaron.Core.Tests/TestEnvironment.cs` | 1-58, 1-116, 1-102, — | Las parcelas de las reglas y de las historias que prueban | Sin las del nombre obligatorio |
 | Pruebas de definiciones | `Demo/tests/UICascaron.Core.Tests/DefinicionTests.cs` (las dos que salieron en el corte 5/8), `Demo/tests/UICascaron.Gate.Tests/Definiciones/` | — | REQ-CON-Definicion-Del-Cuestionario | Las dos de `DefinicionTests`, adaptadas al nombre fuera de la definición. `Gate.Tests/Definiciones/` no se copia: la evolución de definiciones llega como librería con el pedido F1 al framework (DT §4) y queda como dependencia pendiente; de esa carpeta sólo se toma la v1 como caso de prueba |

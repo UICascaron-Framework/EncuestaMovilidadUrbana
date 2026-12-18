@@ -1,6 +1,6 @@
 ---
 id: ADR-0005
-version: 2
+version: 3
 gobierno: humano             # material: humano; aditiva y reversible: parcela
 estado: propuesto            # K2: lo aprueba el PO en lote en la primera Review
 rutas: []
@@ -21,7 +21,7 @@ El panel de control tiene ingreso por cuenta (intake §3). La mesa de la Fase Pr
 ## 2. Opciones
 
 1. **Una tabla de cuentas propia del panel** (reversible: el panel puede pasar después al emisor). Cumple `Panel-Estructura`. Los encuestadores se siguen administrando por la API de administración del emisor, por la red interna, como fijó la mesa.
-2. **El panel ingresa con Keycloak,** igual que la app. Una sola fuente de cuentas, pero contradice `Panel-Estructura` §1, y por eso lleva su ficha `Knowledge-Excepcion-A-Un-Conocimiento` (orquestador 01, paso 8).
+2. **El panel ingresa con Keycloak,** igual que la app. Una sola fuente de cuentas, pero contradice `Panel-Estructura` §1, y por eso lleva su ficha `Knowledge-Excepcion-A-Un-Conocimiento` (orquestador 01, paso 8). *(2026-12-18: esta opción ya no existe; el intake 1.4 saca Keycloak también de la app, ronda 11.)*
 
 ## 3. Decisión
 

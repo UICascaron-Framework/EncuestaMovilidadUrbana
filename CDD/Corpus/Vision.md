@@ -1,15 +1,15 @@
 ---
 id: VIS
-version: 2
+version: 3
 gobierno: humano            # sólo cambia con una K3 decidida (I-6)
 tipo: explicacion
-aprobado: "mesa devolucion-0001 2026-12-10 versión: 2 sha256: 9afffa210340ffb2eab8ac5c1ee08d28ea431bf1b2bd33d0fff19fc6f44eda8e delegacion: CDD/Testimonios/10-Respuestas.md"
+aprobado: "mesa devolucion-0011 2026-12-18 versión: 3 sha256: 656269d020103a48d14ff4510dae6b6269399a7f86d19b9dc6d25d6e2832dcf0 delegacion: CDD/Testimonios/11-Respuestas.md"
 procedencia: humano
 rutas: []
 ---
 # Visión del producto
 
-> Sale del intake 1.2 de EncuestaMovilidadUrbana, firmado por el PO el 2026-12-09 (§5). Cada frase cita la sección del intake de la que sale. Falta la firma K3 de esta visión: la pregunta es [`CDD/Testimonios/10-Preguntas.md`](../Testimonios/10-Preguntas.md).
+> Sale del intake 1.4 de EncuestaMovilidadUrbana (§14). Cada frase cita la sección del intake de la que sale. La versión 3 saca Keycloak por la respuesta del PO de la ronda 11 ([`CDD/Testimonios/11-Respuestas.md`](../Testimonios/11-Respuestas.md)): «hay que corregir eso». Su firma K3 es la de la mesa, con esa delegación (línea `aprobado:` del encabezado).
 
 ## Índice
 
@@ -31,8 +31,8 @@ rutas: []
 
 Una encuesta de movilidad urbana que el encuestador toma con una app hecha con UICascaron, con o sin señal, y que llega sola al servidor cuando vuelve la conexión. La coordinación la sigue y publica por cortes desde un panel de control, y la ciudadanía consulta el último corte en un panel público, sin cuenta y sin que nadie sea reconocible (intake §3, §4).
 
-- **Piezas:** la app de encuestas, el panel de control, el panel público, el servidor y el emisor de cuentas (intake §4).
-- **Tecnología:** la app, con UICascaron; los paneles, con .NET 10 y Blazor; el servidor, con .NET 10 y SQLite; las cuentas, con Keycloak; todo en Docker, detrás de un túnel (intake §8).
+- **Piezas:** la app de encuestas, el panel de control, el panel público y el servidor. El encuestador ingresa con usuario y clave contra la API del servidor, y la app se desbloquea con la seguridad del teléfono; OIDC con un emisor externo queda sólo como teoría (intake §4).
+- **Tecnología:** la app, con UICascaron; los paneles, con .NET 10 y Blazor; el servidor, con .NET 10 y SQLite, que también atiende el ingreso; todo en Docker, detrás de un túnel (intake §8).
 - **Restricciones:** simplicidad, y datos simulados con aviso visible (intake §6).
 - **Lo que no es:** un servicio para una oficina real ni una herramienta para armar encuestas cualquiera. Quedan afuera las zonas o cuotas, exportar, varias encuestas para tomar a la vez, la publicación en vivo, las cifras cruzadas por localidad y el correo de la persona encuestada (intake §6).
 - **Riesgo aceptado:** si el teléfono murió sin sincronizar, se pierde lo que no envió (intake §6).
@@ -62,7 +62,7 @@ El orden de las cuatro primeras sigue las metas del intake: el Product Goal prim
 
 | Fuente | Dónde | Versión |
 |---|---|---|
-| Intake (documento normalizado) | [`CDD/Intake.md`](../Intake.md); su fase previa, en [`EncuestaMovilidadUrbana.Documentacion`](https://github.com/UICascaron-Framework/EncuestaMovilidadUrbana.Documentacion), privado | 1.2, aprobado por el PO el 2026-12-09, huella de firma `e70e74d99b41af78a42e1138df1aed4caed90bf1e6c33d3343642e886a92fb52`; testimonio en `PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/08-respuestas.md` del complementario. En `CDD/Intake.md` está la 1.3, la 1.2 migrada a IA.CDD 0.16.0 con lo privado en referencias, sin cambio de sentido (§15 del intake) |
+| Intake (documento normalizado) | [`CDD/Intake.md`](../Intake.md); su fase previa, en [`EncuestaMovilidadUrbana.Documentacion`](https://github.com/UICascaron-Framework/EncuestaMovilidadUrbana.Documentacion), privado | 1.2, aprobado por el PO el 2026-12-09, huella de firma `e70e74d99b41af78a42e1138df1aed4caed90bf1e6c33d3343642e886a92fb52`; testimonio en `PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/08-respuestas.md` del complementario. En `CDD/Intake.md` está la 1.3, la 1.2 migrada a IA.CDD 0.16.0 con lo privado en referencias, sin cambio de sentido (§15 del intake). Esta versión 3 sale de la 1.4, que saca Keycloak por la ronda 11 |
 | Integrador, planteo y dictamen de la mesa | `PROMPTs/00-Fase-Previa/` del mismo repo | integrador 1.2, planteo 1.1, dictamen 1.1 |
 | Norma | IA.CDD | 0.15.8 (`0aca7c4`), fijada en [`CDD/CDD.lock.md`](../CDD.lock.md) |
 | Material de partida | La demo de [UICascaron](https://github.com/UICascaron-Framework/UICascaron), etiqueta `antes-del-corte` (`648ef6c`) | Inventario en [`ADR-0001`](Decisiones/ADR-0001-Reutilizacion-De-La-Demo.md) |
