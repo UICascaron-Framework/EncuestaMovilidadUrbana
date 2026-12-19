@@ -18,6 +18,8 @@
   --primario-tint: #E3EEF5;
   --primario-tint-2: #F1F7FA;
   --sobre-primario: #ffffff;
+  --secundario: #57534E;      /* Guía de Estilo: la cuenta de pendientes, neutro cálido */
+  --sobre-secundario: #ffffff;
   --ink: #1f2933;
   --muted: #5f6b7a;
   --bg: #f5f6f8;
@@ -30,13 +32,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --primario: #8CC4E6; --primario-deep: #BEDDF0; --primario-tint: #15303F; --primario-tint-2: #10222D; --sobre-primario: #0B1A24;
+    --primario: #8CC4E6; --primario-deep: #BEDDF0; --primario-tint: #15303F; --primario-tint-2: #10222D; --sobre-primario: #0B1A24; --secundario: #D6D3D1; --sobre-secundario: #1C1917;
     --ink: #e7ebf0; --muted: #a3adba; --bg: #14181d; --surface: #1c2128; --line: #343c47;
     --borde-control: #7f8a99; --danger: #f2b8bd; --danger-tint: #3b1d21;
   }
 }
 :root[data-theme="dark"] {
-  --primario: #8CC4E6; --primario-deep: #BEDDF0; --primario-tint: #15303F; --primario-tint-2: #10222D; --sobre-primario: #0B1A24;
+  --primario: #8CC4E6; --primario-deep: #BEDDF0; --primario-tint: #15303F; --primario-tint-2: #10222D; --sobre-primario: #0B1A24; --secundario: #D6D3D1; --sobre-secundario: #1C1917;
   --ink: #e7ebf0; --muted: #a3adba; --bg: #14181d; --surface: #1c2128; --line: #343c47;
   --borde-control: #7f8a99; --danger: #f2b8bd; --danger-tint: #3b1d21;
 }
@@ -50,5 +52,6 @@
    contraste: --primario sobre --primario-tint texto
    contraste: --danger sobre --danger-tint texto
    contraste: --danger sobre --surface texto
+   contraste: --sobre-secundario sobre --secundario texto
    contraste: --borde-control sobre --surface ui
    contraste: --primario sobre --bg ui */

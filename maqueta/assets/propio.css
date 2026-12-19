@@ -31,10 +31,12 @@
 .emu-nav__item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: var(--emu-tap); padding: var(--space-1); color: var(--muted); font-size: var(--fs-caption); line-height: var(--lh-tight); position: relative; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
 .emu-nav__item .emu-insignia { position: absolute; top: var(--space-1); left: calc(50% + 6px); }
 .emu-nav__item[aria-current="page"] { color: var(--primario); font-weight: 700; }
-.emu-insignia { display: inline-block; min-width: 1.25rem; padding: 0 var(--space-1); border-radius: var(--r-pill); background: var(--primario); color: var(--sobre-primario); font-size: var(--fs-caption); font-weight: 700; text-align: center; }
+.emu-insignia { display: inline-block; min-width: 1.25rem; padding: 0 var(--space-1); border-radius: var(--r-pill); background: var(--secundario); color: var(--sobre-secundario); font-size: var(--fs-caption); font-weight: 700; text-align: center; }
 .emu-telefono .btn, .emu-telefono .input { min-height: var(--emu-tap); }
 .emu-telefono .input { width: 100%; box-sizing: border-box; }
 .emu-acciones { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.menu .menu__item { box-sizing: border-box; min-height: 3rem; } /* Guía de Estilo: blanco de toque de 48 px; la escala trae 24 y 44 */
+.emu-acciones--fija { position: sticky; bottom: var(--emu-nav); z-index: 1; margin-top: var(--space-2); padding-block: var(--space-2); background: var(--bg); }
 .emu-acciones .btn { flex: 1 1 8rem; justify-content: center; }
 .emu-splash { display: grid; place-items: center; gap: var(--space-3); min-height: 24rem; padding: var(--space-5) var(--space-4); text-align: center; }
 .emu-splash__titulo { margin: 0; font-size: var(--fs-title); line-height: var(--lh-snug); }
