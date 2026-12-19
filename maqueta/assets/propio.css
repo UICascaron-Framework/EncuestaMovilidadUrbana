@@ -21,6 +21,9 @@
 .emu-chip { display: inline-flex; align-items: center; gap: var(--space-1); flex: none; padding: 0 var(--space-1); border: 1px solid var(--borde-control); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font-size: var(--fs-caption); white-space: nowrap; }
 .emu-contenido { padding: var(--space-4); }
 .emu-contenido h2 { margin: 0 0 var(--space-2); font-size: var(--fs-title); line-height: var(--lh-snug); }
+/* El foco con Tab no queda debajo de las barras fijas: el desplazamiento al foco deja su lugar. */
+:root:has(.emu-nav) { scroll-padding-block-end: calc(var(--emu-nav) + var(--space-2)); }
+:root:has(.emu-barra) { scroll-padding-block-start: calc(var(--emu-barra) + var(--space-2)); }
 .emu-nav { position: sticky; bottom: 0; z-index: 2; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; min-height: var(--emu-nav); border-top: 1px solid var(--line); background: var(--surface); }
 .emu-nav__item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: var(--emu-tap); padding: var(--space-1); color: var(--muted); font-size: var(--fs-caption); line-height: var(--lh-tight); position: relative; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
 .emu-nav__item .emu-insignia { position: absolute; top: var(--space-1); left: calc(50% + 6px); }
@@ -31,6 +34,8 @@
 .emu-acciones { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
 .emu-acciones .btn { flex: 1 1 8rem; justify-content: center; }
 .emu-splash { display: grid; place-items: center; gap: var(--space-3); min-height: 24rem; padding: var(--space-5) var(--space-4); text-align: center; }
+.emu-splash__titulo { margin: 0; font-size: var(--fs-title); line-height: var(--lh-snug); }
+.emu-splash__titulo--error { padding: var(--space-4) var(--space-4) 0; }
 .emu-requisito { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
 .emu-progreso { width: 100%; height: 0.5rem; accent-color: var(--primario); }
 .emu-opcion { display: flex; align-items: center; gap: var(--space-3); min-height: var(--emu-tap); }
