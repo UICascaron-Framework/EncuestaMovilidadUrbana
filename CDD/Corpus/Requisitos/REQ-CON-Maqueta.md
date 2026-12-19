@@ -1,8 +1,8 @@
 ---
 id: REQ-CON-Maqueta
-version: 2
+version: 3
 gobierno: humano           # la aprobación de la maqueta es K3
-aprobado:                  # <persona> <AAAA-MM-DD>
+aprobado: mesa Validacion-Maqueta/mesa-01 2026-12-19 versión: 3 sha256: d4a1f3e0a1f04f821e6e0e73925eb2e1f20574853fdf2ecc784a0054c89ccdad delegacion: CDD/Testimonios/13-Respuestas.md
 estilo: Estilo-Web         # alias del conocimiento de estilo (lock)
 rutas:
   - maqueta/**
@@ -20,16 +20,24 @@ rutas:
 
 ## 1. Alcance
 
-<!-- Qué pantallas entran en la línea base. Se activa con requiere_maqueta: true en el lock.
-Cómo se arma (Knowledge-Estilo-Web §3 y §5):
-  1. Copiar de <FW>/CDD/Templates/Maqueta/: vista.html → maqueta/<vista>.html (una por pantalla);
-     componentes.css, maqueta.css, maqueta.js, escala.css → maqueta/assets/ (sin editar, salvo la
-     cabecera de deuda de escala.css); tokens.css → maqueta/assets/tokens.css y reemplazar los
-     marcadores grises por la marca del producto.
-  2. En cada vista: data-vista, data-cu, data-actor, data-estados (piso: vacio cargando datos error),
-     data-estado inicial, sello y una section.mq-estado por estado declarado.
-  3. Lo propio del producto va en maqueta/assets/propio.css, con su prefijo y por selector de componente.
-  4. Correr las guardias de §4 hasta 0. -->
+El objeto de esta maqueta son las ocho vistas de §2 y la entrada que las enlaza (`maqueta/index.html`):
+
+- seis vistas de la app, en el teléfono: VIEW-01 a VIEW-06;
+- dos vistas del panel de control, en el escritorio con reflujo a 360 px: VIEW-07 y VIEW-08.
+
+Cada vista entra con los estados de la tabla VIEW·estado de §2, y sólo con ellos.
+
+Queda fuera de esta maqueta, cada punto con el registro del lazo que lo descarta:
+
+| Fuera de esta maqueta | LAZ |
+|---|---|
+| La pantalla de ingreso al panel | LAZ-0001 |
+| Las pantallas de cuatro historias del panel | LAZ-0002 |
+| Una encuesta empezada cuando llega una versión nueva del cuestionario | LAZ-0004 |
+| La confirmación de dar de baja, resetear e inhabilitar a un encuestador | LAZ-0005 |
+| El destino de «Ingresar» con clave válida y de «Desbloquear» | LAZ-0006 |
+| La clave provisoria que muestra el alta de un encuestador | LAZ-0007 |
+| Los criterios 1 y 2 de `REQ-HIS-Actualizar-Cuestionario`: la definición nueva sin reinstalar y el pedido de reinstalar | LAZ-0008 |
 
 ## 2. Pantallas
 
@@ -37,7 +45,7 @@ Línea base: seis pantallas de la app (teléfono, convención móvil de UICascar
 
 | Pantalla | Archivo | Historia |
 |---|---|---|
-| VIEW-01 Inicio de la app (marca) | `maqueta/app-splash.html` | REQ-REG-Sesion-Sin-Senal, REQ-HIS-Actualizar-Cuestionario |
+| VIEW-01 Inicio de la app (marca) | `maqueta/app-splash.html` | REQ-REG-Sesion-Sin-Senal, REQ-HIS-Actualizar-Cuestionario (sólo su criterio 3, «Actualización fallida»; los criterios 1 y 2 quedan fuera de esta maqueta por LAZ-0008) |
 | VIEW-02 Ingreso con usuario y clave, y desbloqueo | `maqueta/app-ingreso.html` | REQ-REG-Sesion-Sin-Senal, REQ-ENT-Encuestador (ADR-0003) |
 | VIEW-03 Primer ingreso | `maqueta/app-primer-ingreso.html` | REQ-HIS-Primer-Ingreso |
 | VIEW-04 Consentimiento | `maqueta/app-consentimiento.html` | REQ-HIS-Consentimiento, REQ-REG-Datos-Personales, REQ-REG-Repetidos-Por-Huella |
@@ -182,10 +190,28 @@ cambió la maqueta, hace falta firma nueva; la guardia no lo mira y su verde no 
 | 2 | 2026-12-19 | mesa 01 (delegación) | N-11: el alta de un encuestador no muestra la clave provisoria | B | Ninguno: descartado de esta maqueta, va a la maqueta del panel | LAZ-0007 |
 | 2 | 2026-12-19 | mesa 01 (delegación) | N-12: las notas en pantalla dicen «el corpus» | A | Las notas dicen «la especificación» | — |
 | 2 | 2026-12-19 | mesa 01 (delegación) | N-13: el sello dice «iteración 0» | A | El sello dice «iteración 3», la ronda en que se muestra | — |
+| 3 | 2026-12-19 | mesa 01 (delegación) | H30: VIEW-01 cita Actualizar-Cuestionario y sólo tiene la actualización fallida; los criterios 1 y 2 no tienen pantalla | B | Ninguno: descartado de esta maqueta. El criterio 1 va a la parcela de la historia, como prueba de aceptación; el 2, al dueño del producto con LAZ-0004 | LAZ-0008 |
+| 3 | 2026-12-19 | mesa 01 (delegación) | H32: en «Fuera de regla», «Siguiente» está activo y lleva al resumen | — | Ninguno: deuda aprobada: se corrige en la próxima regeneración de la maqueta (antes de implementar VIEW-05). Se dibuja con la convención de esta iteración | — |
+| 3 | 2026-12-19 | mesa 01 (delegación) | C1c-01: la acción fija está sólo en el paso 1 | — | Ninguno: deuda aprobada: se corrige en la próxima regeneración de la maqueta (antes de implementar VIEW-05): acciones fijas al pie en todos los pasos, en el resumen y en el error | — |
+| 3 | 2026-12-19 | mesa 01 (delegación) | H31: «Paso 1 de 2» contra los tres pasos de la historia | — | Ninguno: deuda aprobada: se corrige en la próxima regeneración de la maqueta: rótulo y nota dicen lo mismo. Qué preguntas van en cada paso lo responde el dueño del producto | — |
+| 3 | 2026-12-19 | mesa 01 (delegación) | H33: «Por enviar» dice 4 al guardar y 3 en la página siguiente | — | Ninguno: deuda aprobada: se corrige en la próxima regeneración de la maqueta: una nota dice que cada página trae su propio ejemplo | — |
+| 3 | 2026-12-19 | mesa 01 (delegación) | H35: la pregunta filtro no se dibuja | — | Ninguno: deuda aprobada: se corrige en la próxima regeneración de la maqueta: un lugar con rótulo provisorio. El texto lo da el dueño del producto | — |
+| 3 | 2026-12-19 | mesa 01 (delegación) | H37: los filtros de Seguimiento no tienen opciones y los datos de ejemplo no cruzan | — | Ninguno: deuda aprobada: se corrige en la próxima regeneración de la maqueta. Destino: la maqueta del panel (LAZ-0001 y LAZ-0002) | — |
+| 3 | 2026-12-19 | mesa 01 (delegación) | C3c-01: un enlace con `aria-disabled` se activa igual | — | Ninguno: deuda aprobada: se corrige en la próxima regeneración de la maqueta: el recorrido cancela la activación de los enlaces con `aria-disabled="true"` | — |
+| 3 | 2026-12-19 | mesa 01 (delegación) | Q-10: Escape en el menú ⋮ (regla sin verificar) y la convención «acción = `button`» | — | Ninguno: deuda aprobada: se corrige en la próxima regeneración de la maqueta. Destino: la Guía de Estilo, antes de la maqueta siguiente | — |
+| 3 | 2026-12-19 | mesa 01 (delegación) | H34: «Desbloqueo» no tiene ningún control activo; la sesión vencida sí puede seguir | — | Ninguno: pregunta al dueño del producto en LAZ-0006 | — |
+| 3 | 2026-12-19 | mesa 01 (delegación) | C1c-02: la salida de «Desbloqueo» | — | Ninguno: pregunta al dueño del producto en LAZ-0006, con la evidencia de C1c-02 | — |
+| 3 | 2026-12-19 | mesa 01 (delegación) | Convención para los estados de error y de bloqueo (H32) | — | Ninguno. En un estado de error o de bloqueo que impide avanzar, toda acción no disponible se dibuja no disponible, con `aria-disabled` y aviso; esto deja sin efecto la forma mínima registrada para M-02 en la iteración 1 ("Siguiente" del error lleva al resumen). Esa forma cambiaba la regla de VIEW-05 «Fuera de regla» («no avanza y dice qué falta»), y un cambio de regla no es Camino A. La maqueta de `63e77a9` la dibuja activa: es la deuda de H32 | — |
 
 Capturas de la iteración 1: `<COM>/Validacion-Maqueta/verificacion/`, la matriz a 360 y 1440 px de lo que vio la mesa.
 
 Capturas de la iteración 2: `<COM>/Validacion-Maqueta/verificacion-02/`, lo que observó la mesa.
+
+Capturas de lo observado en la iteración 3: `<COM>/Validacion-Maqueta/verificacion-03/`.
+
+Cada deuda aprobada de la iteración 3 es condición del paso 0 de la próxima maqueta: quien la juzgue comprueba que quedó corregida.
+
+La mesa 01 aprueba en la iteración 3 la maqueta del commit `63e77a9` del principal, con la deuda de las filas anteriores.
 
 ## 6. Hallazgos al dueño
 
