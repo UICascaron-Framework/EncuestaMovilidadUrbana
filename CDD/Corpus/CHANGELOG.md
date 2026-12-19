@@ -2,6 +2,17 @@
 
 > Una entrada por parcela cerrada. La compuerta `cdd.py cierre` exige que el PR la agregue y que nombre la parcela.
 
+## Índice
+
+- [2026-12-19](#2026-12-19)
+- [2026-12-18](#2026-12-18)
+- [2026-12-11](#2026-12-11)
+- [2026-12-10](#2026-12-10)
+
+## 2026-12-19
+
+- maqueta, paso 11 del orquestador 01 · alta de `REQ-CON-Maqueta` v1 (copia de la plantilla, excepción al paso 6) con ocho pantallas en §2: seis de la app y dos del panel de control. La marca y lo que el corpus no dice quedan como preguntas en pantalla. Sin `aprobado:`.
+
 ## 2026-12-18
 
 - K3 del PO (ronda 12, 2026-12-12 17:21) · ADR-0004 v3 pasa a `aceptado`, con la decisión K3 «sobre ADR-0004» en su encabezado y el párrafo de la v3 que la da por dada. Testimonio en `CDD/Testimonios/12-*`, con el original literal en el repositorio privado (`REF-0018`). Fuera de parcela.
