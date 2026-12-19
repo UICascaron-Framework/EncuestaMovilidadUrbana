@@ -169,8 +169,23 @@ cambió la maqueta, hace falta firma nueva; la guardia no lo mira y su verde no 
 | 1 | 2026-12-19 | mesa 01 (delegación) | M-14: «Clave nueva» se describe con una nota interna de la maqueta | A | Sin el `aria-describedby` que apuntaba a la nota | — |
 | 1 | 2026-12-19 | mesa 01 (delegación) | M-15: las opciones del menú ⋮ miden 40 px | A | Opciones de 48 px en la hoja propia (la escala trae 24 y 44) | — |
 | 1 | 2026-12-19 | mesa 01 (delegación) | M-18: la tabla de iteraciones no tiene filas | A | Filas cargadas | — |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-01: «Encuestar», en la barra inferior de Consentimiento y de Encuesta, entra al paso 1 sin consentimiento | A | «Encuestar» lleva a `app-consentimiento.html` desde las tres vistas con barra inferior | — |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-02: la insignia «3» es fija y contradice «Por enviar: 4» y «Por enviar: 0»; lleva `aria-label` en un `span` | A | La insignia y el nombre del enlace salen del dato `data-pendientes` del estado visible; la insignia va con `aria-hidden` y sin `aria-label` | — |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-03: enlaces a `#` sin respuesta ni nota («Diagnóstico» de la barra, «Abrir Diagnóstico», «Versión del cuestionario», «Sincronizar ahora» sin señal) | A | Cada enlace a `#` lleva un aviso visible y `aria-disabled="true"`; «Sincronizar ahora» con señal lleva a «Enviando» por `?estado=` | — |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-04: «Arrancando» no tiene salida | A | Dos enlaces rotulados, «Seguir sin sesión» y «Seguir con sesión», con una nota de que en la app la pantalla pasa sola | — |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-05: «Fuera de regla» dice «520 km supera el máximo de 500.» con la distancia vacía | A | El campo de la distancia trae 520 en ese estado | — |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-06: en «Formulario», que dice «Ingresar pide señal», el chip dice «Sin señal» | A | `data-chip` en los cinco estados de VIEW-02 | — |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-07: «Desbloquear» del inicio abre «Formulario» y no «Desbloqueo» | A | «Desbloquear» lleva a `app-ingreso.html?estado=datos` | — |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-08: «Ingresar» no bifurca: con clave provisoria abre «Desbloqueo» | A | «Ingresar con clave provisoria» lleva a VIEW-03 «Cambiar la clave»; «Ingresar con clave válida» queda rotulada, sin destino | LAZ-0006 |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-09: el contrato no dice a dónde se va después de desbloquear, ni después de ingresar con una clave válida | B | Ninguno más que el rótulo: las dos salidas llevan aviso y una nota de que el destino no está definido; lo decide el dueño del producto | LAZ-0006 |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-10: la encuesta no reacciona a lo cargado y el rótulo dice «de 3» sin paso 3 | A | Forma mínima: una nota en el resumen dice que trae valores de ejemplo y que la maqueta no valida ni arrastra lo cargado (cita REQ-REG-Rangos-De-La-Respuesta); el contador dice «de 2» | — |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-11: el alta de un encuestador no muestra la clave provisoria | B | Ninguno: descartado de esta maqueta, va a la maqueta del panel | LAZ-0007 |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-12: las notas en pantalla dicen «el corpus» | A | Las notas dicen «la especificación» | — |
+| 2 | 2026-12-19 | mesa 01 (delegación) | N-13: el sello dice «iteración 0» | A | El sello dice «iteración 3», la ronda en que se muestra | — |
 
 Capturas de la iteración 1: `<COM>/Validacion-Maqueta/verificacion/`, la matriz a 360 y 1440 px de lo que vio la mesa.
+
+Capturas de la iteración 2: `<COM>/Validacion-Maqueta/verificacion-02/`, lo que observó la mesa.
 
 ## 6. Hallazgos al dueño
 

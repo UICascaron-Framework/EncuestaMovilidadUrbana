@@ -31,3 +31,4 @@
 ## 2026-12-19
 
 - validación de la maqueta, iteración 1 (mesa 01 con delegación) · `REQ-CON-Maqueta` v1 → v2: estado `con-senal` en VIEW-06 (LAZ-0003, especificado) y filas de §5; LAZ-0001, LAZ-0002, LAZ-0004 y LAZ-0005 quedan `descartado` de esta maqueta, con destino.
+- validación de la maqueta, iteración 2 (mesa 01 con delegación) · `REQ-CON-Maqueta` §5: filas de la iteración 2, sin cambio en §2; LAZ-0006 (destinos del ingreso y del desbloqueo) y LAZ-0007 (alta con clave provisoria) nacen `descartado`, con destino. La maqueta se vuelve a mostrar como iteración 3.
