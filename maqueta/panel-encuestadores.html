@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/maqueta.css">
 <link rel="stylesheet" href="assets/escala.css">
 <script src="assets/maqueta.js" defer></script>
+<script src="assets/recorrido.js" defer></script>
 </head>
 <body>
 <main class="mq-superficie" data-vista="VIEW-07" data-cu="REQ-HIS-Encuestadores REQ-ENT-Encuestador REQ-REG-Baja-Corta-Sesion" data-actor="Coordinación (administrador)"
@@ -18,9 +19,9 @@
   <span class="mq-sello">VIEW-07 · v1 · 2026-12-19 · iteración 0</span>
   <button type="button" class="mq-bar__btn" data-ir="vacio">Sin encuestadores</button><button type="button" class="mq-bar__btn" data-ir="cargando">Cargando</button><button type="button" class="mq-bar__btn" data-ir="datos">Con datos</button><button type="button" class="mq-bar__btn" data-ir="alta">Alta</button><button type="button" class="mq-bar__btn" data-ir="error">Error</button>
 </nav>
-<div class="head"><div><h1>Encuestadores</h1><p class="head__bajada">Alta, reset de la clave, inhabilitación y baja de quienes toman la encuesta.</p></div><div class="head__actions"><a class="btn btn--primario" href="#">Dar de alta</a></div></div>
+<div class="head"><div><h1>Encuestadores</h1><p class="head__bajada">Alta, reset de la clave, inhabilitación y baja de quienes toman la encuesta.</p></div><div class="head__actions"><a class="btn btn--primario" href="?estado=alta" data-ir="alta">Dar de alta</a></div></div>
 <section class="mq-estado" data-estado="vacio" aria-label="Sin encuestadores">
-<div class="msg-state msg-state--empty"><span class="msg-state__icon-wrap"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 13 7 5h10l2 8v6H5z"/></svg></span><h2 class="msg-state__title">Todavía no hay encuestadores</h2><p class="msg-state__text">Sin encuestadores nadie puede tomar la encuesta. Da de alta al primero.</p><a class="btn" href="#">Dar de alta</a></div>
+<div class="msg-state msg-state--empty"><span class="msg-state__icon-wrap"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 13 7 5h10l2 8v6H5z"/></svg></span><h2 class="msg-state__title">Todavía no hay encuestadores</h2><p class="msg-state__text">Sin encuestadores nadie puede tomar la encuesta. Da de alta al primero.</p><a class="btn" href="?estado=alta" data-ir="alta">Dar de alta</a></div>
 </section>
 <section class="mq-estado" data-estado="cargando" aria-label="Cargando" aria-busy="true">
 <div class="panel"><div class="panel-body"><p class="nota">Recuperando los encuestadores…</p><div class="skel"></div><div class="skel"></div><div class="skel skel--corto"></div></div></div>

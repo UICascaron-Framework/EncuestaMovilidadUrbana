@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/maqueta.css">
 <link rel="stylesheet" href="assets/escala.css">
 <script src="assets/maqueta.js" defer></script>
+<script src="assets/recorrido.js" defer></script>
 </head>
 <body>
 <main class="mq-superficie" data-vista="VIEW-03" data-cu="REQ-HIS-Primer-Ingreso" data-actor="Encuestador"
@@ -22,10 +23,10 @@
 <header class="emu-barra"><span class="emu-emblema" aria-hidden="true">?</span><h1 class="emu-barra__nombre">Nombre</h1><span class="emu-chip">Con señal</span></header>
 <div class="emu-contenido">
 <section class="mq-estado" data-estado="vacio" aria-label="Cambiar la clave">
-<progress class="emu-progreso" value="1" max="3">Paso 1 de 3</progress><h2>Cambiá la clave provisoria</h2><p class="nota">Es tu primer ingreso: antes de encuestar, elegí una clave nueva.</p><div class="form-field"><label class="form-label" for="nueva">Clave nueva</label><input class="input" id="nueva" type="password" value=""></div><div class="form-field"><label class="form-label" for="repite">Repetí la clave nueva</label><input class="input" id="repite" type="password" value=""></div><div class="emu-acciones"><a class="btn btn--primario" href="#">Guardar la clave</a></div><aside class="mq-nota" role="note"><strong>Pregunta abierta:</strong> ¿Qué requisitos tiene la clave nueva (largo, caracteres)? El corpus no los fija.</aside>
+<progress class="emu-progreso" value="1" max="3">Paso 1 de 3</progress><h2>Cambiá la clave provisoria</h2><p class="nota">Es tu primer ingreso: antes de encuestar, elegí una clave nueva.</p><div class="form-field"><label class="form-label" for="nueva">Clave nueva</label><input class="input" id="nueva" type="password" value="" aria-describedby="nueva-q"><aside class="mq-nota" role="note" id="nueva-q"><strong>Pregunta abierta:</strong> ¿Qué requisitos tiene la clave nueva (largo, caracteres)? El corpus no los fija.</aside></div><div class="form-field"><label class="form-label" for="repite">Repetí la clave nueva</label><input class="input" id="repite" type="password" value=""></div><div class="emu-acciones"><a class="btn btn--primario" href="?estado=desbloqueo" data-ir="desbloqueo">Guardar la clave</a></div>
 </section>
 <section class="mq-estado" data-estado="desbloqueo" aria-label="Configurar desbloqueo">
-<progress class="emu-progreso" value="2" max="3">Paso 2 de 3</progress><h2>Configurá el desbloqueo</h2><p class="nota">La app se abre con la huella o el PIN del teléfono. Es obligatorio para encuestar.</p><div class="emu-acciones"><a class="btn btn--primario" href="#">Configurar huella o PIN</a></div>
+<progress class="emu-progreso" value="2" max="3">Paso 2 de 3</progress><h2>Configurá el desbloqueo</h2><p class="nota">La app se abre con la huella o el PIN del teléfono. Es obligatorio para encuestar.</p><div class="emu-acciones"><a class="btn btn--primario" href="?estado=datos" data-ir="datos">Configurar huella o PIN</a></div>
 </section>
 <section class="mq-estado" data-estado="cargando" aria-label="Bajando datos" aria-busy="true">
 <div class="panel"><div class="panel-body"><p class="nota">Bajando el cuestionario vigente y las localidades…</p><div class="skel"></div><div class="skel"></div><div class="skel skel--corto"></div></div></div>
