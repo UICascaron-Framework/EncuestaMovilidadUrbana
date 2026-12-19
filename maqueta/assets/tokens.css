@@ -1,19 +1,22 @@
 /* ============================================================================
    tokens.css · maqueta de EncuestaMovilidadUrbana (Knowledge-Estilo-Web §2)
    ----------------------------------------------------------------------------
-   MARCA PENDIENTE: el nombre visible, el emblema y el color no están definidos
-   en el corpus; se preguntan en las pantallas. Hasta la respuesta quedan los
-   marcadores grises de la plantilla, sin cambiar ningún valor.
-   LO DEFINE EL PRODUCTO. Los valores de abajo son marcadores grises para que
-   el cascarón se vea y se mida; el producto pone su marca (familia completa del
-   primario: --primario, -deep, -tint, -tint-2) y revisa cada par en los dos temas.
-   Un producto con prefijo propio define acá el puente: --primario: var(--<pfx>-primario).
+   MARCA DEFINIDA: «Trayecto». El PO la aprobó el 2026-12-19
+   (CDD/Testimonios/13-Respuestas.md, P2). El color es el perfil d de la Guía
+   de Estilo de UICascaron (Demo/estilo/tokens.json, marcas.css [data-marca="d"]):
+   --primario #1D5E84, -deep #154A6A, -tint #E3EEF5, -tint-2 #F1F7FA.
+   La guía todavía no define el tema oscuro: los valores oscuros de la familia
+   se derivan del mismo tono (202°) y se miden con cdd.py contraste.
+   Los neutros (--ink, --muted, --bg, --surface, --line) siguen siendo los de la
+   plantilla: no son marca. Un producto con prefijo propio define acá el puente:
+   --primario: var(--<pfx>-primario).
    Es la única hoja de la maqueta con colores literales.
    ============================================================================ */
 :root {
-  --primario: #4a5568;
-  --primario-deep: #2d3748;
-  --primario-tint: #edf0f4;
+  --primario: #1D5E84;
+  --primario-deep: #154A6A;
+  --primario-tint: #E3EEF5;
+  --primario-tint-2: #F1F7FA;
   --sobre-primario: #ffffff;
   --ink: #1f2933;
   --muted: #5f6b7a;
@@ -27,13 +30,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --primario: #a9b6c8; --primario-deep: #cfd8e3; --primario-tint: #2a313b; --sobre-primario: #14181d;
+    --primario: #8CC4E6; --primario-deep: #BEDDF0; --primario-tint: #15303F; --primario-tint-2: #10222D; --sobre-primario: #0B1A24;
     --ink: #e7ebf0; --muted: #a3adba; --bg: #14181d; --surface: #1c2128; --line: #343c47;
     --borde-control: #7f8a99; --danger: #f2b8bd; --danger-tint: #3b1d21;
   }
 }
 :root[data-theme="dark"] {
-  --primario: #a9b6c8; --primario-deep: #cfd8e3; --primario-tint: #2a313b; --sobre-primario: #14181d;
+  --primario: #8CC4E6; --primario-deep: #BEDDF0; --primario-tint: #15303F; --primario-tint-2: #10222D; --sobre-primario: #0B1A24;
   --ink: #e7ebf0; --muted: #a3adba; --bg: #14181d; --surface: #1c2128; --line: #343c47;
   --borde-control: #7f8a99; --danger: #f2b8bd; --danger-tint: #3b1d21;
 }

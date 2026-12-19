@@ -33,7 +33,7 @@ Cómo se arma (Knowledge-Estilo-Web §3 y §5):
 
 ## 2. Pantallas
 
-Línea base: seis pantallas de la app (teléfono, convención móvil de UICascaron) y dos del panel de control (escritorio, con reflujo a 360 px). Lo que el corpus no dice va como pregunta abierta en la pantalla (`mq-nota`); la marca (nombre visible, emblema y color) no está definida y se pregunta en el inicio de la app.
+Línea base: seis pantallas de la app (teléfono, convención móvil de UICascaron) y dos del panel de control (escritorio, con reflujo a 360 px). Lo que el corpus no dice va como pregunta abierta en la pantalla (`mq-nota`); la marca la aprobó el PO el 2026-12-19 ([`13-Respuestas.md`](../../Testimonios/13-Respuestas.md), P2): el nombre es «Trayecto», con la bajada «Encuesta de movilidad» en el ingreso y en el inicio; las piezas son «Trayecto» (app), «Trayecto · Panel» y «Trayecto · Resultados» (panel público, sin vista en esta maqueta). El emblema son dos puntos unidos por un trazo curvo punteado, el origen hueco y el destino lleno, sin pin de mapa (`maqueta/assets/emblema.svg`, en `currentColor`). El color es el perfil d de la Guía de Estilo de UICascaron (`#1D5E84`).
 
 | Pantalla | Archivo | Historia |
 |---|---|---|
@@ -51,7 +51,7 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 
 | Vista | Estado | data-estado | Cómo se demuestra |
 |---|---|---|---|
-| VIEW-01 | Arrancando | `cargando` | Emblema de marcador de posición y aviso de preparación; abre en este estado |
+| VIEW-01 | Arrancando | `cargando` | Emblema y nombre de la marca, con su bajada, y aviso de preparación; abre en este estado |
 | VIEW-01 | Sin sesión | `vacio` | Teléfono sin sesión: pide ingresar, que necesita señal |
 | VIEW-01 | Con sesión | `datos` | Sesión vigente: pide desbloquear con la seguridad del teléfono |
 | VIEW-01 | Actualización fallida | `error` | La definición nueva no verifica y sigue la versión anterior |
@@ -104,7 +104,7 @@ La escala por rol se carga ÚLTIMA y no lleva colores. Regla completa: Knowledge
 
 | Hoja | Rol | Orden de carga |
 |---|---|---|
-| `maqueta/assets/tokens.css` | Marca: roles de color en claro y oscuro, pares de contraste | 1 |
+| `maqueta/assets/tokens.css` | Marca (perfil d de UICascaron, `#1D5E84`): roles de color en claro y oscuro, pares de contraste | 1 |
 | `maqueta/assets/componentes.css` | Componentes del cascarón (copia sin editar) | 2 |
 | `maqueta/assets/propio.css` | Componentes propios del producto, prefijo `emu-`, y la regla de `mq-nota` que `maqueta.css` no trae | 3 |
 | `maqueta/assets/maqueta.css` | Instrumento `mq-` (sólo maqueta) | 4 |

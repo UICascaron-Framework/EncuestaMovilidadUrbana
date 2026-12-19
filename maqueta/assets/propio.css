@@ -16,8 +16,11 @@
 .emu-barra { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--space-1); min-height: var(--emu-barra); padding: 0 0 0 var(--space-2); border-bottom: 1px solid var(--line); background: var(--surface); }
 .emu-barra__nombre { flex: 1 1 0; min-width: 0; margin: 0; font-size: var(--fs-sm); line-height: var(--lh-tight); overflow-wrap: anywhere; }
 .emu-barra .menu__btn { min-width: var(--emu-tap); min-height: var(--emu-tap); justify-content: center; }
-.emu-emblema { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px dashed var(--borde-control); border-radius: var(--r-1); color: var(--muted); font-size: var(--fs-caption); font-weight: 700; }
-.emu-emblema--grande { width: 96px; height: 96px; border-width: 2px; border-radius: var(--r-3); font-size: var(--fs-display); }
+/* Emblema de Trayecto (assets/emblema.svg en línea): trazo en --sobre-primario sobre --primario; se lee a 24 y 96 px. */
+.emu-emblema { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-1); background: var(--primario); color: var(--sobre-primario); }
+.emu-emblema__trazo { display: block; width: 100%; height: 100%; }
+.emu-emblema--grande { width: 96px; height: 96px; border-radius: var(--r-3); }
+.emu-emblema--grande .emu-emblema__trazo { width: 80%; height: 80%; }
 .emu-chip { display: inline-flex; align-items: center; gap: var(--space-1); flex: none; padding: 0 var(--space-1); border: 1px solid var(--borde-control); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font-size: var(--fs-caption); white-space: nowrap; }
 .emu-contenido { padding: var(--space-4); }
 .emu-contenido h2 { margin: 0 0 var(--space-2); font-size: var(--fs-title); line-height: var(--lh-snug); }
@@ -35,6 +38,9 @@
 .emu-acciones .btn { flex: 1 1 8rem; justify-content: center; }
 .emu-splash { display: grid; place-items: center; gap: var(--space-3); min-height: 24rem; padding: var(--space-5) var(--space-4); text-align: center; }
 .emu-splash__titulo { margin: 0; font-size: var(--fs-title); line-height: var(--lh-snug); }
+.emu-barra__bajada, .emu-splash__bajada { display: block; color: var(--muted); font-size: var(--fs-caption); font-weight: 400; }
+.emu-splash__bajada { font-size: var(--fs-sm); }
+.emu-marca { display: flex; align-items: center; gap: var(--space-1); margin: var(--space-4) 0 0; color: var(--ink); font-size: var(--fs-sm); font-weight: 700; }
 .emu-splash__titulo--error { padding: var(--space-4) var(--space-4) 0; }
 .emu-requisito { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
 .emu-progreso { width: 100%; height: 0.5rem; accent-color: var(--primario); }

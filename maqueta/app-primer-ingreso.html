@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Primer ingreso · Maqueta</title>
+<title>Primer ingreso · Trayecto · Maqueta</title>
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/componentes.css">
 <link rel="stylesheet" href="assets/propio.css">
@@ -20,7 +20,7 @@
   <button type="button" class="mq-bar__btn" data-ir="vacio">Cambiar la clave</button><button type="button" class="mq-bar__btn" data-ir="desbloqueo">Configurar desbloqueo</button><button type="button" class="mq-bar__btn" data-ir="cargando">Bajando datos</button><button type="button" class="mq-bar__btn" data-ir="datos">Listo</button><button type="button" class="mq-bar__btn" data-ir="error">Sin descarga</button>
 </nav>
 <div class="emu-telefono">
-<header class="emu-barra"><span class="emu-emblema" aria-hidden="true">?</span><h1 class="emu-barra__nombre">Nombre</h1><span class="emu-chip">Con señal</span></header>
+<header class="emu-barra"><span class="emu-emblema" aria-hidden="true"><svg class="emu-emblema__trazo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5.8 11.4Q6.4 6.2 13 6.9" stroke-dasharray="0.01 3"/><circle cx="6" cy="17" r="2.6"/><circle cx="18" cy="7" r="3.4" fill="currentColor" stroke="none"/></svg></span><h1 class="emu-barra__nombre">Trayecto</h1><span class="emu-chip">Con señal</span></header>
 <div class="emu-contenido">
 <section class="mq-estado" data-estado="vacio" aria-label="Cambiar la clave">
 <progress class="emu-progreso" value="1" max="3">Paso 1 de 3</progress><h2>Cambiá la clave provisoria</h2><p class="nota">Es tu primer ingreso: antes de encuestar, elegí una clave nueva.</p><div class="form-field"><label class="form-label" for="nueva">Clave nueva</label><input class="input" id="nueva" type="password" value="" aria-describedby="nueva-q"><aside class="mq-nota" role="note" id="nueva-q"><strong>Pregunta abierta:</strong> ¿Qué requisitos tiene la clave nueva (largo, caracteres)? El corpus no los fija.</aside></div><div class="form-field"><label class="form-label" for="repite">Repetí la clave nueva</label><input class="input" id="repite" type="password" value=""></div><div class="emu-acciones"><a class="btn btn--primario" href="?estado=desbloqueo" data-ir="desbloqueo">Guardar la clave</a></div>
