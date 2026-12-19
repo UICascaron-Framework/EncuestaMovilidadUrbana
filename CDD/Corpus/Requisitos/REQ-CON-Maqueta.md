@@ -1,6 +1,6 @@
 ---
 id: REQ-CON-Maqueta
-version: 1
+version: 2
 gobierno: humano           # la aprobación de la maqueta es K3
 aprobado:                  # <persona> <AAAA-MM-DD>
 estilo: Estilo-Web         # alias del conocimiento de estilo (lock)
@@ -33,7 +33,7 @@ Cómo se arma (Knowledge-Estilo-Web §3 y §5):
 
 ## 2. Pantallas
 
-Línea base: seis pantallas de la app (teléfono, convención móvil de UICascaron) y dos del panel de control (escritorio, con reflujo a 360 px). Lo que el corpus no dice va como pregunta abierta en la pantalla (`mq-nota`); la marca (nombre visible, emblema y color) no está definida y se pregunta en el inicio de la app.
+Línea base: seis pantallas de la app (teléfono, convención móvil de UICascaron) y dos del panel de control (escritorio, con reflujo a 360 px). Lo que el corpus no dice va como pregunta abierta en la pantalla (`mq-nota`); la marca la aprobó el PO el 2026-12-19 ([`13-Respuestas.md`](../../Testimonios/13-Respuestas.md), P2): el nombre es «Trayecto», con la bajada «Encuesta de movilidad» en el ingreso y en el inicio; las piezas son «Trayecto» (app), «Trayecto · Panel» y «Trayecto · Resultados» (panel público, sin vista en esta maqueta). El emblema son dos puntos unidos por un trazo curvo punteado, el origen hueco y el destino lleno, sin pin de mapa (`maqueta/assets/emblema.svg`, en `currentColor`). El color es el perfil d de la Guía de Estilo de UICascaron (`#1D5E84`).
 
 | Pantalla | Archivo | Historia |
 |---|---|---|
@@ -51,7 +51,7 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 
 | Vista | Estado | data-estado | Cómo se demuestra |
 |---|---|---|---|
-| VIEW-01 | Arrancando | `cargando` | Emblema de marcador de posición y aviso de preparación; abre en este estado |
+| VIEW-01 | Arrancando | `cargando` | Emblema y nombre de la marca, con su bajada, y aviso de preparación; abre en este estado |
 | VIEW-01 | Sin sesión | `vacio` | Teléfono sin sesión: pide ingresar, que necesita señal |
 | VIEW-01 | Con sesión | `datos` | Sesión vigente: pide desbloquear con la seguridad del teléfono |
 | VIEW-01 | Actualización fallida | `error` | La definición nueva no verifica y sigue la versión anterior |
@@ -78,8 +78,9 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 | VIEW-05 | Guardada | `exito` | Guardada con su versión; «Por enviar» sube |
 | VIEW-05 | Error | `error` | No se pudo guardar en el teléfono; lo respondido queda |
 | VIEW-06 | Sin señal, con pendientes | `datos` | «Por enviar: 3», chip «Sin señal» y botón para sincronizar |
+| VIEW-06 | Con señal, con pendientes | `con-senal` | «Por enviar: 3», chip «Con señal»; «Sincronizar ahora» empieza el envío y lleva a «Enviando» (LAZ-0003) |
 | VIEW-06 | Nada por enviar | `vacio` | «Por enviar: 0»: todo confirmado |
-| VIEW-06 | Enviando | `cargando` | Envío en curso |
+| VIEW-06 | Enviando | `cargando` | Envío en curso, con el chip «Con señal» |
 | VIEW-06 | Rechazada o con error | `error` | Rechazada con su motivo y con error en Diagnóstico; no se reintentan |
 | VIEW-07 | Sin encuestadores | `vacio` | Lista vacía y alta del primero |
 | VIEW-07 | Cargando | `cargando` | Esqueletos de la lista |
@@ -104,7 +105,7 @@ La escala por rol se carga ÚLTIMA y no lleva colores. Regla completa: Knowledge
 
 | Hoja | Rol | Orden de carga |
 |---|---|---|
-| `maqueta/assets/tokens.css` | Marca: roles de color en claro y oscuro, pares de contraste | 1 |
+| `maqueta/assets/tokens.css` | Marca (perfil d de UICascaron, `#1D5E84`): roles de color en claro y oscuro, pares de contraste | 1 |
 | `maqueta/assets/componentes.css` | Componentes del cascarón (copia sin editar) | 2 |
 | `maqueta/assets/propio.css` | Componentes propios del producto, prefijo `emu-`, y la regla de `mq-nota` que `maqueta.css` no trae | 3 |
 | `maqueta/assets/maqueta.css` | Instrumento `mq-` (sólo maqueta) | 4 |
@@ -155,6 +156,21 @@ cambió la maqueta, hace falta firma nueva; la guardia no lo mira y su verde no 
 
 | Iteración | Fecha | Vía (persona, mesa, prompt, a mano) | Observación literal | Camino (A/B/—) | Cambio en la maqueta | LAZ |
 |---|---|---|---|---|---|---|
+| — | 2026-12-19 | prompt (rondas de juicio de experiencia de usuario anteriores a la validación) | Construcción de las nueve vistas y rondas de juicio sin quien valida | — | Construcción y marca Trayecto | LAZ-0001, LAZ-0002 |
+| 1 | 2026-12-19 | mesa 01 (delegación) | M-03: falta el estado con señal y con pendientes; «Sincronizar ahora» no tiene destino y el chip dice «Sin señal» mientras se envía | B | Estado `con-senal` en VIEW-06; «Sincronizar ahora» lleva a «Enviando»; el chip sigue al estado | LAZ-0003 |
+| 1 | 2026-12-19 | mesa 01 (delegación) | M-04: no hay estado para una encuesta empezada cuando llega la versión siguiente | B | Ninguno: descartado de esta maqueta, lo decide el dueño del producto | LAZ-0004 |
+| 1 | 2026-12-19 | mesa 01 (delegación) | M-19: en VIEW-07 no hay estado para dar de baja, resetear ni inhabilitar | B | Ninguno: descartado de esta maqueta, va a la maqueta del panel | LAZ-0005 |
+| 1 | 2026-12-19 | mesa 01 (delegación) | M-01: «Empezar», «Encuestar» y los dos «Nueva encuesta» abren la encuesta sin pasar por el consentimiento | A | Esas entradas, más «Seguir encuestando» y «Continuar», van a `app-consentimiento.html` | — |
+| 1 | 2026-12-19 | mesa 01 (delegación) | M-02: el error «520 km» está fijo y el recorrido de tres pasos no se puede seguir | A | Forma mínima: sin valor fijo; «Siguiente» del error lleva al resumen | — |
+| 1 | 2026-12-19 | mesa 01 (delegación) | M-05: en el paso 1, «Siguiente» queda fuera de la vista | A | Acciones del paso 1 fijas al pie, encima de la barra inferior | — |
+| 1 | 2026-12-19 | mesa 01 (delegación) | M-06: el inicio y el ingreso no tienen salida | A | `recorrido.js` en ingreso y splash; «Ingresar», «Desbloquear», «Volver a intentar» y los «Reintentar» llevan a su estado | — |
+| 1 | 2026-12-19 | mesa 01 (delegación) | M-07: enlaces muertos en el menú («Diagnóstico», «Cerrar sesión») | A | «Cerrar sesión» lleva al ingreso; «Diagnóstico» dice que no está en esta maqueta | — |
+| 1 | 2026-12-19 | mesa 01 (delegación) | M-08: la insignia de «Por enviar» se pinta con `--primario` y `--secundario` no existe | A | `--secundario` y `--sobre-secundario` en `tokens.css`, insignia con ellos y su par medido con `contraste` | — |
+| 1 | 2026-12-19 | mesa 01 (delegación) | M-14: «Clave nueva» se describe con una nota interna de la maqueta | A | Sin el `aria-describedby` que apuntaba a la nota | — |
+| 1 | 2026-12-19 | mesa 01 (delegación) | M-15: las opciones del menú ⋮ miden 40 px | A | Opciones de 48 px en la hoja propia (la escala trae 24 y 44) | — |
+| 1 | 2026-12-19 | mesa 01 (delegación) | M-18: la tabla de iteraciones no tiene filas | A | Filas cargadas | — |
+
+Capturas de la iteración 1: `<COM>/Validacion-Maqueta/verificacion/`, la matriz a 360 y 1440 px de lo que vio la mesa.
 
 ## 6. Hallazgos al dueño
 

@@ -3,7 +3,7 @@ id: LAZ-0001
 fecha: 2026-12-19
 origen: maqueta
 clase: requerimiento
-estado: abierto
+estado: descartado
 alcance: corpus
 ids:
 deuda:
@@ -35,4 +35,9 @@ Requerimiento: suma pantallas que la sección 2 del contrato de la maqueta (`REQ
 
 ## 4. Decisión
 
-Pendiente. Cambia el alcance de la maqueta: lo decide quien valida la maqueta (K3).
+Descartado de esta maqueta (K3, cambia el alcance).
+
+decide: mesa 01 2026-12-19 descartado — firma de mesa por delegación (`CDD/Testimonios/13-Respuestas.md`, P1)
+
+- **Motivo:** no es de los casos 2 y 4 que valida esta maqueta, y el panel tiene su propia maqueta.
+- **Destino:** la maqueta del panel, que retoma el hallazgo tal como está en §1.

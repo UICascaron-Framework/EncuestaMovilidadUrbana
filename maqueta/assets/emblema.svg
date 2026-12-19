@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Emblema de Trayecto (EncuestaMovilidadUrbana). Origen: circulo hueco; destino: circulo lleno;
+     un trazo curvo punteado los une. Sin pin de mapa: la app no sigue la ubicacion de nadie.
+     Un solo color (currentColor): en la app va en --sobre-primario sobre --primario (#1D5E84);
+     en las notificaciones sale en monocromo sin cambiar nada. Marca aprobada en
+     CDD/Testimonios/13-Respuestas.md (P2). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" role="img" aria-label="Trayecto">
+  <path d="M5.8 11.4Q6.4 6.2 13 6.9" stroke-dasharray="0.01 3"/>
+  <circle cx="6" cy="17" r="2.6"/>
+  <circle cx="18" cy="7" r="3.4" fill="currentColor" stroke="none"/>
+</svg>
