@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por enviar · Maqueta</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/componentes.css">
+<link rel="stylesheet" href="assets/propio.css">
+<link rel="stylesheet" href="assets/maqueta.css">
+<link rel="stylesheet" href="assets/escala.css">
+<script src="assets/maqueta.js" defer></script>
+</head>
+<body>
+<main class="mq-superficie" data-vista="VIEW-06" data-cu="REQ-HIS-Envio-Automatico REQ-HIS-Forzar-Sincronizacion REQ-REG-Estado-De-Lo-No-Confirmado" data-actor="Encuestador"
+      data-estados="datos vacio cargando error" data-estado="datos">
+<nav class="mq-bar" aria-label="Estados de la maqueta">
+  <span class="mq-sello">VIEW-06 · v1 · 2026-12-19 · iteración 0</span>
+  <button type="button" class="mq-bar__btn" data-ir="datos">Sin señal, con pendientes</button><button type="button" class="mq-bar__btn" data-ir="vacio">Nada por enviar</button><button type="button" class="mq-bar__btn" data-ir="cargando">Enviando</button><button type="button" class="mq-bar__btn" data-ir="error">Rechazada o con error</button>
+</nav>
+<div class="emu-telefono">
+<header class="emu-barra"><span class="emu-emblema" aria-hidden="true">?</span><h1 class="emu-barra__nombre">Nombre</h1><span class="emu-chip">Sin señal</span><details class="menu"><summary class="menu__btn" aria-label="Más opciones"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="none" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></summary><div class="menu__list"><a class="menu__item" href="#">Diagnóstico</a><a class="menu__item" href="#">Versión del cuestionario</a><a class="menu__item" href="#">Cerrar sesión</a></div></details></header>
+<div class="emu-contenido">
+<section class="mq-estado" data-estado="datos" aria-label="Sin señal, con pendientes">
+<h2>Por enviar: 3</h2><p class="nota">Sin señal. Se envían solas cuando vuelva la conexión.</p><ul class="emu-lista"><li class="emu-lista__item"><span>Tomada el 18/12 10:42</span><span class="badge">Pendiente</span></li><li class="emu-lista__item"><span>Tomada el 18/12 11:15</span><span class="badge">Pendiente</span></li><li class="emu-lista__item"><span>Tomada el 19/12 09:03</span><span class="badge">Pendiente</span></li></ul><div class="emu-acciones"><a class="btn btn--primario" href="#">Sincronizar ahora</a></div><aside class="mq-nota" role="note"><strong>Pregunta abierta:</strong> Sin señal, ¿el botón de sincronizar se ve deshabilitado o avisa al tocarlo? ¿Los destinos de abajo son Encuestar, Por enviar y Diagnóstico? El corpus nombra Diagnóstico pero no la navegación.</aside>
+</section>
+<section class="mq-estado" data-estado="vacio" aria-label="Nada por enviar">
+<div class="msg-state msg-state--empty"><span class="msg-state__icon-wrap"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 13 7 5h10l2 8v6H5z"/></svg></span><h2 class="msg-state__title">Por enviar: 0</h2><p class="msg-state__text">El servidor confirmó todas las encuestas de este teléfono.</p><a class="btn" href="app-encuesta.html">Nueva encuesta</a></div>
+</section>
+<section class="mq-estado" data-estado="cargando" aria-label="Enviando" aria-busy="true">
+<div class="panel"><div class="panel-body"><p class="nota">Enviando 3 encuestas… Por enviar: 3</p><div class="skel"></div><div class="skel"></div><div class="skel skel--corto"></div></div></div>
+</section>
+<section class="mq-estado" data-estado="error" aria-label="Rechazada o con error">
+<div class="alerta alerta--error" role="alert"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg><p>Una encuesta fue rechazada y otra quedó con error. No se reintentan solas y ya no cuentan en «Por enviar».</p></div><ul class="emu-lista"><li class="emu-lista__item"><span>Tomada el 18/12 10:42</span><span class="badge emu-badge--peligro">Rechazada: versión del cuestionario no publicada</span></li><li class="emu-lista__item"><span>Tomada el 18/12 11:15</span><span class="badge emu-badge--peligro">Con error: ver Diagnóstico</span></li></ul><div class="emu-acciones"><a class="btn btn--primario" href="#">Abrir Diagnóstico</a></div>
+</section>
+</div>
+<nav class="emu-nav" aria-label="Destinos"><a class="emu-nav__item" href="#"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M7 5H5v15h14V5h-2"/><path d="M8 12h8M8 16h5"/></svg><span>Encuestar</span></a><a class="emu-nav__item" href="#" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7z"/></svg><span class="emu-insignia" aria-label="3 por enviar">3</span><span>Por enviar</span></a><a class="emu-nav__item" href="#"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/></svg><span>Diagnóstico</span></a></nav>
+</div>
+</main>
+</body>
+</html>

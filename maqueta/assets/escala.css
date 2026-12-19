@@ -1,0 +1,65 @@
+/* ============================================================================
+   escala.css · Capa de escala por rol (plantilla de IA.CDD, ADR-0019)
+   ----------------------------------------------------------------------------
+   Cabecera de deuda: el producto completa los cinco campos antes de publicar.
+   - Por qué existe:    la maqueta todavía no tiene destino: no hay paquete
+                         de UICascaron instalado que fije la escala.
+   - Qué corrige:       nada todavía; la escala por rol es la de la plantilla.
+   - Capa dueña:        componentes.css de la plantilla de IA.CDD.
+   - A quién se eleva:  al framework, si la medición da una falla (§6).
+   - Cuándo se retira:  cuando la app use la escala del paquete UICascaron.
+
+   Reglas (Knowledge-Estilo-Web, «Escala por rol y capa de escala»):
+   - Se carga ÚLTIMA: tokens.css (marca) → hojas del paquete y propias → esta.
+     Se retira quitando su <link>.
+   - Corrige por SELECTOR DE COMPONENTE, nunca h1..h6 ni body sueltos.
+   - No edita el paquete. Sólo sube contraste o agrega foco.
+   - Sin colores literales: los roles de color los define tokens.css del
+     producto, en claro y oscuro.
+   ============================================================================ */
+
+:root {
+  /* Tipografía: 8 pasos por rol, en rem (respeta el tamaño de letra del usuario) */
+  --fs-caption: 0.75rem;    /* 12px: insignias, ayudas, encabezado de tabla */
+  --fs-sm:      0.8125rem;  /* 13px: botón chico, miga de pan, secundario */
+  --fs-body:    0.9375rem;  /* 15px: cuerpo, campo, etiqueta, botón, celda */
+  --fs-lead:    1.0625rem;  /* 17px: bajada de título, título de alerta */
+  --fs-title:   1.1875rem;  /* 19px: título de panel o sección */
+  --fs-h2:      1.5rem;     /* 24px: título de tarjeta destacada */
+  --fs-display: 1.75rem;    /* 28px: cifra destacada */
+  --fs-h1:      2rem;       /* 32px: título de página */
+
+  /* Interlineado: 4 niveles por rol */
+  --lh-tight:   1.15;       /* cifras y encabezados grandes */
+  --lh-snug:    1.3;        /* títulos de panel */
+  --lh-normal:  1.5;        /* interfaz y cuerpo */
+  --lh-relaxed: 1.6;        /* lectura larga */
+
+  /* Espaciado: escala 4/8 de 7 pasos */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+
+  /* Radios: 3 pasos + píldora */
+  --r-1: 6px;  --r-2: 10px;  --r-3: 14px;  --r-pill: 999px;
+
+  /* Objetivo táctil mínimo (WCAG 2.2, 2.5.8) y con puntero grueso (2.5.5, 44 px) */
+  --tap-min: 24px;
+  --tap-grueso: 44px;
+}
+
+/* Roles de enlace y foco. Especificidad 0 (:where): cualquier :root del
+   producto los redefine sin importar el orden de carga (p. ej. un valor propio
+   en oscuro si el primario no alcanza 4,5:1). Un producto con prefijo propio
+   define los roles neutros en su tokens.css: --primario: var(--<pfx>-primario). */
+:where(:root) {
+  --enlace:       var(--primario);
+  --enlace-hover: var(--primario-deep, var(--primario));
+  --anillo:       var(--primario);
+}
+
+/* Correcciones por selector de componente: una regla por componente, con su
+   razón. Ejemplo de forma (descomentar y adaptar):
+.panel-header__title { font-size: var(--fs-title); line-height: var(--lh-snug); }
+.btn { min-height: var(--tap-min); border-radius: var(--r-2); }
+:focus-visible { outline: 2px solid var(--anillo); outline-offset: 2px; }
+*/

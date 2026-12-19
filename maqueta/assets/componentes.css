@@ -1,0 +1,120 @@
+/* ============================================================================
+   componentes.css · componentes neutrales del cascarón (IA.CDD, Knowledge-Estilo-Web §3)
+   ----------------------------------------------------------------------------
+   Se copia SIN EDITAR a maqueta/assets/componentes.css. Sólo var(): los colores
+   los pone tokens.css del producto y la escala la pone escala.css. Lo propio del
+   producto va en propio.css, con su prefijo y por selector de componente.
+   Cada clase que usa vista.html tiene acá su regla (cdd.py clases, línea base 0).
+   ============================================================================ */
+
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--familia); font-size: var(--fs-body); line-height: var(--lh-normal); }
+a { color: var(--enlace); }
+a:hover { color: var(--enlace-hover); }
+:focus-visible { outline: 2px solid var(--anillo); outline-offset: 2px; }
+
+/* Cabecera de página: h1, bajada y una sola acción primaria (regla 4) */
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-4); margin: var(--space-5) 0; }
+.head h1 { margin: 0; font-size: var(--fs-h1); line-height: var(--lh-tight); }
+.head__bajada { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--fs-lead); }
+.head__actions { display: flex; gap: var(--space-2); }
+
+/* Botón: se dimensiona por su contenido (P-12); blanco táctil mínimo */
+.btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding: var(--space-2) var(--space-4); border: 1px solid var(--borde-control); border-radius: var(--r-2); background: var(--surface); color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; }
+.btn--primario { background: var(--primario); border-color: var(--primario); color: var(--sobre-primario); }
+.btn--primario:hover { background: var(--primario-deep); border-color: var(--primario-deep); color: var(--sobre-primario); }
+
+/* Panel: sólo header, body y footer como hijos (P-04) */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-3); }
+.panel-header { padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--line); }
+.panel-header__title { margin: 0; font-size: var(--fs-title); line-height: var(--lh-snug); }
+.panel-body { padding: var(--space-5); }
+.panel-footer { padding: var(--space-4) var(--space-5); border-top: 1px solid var(--line); }
+
+/* Formulario */
+.form-field { display: grid; gap: var(--space-1); margin-bottom: var(--space-4); }
+.form-label { font-weight: 600; }
+.input { min-height: var(--tap-min); padding: var(--space-2) var(--space-3); border: 1px solid var(--borde-control); border-radius: var(--r-1); background: var(--surface); color: var(--ink); font: inherit; }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.form-error { margin: 0; padding: var(--space-1) var(--space-2); border-radius: var(--r-1); background: var(--danger-tint); color: var(--danger); font-size: var(--fs-sm); }
+
+/* Tabla → tarjetas por el ancho del CONTENEDOR, no del viewport (Knowledge-Estilo-Web §6 regla 5 y §7.1).
+   El contenedor se nombra en .dtable-wrap; la tabla que se vuelve tarjetas lleva .dtable--tarjetas y cada
+   td su rótulo en data-label. El corte 760px es literal porque @container no admite var() en la condición;
+   un producto que lo especialice lo hace en propio.css. Lo mide cdd.py reflujo. */
+.dtable-wrap { container: dtabla / inline-size; }
+.dtable { width: 100%; border-collapse: collapse; }
+.dtable th { text-align: left; font-size: var(--fs-caption); color: var(--muted); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
+.dtable td { padding: var(--space-3); border-bottom: 1px solid var(--line); }
+.dtable__actions { text-align: right; white-space: nowrap; }
+.fila-enlace { color: var(--enlace); font-weight: 600; }
+
+@container dtabla (max-width: 760px) {
+  .dtable--tarjetas,
+  .dtable--tarjetas tbody,
+  .dtable--tarjetas tr,
+  .dtable--tarjetas td { display: block; }
+  /* El encabezado sale de la vista y no del árbol: los lectores siguen oyendo la tabla. */
+  .dtable--tarjetas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .dtable--tarjetas tr { position: relative; margin-bottom: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); }
+  .dtable--tarjetas td { padding: var(--space-1) 0; border-bottom: 0; overflow-wrap: anywhere; }
+  .dtable--tarjetas td[data-label]::before { content: attr(data-label); display: block; font-size: var(--fs-caption); color: var(--muted); }
+  .dtable--tarjetas .dtable__actions { position: absolute; top: var(--space-2); right: var(--space-2); padding: 0; }
+}
+
+/* Menú de fila: las acciones de una fila viven en un details, sin JS. Lo destructivo va sólo acá,
+   marcado con data-destructivo, y abre su confirmación (P-07); cdd.py reflujo falla si queda fuera. */
+.menu { position: relative; display: inline-block; text-align: left; }
+.menu__btn { display: inline-grid; place-items: center; min-width: var(--tap-min); min-height: var(--tap-min); border-radius: var(--r-1); color: var(--ink); cursor: pointer; list-style: none; }
+.menu__btn::-webkit-details-marker { display: none; }
+.menu__list { position: absolute; right: 0; z-index: 3; display: grid; min-width: 12rem; margin-top: var(--space-1); padding: var(--space-1) 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2); }
+.menu__item { display: flex; align-items: center; min-height: var(--tap-min); padding: var(--space-2) var(--space-3); border: 0; background: none; color: var(--ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.menu__item--peligro { color: var(--danger); }
+
+/* Capacidad, no sólo ancho. Con el dedo: blancos de --tap-grueso (o --tap-min si la escala no lo trae),
+   ítems contiguos sin huecos (el toque cae donde cae, nunca entre dos acciones) y la tarjeta entera
+   tocable por el ::after del enlace principal, posicionado contra el tr; los demás controles, encima. */
+@media (pointer: coarse) {
+  .menu__btn { min-width: var(--tap-grueso, var(--tap-min)); min-height: var(--tap-grueso, var(--tap-min)); }
+  .menu__list { padding: 0; gap: 0; }
+  .menu__item { min-height: var(--tap-grueso, var(--tap-min)); }
+  @container dtabla (max-width: 760px) {
+    .dtable--tarjetas .fila-enlace::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+    .dtable--tarjetas tbody tr a:not(.fila-enlace),
+    .dtable--tarjetas tbody tr button,
+    .dtable--tarjetas tbody tr details { position: relative; z-index: 2; }
+  }
+}
+/* Con ratón: el hover vive sólo acá; la tarjeta no es enlace. */
+@media (hover: hover) and (pointer: fine) {
+  .dtable tbody tr:hover { background: var(--bg); }
+  .menu__btn:hover,
+  .menu__item:hover { background: var(--bg); }
+}
+
+/* Cajón de navegación (EW §7.1): deja 56 px de fondo tocable para cerrarlo. Cierra al navegar y con
+   Atrás; si cerró por navegación, el foco va al h1 de la página nueva (regla, verificación manual). */
+.drawer { position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 10; inline-size: min(350px, calc(100vw - 56px)); overflow-y: auto; padding: var(--space-4); background: var(--surface); border-inline-end: 1px solid var(--line); }
+.drawer[hidden] { display: none; }
+
+/* Insignia: el veredicto se dice con palabras, sin ícono */
+.badge { display: inline-block; padding: 0 var(--space-2); border-radius: var(--r-pill); background: var(--primario-tint); color: var(--primario); font-size: var(--fs-caption); font-weight: 600; }
+
+/* Estado vacío: ícono en círculo tintado, título, consecuencia y acción (P-06) */
+.msg-state { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-7) var(--space-5); text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-3); }
+.msg-state--empty { border-style: dashed; }
+.msg-state__icon-wrap { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--primario-tint); color: var(--primario); }
+.msg-state__title { margin: 0; font-size: var(--fs-title); }
+.msg-state__text { margin: 0; color: var(--muted); max-width: 48ch; }
+
+/* Alerta de error */
+.alerta { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border-radius: var(--r-2); }
+.alerta p { margin: 0; }
+.alerta--error { background: var(--danger-tint); color: var(--danger); }
+
+/* Cargando: esqueletos */
+.skel { height: 1rem; margin: var(--space-2) 0; border-radius: var(--r-1); background: var(--line); }
+.skel--corto { width: 70%; }
+
+/* Texto secundario y sólo para lectores */
+.nota { color: var(--muted); font-size: var(--fs-sm); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento · Panel de control · Maqueta</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/componentes.css">
+<link rel="stylesheet" href="assets/propio.css">
+<link rel="stylesheet" href="assets/maqueta.css">
+<link rel="stylesheet" href="assets/escala.css">
+<script src="assets/maqueta.js" defer></script>
+</head>
+<body>
+<main class="mq-superficie" data-vista="VIEW-08" data-cu="REQ-HIS-Seguimiento REQ-REG-Fuera-De-Regla REQ-REG-Repetidos-Por-Huella" data-actor="Coordinación"
+      data-estados="vacio cargando datos error" data-estado="datos">
+<nav class="mq-bar" aria-label="Estados de la maqueta">
+  <span class="mq-sello">VIEW-08 · v1 · 2026-12-19 · iteración 0</span>
+  <button type="button" class="mq-bar__btn" data-ir="vacio">Sin respuestas</button><button type="button" class="mq-bar__btn" data-ir="cargando">Cargando</button><button type="button" class="mq-bar__btn" data-ir="datos">Con datos</button><button type="button" class="mq-bar__btn" data-ir="error">Error</button>
+</nav>
+<div class="head"><div><h1>Seguimiento</h1><p class="head__bajada">Lo que llega por día, por encuestador y por localidad, con sus marcas.</p></div></div>
+<section class="mq-estado" data-estado="vacio" aria-label="Sin respuestas">
+<div class="msg-state msg-state--empty"><span class="msg-state__icon-wrap"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 13 7 5h10l2 8v6H5z"/></svg></span><h2 class="msg-state__title">Todavía no llegó ninguna respuesta</h2><p class="msg-state__text">En el período activo de la edición no hay respuestas recibidas. Aparecen cuando los teléfonos sincronizan.</p></div>
+</section>
+<section class="mq-estado" data-estado="cargando" aria-label="Cargando" aria-busy="true">
+<div class="panel"><div class="panel-body"><p class="nota">Recuperando el seguimiento…</p><div class="skel"></div><div class="skel"></div><div class="skel skel--corto"></div></div></div>
+</section>
+<section class="mq-estado" data-estado="datos" aria-label="Con datos">
+<div class="emu-cifras"><div class="emu-cifra"><span class="emu-cifra__valor">1.284</span>Recibidas en el período</div><div class="emu-cifra"><span class="emu-cifra__valor">12</span>Observadas</div><div class="emu-cifra"><span class="emu-cifra__valor">3</span>Fuera de período</div><div class="emu-cifra"><span class="emu-cifra__valor">5</span>Posibles repetidas</div></div><div class="emu-filtros"><div class="form-field"><label class="form-label" for="f0">Día</label><select class="input" id="f0"><option>Todos</option></select></div><div class="form-field"><label class="form-label" for="f1">Encuestador</label><select class="input" id="f1"><option>Todos</option></select></div><div class="form-field"><label class="form-label" for="f2">Localidad</label><select class="input" id="f2"><option>Todas</option></select></div></div><div class="panel"><div class="panel-header"><h2 class="panel-header__title">Lo que llegó</h2></div><div class="panel-body"><div class="dtable-wrap"><table class="dtable dtable--tarjetas"><thead><tr><th scope="col">Día</th><th scope="col">Encuestador</th><th scope="col">Localidad</th><th scope="col">Recibidas</th><th scope="col">Marcas</th></tr></thead><tbody><tr><td data-label="Día">19/12</td><td data-label="Encuestador">encuestador.01</td><td data-label="Localidad">San Justo (Santa Fe)</td><td data-label="Recibidas">42</td><td data-label="Marcas"><span class="badge emu-badge--peligro">2 observadas</span></td></tr><tr><td data-label="Día">19/12</td><td data-label="Encuestador">encuestador.02</td><td data-label="Localidad">Rosario (Santa Fe)</td><td data-label="Recibidas">37</td><td data-label="Marcas">Sin marcas</td></tr><tr><td data-label="Día">18/12</td><td data-label="Encuestador">encuestador.07</td><td data-label="Localidad">San Justo (Buenos Aires)</td><td data-label="Recibidas">18</td><td data-label="Marcas"><span class="badge emu-badge--peligro">3 fuera de período</span></td></tr></tbody></table></div></div></div><p class="nota">El seguimiento no se publica: sólo lo ve quien ingresó al panel.</p><aside class="mq-nota" role="note"><strong>Pregunta abierta:</strong> ¿El seguimiento muestra cada respuesta una por una o sólo cantidades por día, encuestador y localidad? ¿Las posibles repetidas llevan su propia marca?</aside>
+</section>
+<section class="mq-estado" data-estado="error" aria-label="Error">
+<div class="alerta alerta--error" role="alert"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg><p>No se pudo recuperar el seguimiento. Revisá la conexión con el servidor y volvé a cargar la página.</p></div>
+</section>
+</main>
+</body>
+</html>
