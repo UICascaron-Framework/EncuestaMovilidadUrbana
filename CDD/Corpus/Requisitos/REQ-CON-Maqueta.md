@@ -1,0 +1,170 @@
+---
+id: REQ-CON-Maqueta
+version: 1
+gobierno: humano           # la aprobación de la maqueta es K3
+aprobado:                  # <persona> <AAAA-MM-DD>
+estilo: Estilo-Web         # alias del conocimiento de estilo (lock)
+rutas:
+  - maqueta/**
+---
+# Maqueta del producto
+
+## Índice
+
+1. [Alcance](#1-alcance)
+2. [Pantallas](#2-pantallas)
+3. [Tokens y hojas](#3-tokens-y-hojas)
+4. [Guardias](#4-guardias)
+5. [Validación](#5-validación)
+6. [Hallazgos al dueño](#6-hallazgos-al-dueño)
+
+## 1. Alcance
+
+<!-- Qué pantallas entran en la línea base. Se activa con requiere_maqueta: true en el lock.
+Cómo se arma (Knowledge-Estilo-Web §3 y §5):
+  1. Copiar de <FW>/CDD/Templates/Maqueta/: vista.html → maqueta/<vista>.html (una por pantalla);
+     componentes.css, maqueta.css, maqueta.js, escala.css → maqueta/assets/ (sin editar, salvo la
+     cabecera de deuda de escala.css); tokens.css → maqueta/assets/tokens.css y reemplazar los
+     marcadores grises por la marca del producto.
+  2. En cada vista: data-vista, data-cu, data-actor, data-estados (piso: vacio cargando datos error),
+     data-estado inicial, sello y una section.mq-estado por estado declarado.
+  3. Lo propio del producto va en maqueta/assets/propio.css, con su prefijo y por selector de componente.
+  4. Correr las guardias de §4 hasta 0. -->
+
+## 2. Pantallas
+
+Línea base: seis pantallas de la app (teléfono, convención móvil de UICascaron) y dos del panel de control (escritorio, con reflujo a 360 px). Lo que el corpus no dice va como pregunta abierta en la pantalla (`mq-nota`); la marca (nombre visible, emblema y color) no está definida y se pregunta en el inicio de la app.
+
+| Pantalla | Archivo | Historia |
+|---|---|---|
+| VIEW-01 Inicio de la app (marca) | `maqueta/app-splash.html` | REQ-REG-Sesion-Sin-Senal, REQ-HIS-Actualizar-Cuestionario |
+| VIEW-02 Ingreso con usuario y clave, y desbloqueo | `maqueta/app-ingreso.html` | REQ-REG-Sesion-Sin-Senal, REQ-ENT-Encuestador (ADR-0003) |
+| VIEW-03 Primer ingreso | `maqueta/app-primer-ingreso.html` | REQ-HIS-Primer-Ingreso |
+| VIEW-04 Consentimiento | `maqueta/app-consentimiento.html` | REQ-HIS-Consentimiento, REQ-REG-Datos-Personales, REQ-REG-Repetidos-Por-Huella |
+| VIEW-05 Tomar una encuesta | `maqueta/app-encuesta.html` | REQ-HIS-Tomar-Encuesta, REQ-REG-Requisito-Visible, REQ-REG-Rangos-De-La-Respuesta, REQ-HIS-Terminar-Con-Su-Version |
+| VIEW-06 Sin señal y envío pendiente | `maqueta/app-envios.html` | REQ-HIS-Envio-Automatico, REQ-HIS-Forzar-Sincronizacion, REQ-REG-Estado-De-Lo-No-Confirmado |
+| VIEW-07 Encuestadores (panel) | `maqueta/panel-encuestadores.html` | REQ-HIS-Encuestadores, REQ-ENT-Encuestador, REQ-REG-Baja-Corta-Sesion (ADR-0005) |
+| VIEW-08 Seguimiento (panel) | `maqueta/panel-seguimiento.html` | REQ-HIS-Seguimiento, REQ-REG-Fuera-De-Regla, REQ-REG-Repetidos-Por-Huella |
+
+<!-- Tabla VIEW·estado: una fila por estado de cada vista. La columna data-estado lleva exactamente
+los valores de data-estados de la vista; cada uno tiene su section.mq-estado. -->
+
+| Vista | Estado | data-estado | Cómo se demuestra |
+|---|---|---|---|
+| VIEW-01 | Arrancando | `cargando` | Emblema de marcador de posición y aviso de preparación; abre en este estado |
+| VIEW-01 | Sin sesión | `vacio` | Teléfono sin sesión: pide ingresar, que necesita señal |
+| VIEW-01 | Con sesión | `datos` | Sesión vigente: pide desbloquear con la seguridad del teléfono |
+| VIEW-01 | Actualización fallida | `error` | La definición nueva no verifica y sigue la versión anterior |
+| VIEW-02 | Formulario | `vacio` | Usuario y clave contra el servidor; pregunta por la clave olvidada |
+| VIEW-02 | Verificando | `cargando` | Esqueletos mientras el servidor verifica |
+| VIEW-02 | Desbloqueo | `datos` | Sesión vigente: huella o PIN |
+| VIEW-02 | Clave incorrecta | `error` | Usuario o clave no coinciden, o cuenta inhabilitada o dada de baja |
+| VIEW-02 | Sin señal | `sin-senal` | Ingresar pide señal; con la sesión vencida se sigue encuestando |
+| VIEW-03 | Cambiar la clave | `vacio` | Clave provisoria a cambiar antes de encuestar |
+| VIEW-03 | Configurar desbloqueo | `desbloqueo` | Desbloqueo obligatorio con huella o PIN |
+| VIEW-03 | Bajando datos | `cargando` | Descarga del cuestionario vigente y de las localidades |
+| VIEW-03 | Listo | `datos` | Versión del cuestionario y localidades en el teléfono |
+| VIEW-03 | Sin descarga | `error` | La descarga falla: el primer ingreso necesita señal hasta el final |
+| VIEW-04 | Explicación | `datos` | Finalidad de cada dato y si es optativo; no promete la llamada de control |
+| VIEW-04 | Datos opcionales | `form` | Teléfono, nombre y DNI optativos; pregunta filtro sin texto |
+| VIEW-04 | No consiente | `vacio` | Sigue la encuesta sin teléfono, nombre ni DNI |
+| VIEW-04 | Cargando | `cargando` | Esqueletos mientras se arma la explicación |
+| VIEW-04 | Teléfono inválido | `error` | Formato inválido; se corrige o se deja vacío |
+| VIEW-05 | Sin cuestionario | `vacio` | Sin definición en el teléfono: ingresar con señal |
+| VIEW-05 | Cargando | `cargando` | Abre la versión del cuestionario |
+| VIEW-05 | Paso 1 | `datos` | Requisito de cada pregunta antes del campo; localidades homónimas con su provincia |
+| VIEW-05 | Fuera de regla | `form-error` | Distancia fuera de rango: no avanza y dice qué falta |
+| VIEW-05 | Resumen | `resumen` | Resumen que se confirma con la persona antes de guardar |
+| VIEW-05 | Guardada | `exito` | Guardada con su versión; «Por enviar» sube |
+| VIEW-05 | Error | `error` | No se pudo guardar en el teléfono; lo respondido queda |
+| VIEW-06 | Sin señal, con pendientes | `datos` | «Por enviar: 3», chip «Sin señal» y botón para sincronizar |
+| VIEW-06 | Nada por enviar | `vacio` | «Por enviar: 0»: todo confirmado |
+| VIEW-06 | Enviando | `cargando` | Envío en curso |
+| VIEW-06 | Rechazada o con error | `error` | Rechazada con su motivo y con error en Diagnóstico; no se reintentan |
+| VIEW-07 | Sin encuestadores | `vacio` | Lista vacía y alta del primero |
+| VIEW-07 | Cargando | `cargando` | Esqueletos de la lista |
+| VIEW-07 | Con datos | `datos` | Tabla con estado y clave; resetear, inhabilitar y dar de baja en el menú de la fila |
+| VIEW-07 | Alta | `alta` | Alta con clave provisoria; pregunta por cómo llega la clave |
+| VIEW-07 | Error | `error` | Falla al recuperar la lista |
+| VIEW-08 | Sin respuestas | `vacio` | Nada recibido en el período activo |
+| VIEW-08 | Cargando | `cargando` | Esqueletos del seguimiento |
+| VIEW-08 | Con datos | `datos` | Cifras, filtros por día, encuestador y localidad, y marcas «observada» y «fuera de período» |
+| VIEW-08 | Error | `error` | Falla al recuperar el seguimiento |
+
+## 3. Tokens y hojas
+
+<!-- Hoja de tokens de la maqueta (fuente) y su copia o traducción en la app (destino).
+Los pares texto/fondo que la maqueta usa se declaran en la misma hoja, uno por línea en un comentario:
+  /* contraste: --texto sobre --fondo texto      (4,5:1)
+     contraste: --borde-control sobre --superficie ui   (3:1, borde o ícono que identifica un control) */
+Se declara todo par que aparece en una pantalla; un borde sólo decorativo no se declara.
+tokens.css define los roles que consumen componentes.css y escala.css (Knowledge-Estilo-Web §3), en claro
+y oscuro; un producto con prefijo propio los define como puente (--primario: var(--<pfx>-primario)).
+La escala por rol se carga ÚLTIMA y no lleva colores. Regla completa: Knowledge-Estilo-Web §2.1 y §3. -->
+
+| Hoja | Rol | Orden de carga |
+|---|---|---|
+| `maqueta/assets/tokens.css` | Marca: roles de color en claro y oscuro, pares de contraste | 1 |
+| `maqueta/assets/componentes.css` | Componentes del cascarón (copia sin editar) | 2 |
+| `maqueta/assets/propio.css` | Componentes propios del producto, prefijo `emu-`, y la regla de `mq-nota` que `maqueta.css` no trae | 3 |
+| `maqueta/assets/maqueta.css` | Instrumento `mq-` (sólo maqueta) | 4 |
+| `maqueta/assets/escala.css` | Escala por rol y correcciones por selector de componente | Última |
+
+## 4. Guardias
+
+```bash
+python3 <FW>/CDD/Gates/cdd.py tokens maqueta/assets/tokens.css <destino>   # bloquea
+python3 <FW>/CDD/Gates/cdd.py estilo maqueta/assets/escala.css <copia>     # bloquea, si hay copia literal
+python3 <FW>/CDD/Gates/cdd.py clases --hojas maqueta/assets/*.css --usos maqueta/*.html maqueta/assets/*.js   # bloquea, línea base 0
+python3 <FW>/CDD/Gates/cdd.py contraste maqueta/assets/tokens.css          # bloquea: pares declarados, cada tema
+python3 <FW>/CDD/Gates/cdd.py reflujo maqueta/*.html                        # bloquea: desborde 0 en 320, 360, 768, 1024 y 1440, cada estado
+python3 <FW>/CDD/Gates/cdd.py rotulos maqueta/*.html                        # bloquea: sin códigos del proceso visibles, una primaria por estado
+```
+
+<!-- reflujo necesita Chromium en el host (o --navegador RUTA); sin navegador sale 2 «sin instrumento» y la vista
+no se da por verificada. Una tabla con más de dos columnas lleva dtable--tarjetas y data-label en cada td; las
+acciones de fila van en el menú (details.menu) y lo destructivo, sólo ahí y con data-destructivo
+(Knowledge-Estilo-Web §7.1). Con --captura DIR se guarda la captura de cada vista en cada ancho dado; --estado E captura ese estado. -->
+
+<!-- rotulos: el texto visible (y aria-label, alt, placeholder, title) no muestra CU-, VIEW-, RN-, ADR-, REQ-,
+PAR-, SPR-, LAZ- ni los prefijos propios del producto, que se declaran con --prefijos (la lista se reemplaza
+entera). La trazabilidad va en data-vista, data-cu o un data-* propio, o en un archivo; el sello, las notas y la
+barra de estados (mq-sello, mq-nota, mq-bar) pueden llevarla. Si la cabecera tiene la primaria, la acción de un
+estado va como btn (Knowledge-Estilo-Web §6.1). -->
+
+## 5. Validación
+
+<!--
+Cada iteración de validación con quien valida deja una fila. Se muestra por el orquestador 01, §3 paso 11. Dos caminos:
+  A · parche sin concepto: corrección cosmética o de disposición que no cambia vista, historia, regla,
+      actor ni estado. Se aplica en la maqueta y se registra acá (LAZ: —).
+  B · reporte con concepto: todo lo demás. Abre un registro del lazo (<FW>/CDD/Orchestrator/08-Realimentar.md)
+      ANTES de tocar la maqueta; la matriz de propagación está en su §4. La maqueta no decide nada.
+Tope: tres iteraciones de corrección. La tercera corrección se muestra una vez más; si no queda aprobada, se detiene: se informa
+qué quedó pendiente y el caso pasa a la persona, que decide si vuelve a la especificación.
+La aprobación (aprobado:) se escribe recién con todos los LAZ de la maqueta en `especificado` o `descartado`.
+Iteración: toda ronda con observación lleva número, también la que aprueba sin corrección (Camino —). El tope
+cuenta las rondas con Camino A o B, desde IA.CDD 0.8.0; si la persona decide seguir, vuelve a contar desde cero. Una regeneración por norma y las filas anteriores llevan —.
+Capturas: cada fila con observación deja, de lo observado, una a 1440 y otra a 360 px en
+<COM>/Validacion-Maqueta/iteracion-NN/, con NN igual a la Iteración. Sin capturas retroactivas.
+Aprobación suspendida: mientras un LAZ abierto tenga `origen: maqueta` o nombre este contrato, la aprobación queda
+suspendida toda, sin borrar `aprobado:`. `cdd.py lazo` avisa; `--exigir-maqueta` falla y detiene el recorte. El
+filtro es por texto: un LAZ que toca una pantalla sin nombrar el contrato lo marca la revisión. Si el cierre del LAZ
+cambió la maqueta, hace falta firma nueva; la guardia no lo mira y su verde no certifica qué cubre la firma.
+-->
+
+| Iteración | Fecha | Vía (persona, mesa, prompt, a mano) | Observación literal | Camino (A/B/—) | Cambio en la maqueta | LAZ |
+|---|---|---|---|---|---|---|
+
+## 6. Hallazgos al dueño
+
+<!--
+Una fila por falla medida (cdd.py contraste u otra medición con cifra) en una capa que no es de este producto:
+el sistema de diseño de la organización, un paquete o una plantilla ajena. La capa ajena no se toca: se corrige
+en la capa propia (una hoja posterior que redefine el valor) y se eleva al dueño con la cifra y el reemplazo
+propuesto. Lo que falla en la capa propia no va acá: se corrige y la guardia vuelve a 0. No se rebaja el umbral
+ni se retira el par. La fila se cierra (Estado: cerrado) cuando el dueño responde; mientras tanto queda abierta.
+-->
+
+| Fecha | Capa dueña | Par | Tema | Razón medida | Umbral | Corrección en la capa propia | Elevado a / vía | Estado |
+|---|---|---|---|---|---|---|---|---|

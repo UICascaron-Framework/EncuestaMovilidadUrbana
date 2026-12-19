@@ -1,0 +1,57 @@
+/* ============================================================================
+   propio.css · componentes propios de EncuestaMovilidadUrbana (prefijo emu-)
+   ----------------------------------------------------------------------------
+   Sin colores literales: usa los roles de tokens.css. Rige la convención móvil
+   de UICascaron: una barra superior de 56 px, navegación inferior de 72 px con
+   3 a 5 destinos, objetivos tocables de 48 px, unidades en rem.
+   ============================================================================ */
+:root { --emu-tap: 48px; --emu-barra: 56px; --emu-nav: 72px; }
+
+/* Anotación de la maqueta (instrumento): pregunta abierta en lenguaje llano.
+   Knowledge-Estilo-Web §6.1 nombra mq-nota, pero maqueta.css no la define. */
+.mq-nota { margin: var(--space-3) 0; padding: var(--space-3); border: 1px dashed var(--borde-control); border-radius: var(--r-2); background: var(--surface); color: var(--ink); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+
+/* Teléfono: marco de la app dentro de la maqueta */
+.emu-telefono { max-width: 25.75rem; margin: var(--space-4) auto 0; border: 1px solid var(--line); border-radius: var(--r-3); background: var(--bg); }
+.emu-barra { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--space-1); min-height: var(--emu-barra); padding: 0 0 0 var(--space-2); border-bottom: 1px solid var(--line); background: var(--surface); }
+.emu-barra__nombre { flex: 1 1 0; min-width: 0; margin: 0; font-size: var(--fs-sm); line-height: var(--lh-tight); overflow-wrap: anywhere; }
+.emu-barra .menu__btn { min-width: var(--emu-tap); min-height: var(--emu-tap); justify-content: center; }
+.emu-emblema { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px dashed var(--borde-control); border-radius: var(--r-1); color: var(--muted); font-size: var(--fs-caption); font-weight: 700; }
+.emu-emblema--grande { width: 96px; height: 96px; border-width: 2px; border-radius: var(--r-3); font-size: var(--fs-display); }
+.emu-chip { display: inline-flex; align-items: center; gap: var(--space-1); flex: none; padding: 0 var(--space-1); border: 1px solid var(--borde-control); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font-size: var(--fs-caption); white-space: nowrap; }
+.emu-contenido { padding: var(--space-4); }
+.emu-contenido h2 { margin: 0 0 var(--space-2); font-size: var(--fs-title); line-height: var(--lh-snug); }
+/* El foco con Tab no queda debajo de las barras fijas: el desplazamiento al foco deja su lugar. */
+:root:has(.emu-nav) { scroll-padding-block-end: calc(var(--emu-nav) + var(--space-2)); }
+:root:has(.emu-barra) { scroll-padding-block-start: calc(var(--emu-barra) + var(--space-2)); }
+.emu-nav { position: sticky; bottom: 0; z-index: 2; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; min-height: var(--emu-nav); border-top: 1px solid var(--line); background: var(--surface); }
+.emu-nav__item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: var(--emu-tap); padding: var(--space-1); color: var(--muted); font-size: var(--fs-caption); line-height: var(--lh-tight); position: relative; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+.emu-nav__item .emu-insignia { position: absolute; top: var(--space-1); left: calc(50% + 6px); }
+.emu-nav__item[aria-current="page"] { color: var(--primario); font-weight: 700; }
+.emu-insignia { display: inline-block; min-width: 1.25rem; padding: 0 var(--space-1); border-radius: var(--r-pill); background: var(--primario); color: var(--sobre-primario); font-size: var(--fs-caption); font-weight: 700; text-align: center; }
+.emu-telefono .btn, .emu-telefono .input { min-height: var(--emu-tap); }
+.emu-telefono .input { width: 100%; box-sizing: border-box; }
+.emu-acciones { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.emu-acciones .btn { flex: 1 1 8rem; justify-content: center; }
+.emu-splash { display: grid; place-items: center; gap: var(--space-3); min-height: 24rem; padding: var(--space-5) var(--space-4); text-align: center; }
+.emu-splash__titulo { margin: 0; font-size: var(--fs-title); line-height: var(--lh-snug); }
+.emu-splash__titulo--error { padding: var(--space-4) var(--space-4) 0; }
+.emu-requisito { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
+.emu-progreso { width: 100%; height: 0.5rem; accent-color: var(--primario); }
+.emu-opcion { display: flex; align-items: center; gap: var(--space-3); min-height: var(--emu-tap); }
+.emu-opcion input { width: 1.25rem; height: 1.25rem; accent-color: var(--primario); }
+.emu-grupo { margin: 0 0 var(--space-4); padding: 0; border: 0; }
+.emu-grupo legend { padding: 0; font-weight: 600; }
+.emu-lista { margin: 0; padding: 0; list-style: none; }
+.emu-lista__item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); min-height: var(--emu-tap); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.emu-badge--peligro { background: var(--danger-tint); color: var(--danger); }
+.emu-resumen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-2) var(--space-3); margin: 0; }
+.emu-resumen dt { color: var(--muted); overflow-wrap: anywhere; }
+.emu-resumen dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Panel de control (escritorio, con reflujo a 360) */
+.emu-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
+.emu-cifra { padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); }
+.emu-cifra__valor { display: block; font-size: var(--fs-display); line-height: var(--lh-tight); font-weight: 700; }
+.emu-filtros { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); }
+.emu-filtros .form-field { flex: 1 1 12rem; margin: 0; }

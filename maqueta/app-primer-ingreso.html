@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primer ingreso · Maqueta</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/componentes.css">
+<link rel="stylesheet" href="assets/propio.css">
+<link rel="stylesheet" href="assets/maqueta.css">
+<link rel="stylesheet" href="assets/escala.css">
+<script src="assets/maqueta.js" defer></script>
+<script src="assets/recorrido.js" defer></script>
+</head>
+<body>
+<main class="mq-superficie" data-vista="VIEW-03" data-cu="REQ-HIS-Primer-Ingreso" data-actor="Encuestador"
+      data-estados="vacio desbloqueo cargando datos error" data-estado="vacio">
+<nav class="mq-bar" aria-label="Estados de la maqueta">
+  <span class="mq-sello">VIEW-03 · v1 · 2026-12-19 · iteración 0</span>
+  <button type="button" class="mq-bar__btn" data-ir="vacio">Cambiar la clave</button><button type="button" class="mq-bar__btn" data-ir="desbloqueo">Configurar desbloqueo</button><button type="button" class="mq-bar__btn" data-ir="cargando">Bajando datos</button><button type="button" class="mq-bar__btn" data-ir="datos">Listo</button><button type="button" class="mq-bar__btn" data-ir="error">Sin descarga</button>
+</nav>
+<div class="emu-telefono">
+<header class="emu-barra"><span class="emu-emblema" aria-hidden="true">?</span><h1 class="emu-barra__nombre">Nombre</h1><span class="emu-chip">Con señal</span></header>
+<div class="emu-contenido">
+<section class="mq-estado" data-estado="vacio" aria-label="Cambiar la clave">
+<progress class="emu-progreso" value="1" max="3">Paso 1 de 3</progress><h2>Cambiá la clave provisoria</h2><p class="nota">Es tu primer ingreso: antes de encuestar, elegí una clave nueva.</p><div class="form-field"><label class="form-label" for="nueva">Clave nueva</label><input class="input" id="nueva" type="password" value="" aria-describedby="nueva-q"><aside class="mq-nota" role="note" id="nueva-q"><strong>Pregunta abierta:</strong> ¿Qué requisitos tiene la clave nueva (largo, caracteres)? El corpus no los fija.</aside></div><div class="form-field"><label class="form-label" for="repite">Repetí la clave nueva</label><input class="input" id="repite" type="password" value=""></div><div class="emu-acciones"><a class="btn btn--primario" href="?estado=desbloqueo" data-ir="desbloqueo">Guardar la clave</a></div>
+</section>
+<section class="mq-estado" data-estado="desbloqueo" aria-label="Configurar desbloqueo">
+<progress class="emu-progreso" value="2" max="3">Paso 2 de 3</progress><h2>Configurá el desbloqueo</h2><p class="nota">La app se abre con la huella o el PIN del teléfono. Es obligatorio para encuestar.</p><div class="emu-acciones"><a class="btn btn--primario" href="?estado=datos" data-ir="datos">Configurar huella o PIN</a></div>
+</section>
+<section class="mq-estado" data-estado="cargando" aria-label="Bajando datos" aria-busy="true">
+<div class="panel"><div class="panel-body"><p class="nota">Bajando el cuestionario vigente y las localidades…</p><div class="skel"></div><div class="skel"></div><div class="skel skel--corto"></div></div></div>
+</section>
+<section class="mq-estado" data-estado="datos" aria-label="Listo">
+<progress class="emu-progreso" value="3" max="3">Paso 3 de 3</progress><h2>Listo para encuestar sin señal</h2><dl class="emu-resumen"><dt>Cuestionario</dt><dd>Versión 3</dd><dt>Localidades</dt><dd>128, de 4 provincias</dd></dl><div class="emu-acciones"><a class="btn btn--primario" href="app-encuesta.html">Empezar</a></div>
+</section>
+<section class="mq-estado" data-estado="error" aria-label="Sin descarga">
+<div class="alerta alerta--error" role="alert"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg><p>No se pudo bajar el cuestionario. El primer ingreso necesita señal hasta el final: buscá conexión y reintentá.</p></div><div class="emu-acciones"><a class="btn btn--primario" href="#">Reintentar</a></div>
+</section>
+</div>
+
+</div>
+</main>
+</body>
+</html>

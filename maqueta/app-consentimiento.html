@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consentimiento · Maqueta</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/componentes.css">
+<link rel="stylesheet" href="assets/propio.css">
+<link rel="stylesheet" href="assets/maqueta.css">
+<link rel="stylesheet" href="assets/escala.css">
+<script src="assets/maqueta.js" defer></script>
+<script src="assets/recorrido.js" defer></script>
+</head>
+<body>
+<main class="mq-superficie" data-vista="VIEW-04" data-cu="REQ-HIS-Consentimiento REQ-REG-Datos-Personales REQ-REG-Repetidos-Por-Huella" data-actor="Encuestador con la persona encuestada"
+      data-estados="datos form vacio cargando error" data-estado="datos">
+<nav class="mq-bar" aria-label="Estados de la maqueta">
+  <span class="mq-sello">VIEW-04 · v1 · 2026-12-19 · iteración 0</span>
+  <button type="button" class="mq-bar__btn" data-ir="datos">Explicación</button><button type="button" class="mq-bar__btn" data-ir="form">Datos opcionales</button><button type="button" class="mq-bar__btn" data-ir="vacio">No consiente</button><button type="button" class="mq-bar__btn" data-ir="cargando">Cargando</button><button type="button" class="mq-bar__btn" data-ir="error">Teléfono inválido</button>
+</nav>
+<div class="emu-telefono">
+<header class="emu-barra"><span class="emu-emblema" aria-hidden="true">?</span><h1 class="emu-barra__nombre">Nombre</h1><span class="emu-chip">Sin señal</span><details class="menu"><summary class="menu__btn" aria-label="Más opciones"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="none" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></summary><div class="menu__list"><a class="menu__item" href="#">Diagnóstico</a><a class="menu__item" href="#">Versión del cuestionario</a><a class="menu__item" href="#">Cerrar sesión</a></div></details></header>
+<div class="emu-contenido">
+<section class="mq-estado" data-estado="datos" aria-label="Explicación">
+<h2>Antes de pedir datos personales</h2><dl class="emu-resumen"><dt>Teléfono · optativo</dt><dd>Sirve para detectar si la persona ya respondió. El número no se guarda en el servidor.</dd><dt>Nombre · optativo</dt><dd>Finalidad por definir.</dd><dt>DNI · optativo</dt><dd>Finalidad por definir.</dd></dl><p class="nota">Si no consiente, la encuesta sigue igual, sin estos datos.</p><div class="emu-acciones"><a class="btn" href="?estado=vacio" data-ir="vacio">No consiente</a><a class="btn btn--primario" href="?estado=form" data-ir="form">Consiente</a></div><aside class="mq-nota" role="note"><strong>Pregunta abierta:</strong> ¿Para qué se usan el nombre y el DNI en esta encuesta? La pantalla tiene que decir la finalidad de cada dato, y el corpus no la da.</aside>
+</section>
+<section class="mq-estado" data-estado="form" aria-label="Datos opcionales">
+<fieldset class="emu-grupo"><legend>Datos opcionales de la persona</legend><p class="emu-requisito">Cada dato se pide sólo si la persona consiente. El correo no se pide.</p></fieldset><div class="form-field"><label class="form-label" for="tel">Teléfono (optativo)</label><input class="input" id="tel" type="tel" value="341 555 0182"></div><div class="form-field"><label class="form-label" for="nom">Nombre (optativo)</label><input class="input" id="nom" type="text" value=""></div><div class="form-field"><label class="form-label" for="dni">DNI (optativo)</label><input class="input" id="dni" type="text" value=""></div><div class="emu-acciones"><a class="btn btn--primario" href="app-encuesta.html">Seguir con la encuesta</a></div><aside class="mq-nota" role="note"><strong>Pregunta abierta:</strong> ¿Cuál es la pregunta filtro que acompaña al teléfono y qué dice? El corpus la nombra sin texto.</aside>
+</section>
+<section class="mq-estado" data-estado="vacio" aria-label="No consiente">
+<div class="msg-state msg-state--empty"><span class="msg-state__icon-wrap"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 13 7 5h10l2 8v6H5z"/></svg></span><h2 class="msg-state__title">Sin datos personales</h2><p class="msg-state__text">La persona no consintió: no se guardan su teléfono, su nombre ni su DNI.</p><a class="btn btn--primario" href="app-encuesta.html">Seguir con la encuesta</a></div>
+</section>
+<section class="mq-estado" data-estado="cargando" aria-label="Cargando" aria-busy="true">
+<div class="panel"><div class="panel-body"><p class="nota">Preparando la explicación del cuestionario…</p><div class="skel"></div><div class="skel"></div><div class="skel skel--corto"></div></div></div>
+</section>
+<section class="mq-estado" data-estado="error" aria-label="Teléfono inválido">
+<div class="alerta alerta--error" role="alert"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg><p>El teléfono no tiene un formato válido. Corregilo o dejalo vacío para seguir.</p></div><div class="form-field"><label class="form-label" for="tel2">Teléfono (optativo)</label><input class="input" id="tel2" type="tel" value="55 01" aria-invalid="true" aria-describedby="tel2-e"><p class="form-error" id="tel2-e">Revisá el número: faltan dígitos.</p></div><div class="emu-acciones"><a class="btn btn--primario" href="app-encuesta.html">Seguir con la encuesta</a></div>
+</section>
+</div>
+<nav class="emu-nav" aria-label="Destinos"><a class="emu-nav__item" href="app-encuesta.html" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M7 5H5v15h14V5h-2"/><path d="M8 12h8M8 16h5"/></svg><span>Encuestar</span></a><a class="emu-nav__item" href="app-envios.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7z"/></svg><span class="emu-insignia" aria-label="3 por enviar">3</span><span>Por enviar</span></a><a class="emu-nav__item" href="#"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/></svg><span>Diagnóstico</span></a></nav>
+</div>
+</main>
+</body>
+</html>

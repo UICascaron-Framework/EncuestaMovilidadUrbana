@@ -4,6 +4,12 @@
 >
 > `fecha: 2026-12-12` · `persona: PO de EncuestaMovilidadUrbana` · `entrevistador: Mi-Claudia (seguimiento del PO)` · `ronda: 12` · `clase: K3`
 
+## Índice
+
+- [1. Objetivo de la ronda](#1-objetivo-de-la-ronda)
+- [2. Preguntas](#2-preguntas)
+- [3. Lo que preguntó la persona](#3-lo-que-preguntó-la-persona)
+
 ## 1. Objetivo de la ronda
 
 La versión 3 de ADR-0004 suma a `consulta:` el padre de Blazor y los dos `Template-Blazor-*` que el plan cita para los paneles. La juzgó un auditor el 2026-12-11 y esperaba la K3 del PO (I-6).
