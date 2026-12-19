@@ -1,6 +1,6 @@
 ---
 id: REQ-CON-Maqueta
-version: 1
+version: 2
 gobierno: humano           # la aprobación de la maqueta es K3
 aprobado:                  # <persona> <AAAA-MM-DD>
 estilo: Estilo-Web         # alias del conocimiento de estilo (lock)
@@ -78,8 +78,9 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 | VIEW-05 | Guardada | `exito` | Guardada con su versión; «Por enviar» sube |
 | VIEW-05 | Error | `error` | No se pudo guardar en el teléfono; lo respondido queda |
 | VIEW-06 | Sin señal, con pendientes | `datos` | «Por enviar: 3», chip «Sin señal» y botón para sincronizar |
+| VIEW-06 | Con señal, con pendientes | `con-senal` | «Por enviar: 3», chip «Con señal»; «Sincronizar ahora» empieza el envío y lleva a «Enviando» (LAZ-0003) |
 | VIEW-06 | Nada por enviar | `vacio` | «Por enviar: 0»: todo confirmado |
-| VIEW-06 | Enviando | `cargando` | Envío en curso |
+| VIEW-06 | Enviando | `cargando` | Envío en curso, con el chip «Con señal» |
 | VIEW-06 | Rechazada o con error | `error` | Rechazada con su motivo y con error en Diagnóstico; no se reintentan |
 | VIEW-07 | Sin encuestadores | `vacio` | Lista vacía y alta del primero |
 | VIEW-07 | Cargando | `cargando` | Esqueletos de la lista |
@@ -155,6 +156,8 @@ cambió la maqueta, hace falta firma nueva; la guardia no lo mira y su verde no 
 
 | Iteración | Fecha | Vía (persona, mesa, prompt, a mano) | Observación literal | Camino (A/B/—) | Cambio en la maqueta | LAZ |
 |---|---|---|---|---|---|---|
+| — | 2026-12-19 | prompt (rondas de juicio de experiencia de usuario anteriores a la validación) | Construcción de las nueve vistas y rondas de juicio sin quien valida | — | Construcción y marca Trayecto | LAZ-0001, LAZ-0002 |
+| 1 | 2026-12-19 | mesa 01 (delegación) | Falta el retorno de la señal en VIEW-06 (M-03) y hay destinos muertos, consentimiento salteado, error fijo, insignia sin color secundario y menú de 40 px | B (más A) | Estado `con-senal` con chip atado al estado; parches M-01, M-02 mínimo, M-05, M-06, M-07, M-08, M-14, M-15 y M-18 | LAZ-0003 |
 
 ## 6. Hallazgos al dueño
 
