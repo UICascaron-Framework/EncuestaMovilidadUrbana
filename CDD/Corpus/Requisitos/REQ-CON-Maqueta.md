@@ -2,7 +2,7 @@
 id: REQ-CON-Maqueta
 version: 3
 gobierno: humano           # la aprobación de la maqueta es K3
-aprobado:                  # <persona> <AAAA-MM-DD>
+aprobado: mesa Validacion-Maqueta/mesa-01 2026-12-19 versión: 3 sha256: d4a1f3e0a1f04f821e6e0e73925eb2e1f20574853fdf2ecc784a0054c89ccdad delegacion: CDD/Testimonios/13-Respuestas.md
 estilo: Estilo-Web         # alias del conocimiento de estilo (lock)
 rutas:
   - maqueta/**
