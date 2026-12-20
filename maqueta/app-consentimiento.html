@@ -9,27 +9,40 @@
 <link rel="stylesheet" href="assets/propio.css">
 <link rel="stylesheet" href="assets/maqueta.css">
 <link rel="stylesheet" href="assets/escala.css">
+<script src="assets/tema.js"></script>
 <script src="assets/maqueta.js" defer></script>
 <script src="assets/recorrido.js" defer></script>
 </head>
 <body>
 <main class="mq-superficie" data-vista="VIEW-04" data-cu="REQ-HIS-Consentimiento REQ-REG-Datos-Personales REQ-REG-Repetidos-Por-Huella" data-actor="Encuestador con la persona encuestada"
-      data-estados="datos form vacio cargando error" data-estado="datos">
+      data-estados="filtro ya-respondio datos no-acepto form vacio abandonada cargando error" data-estado="filtro">
 <nav class="mq-bar" aria-label="Estados de la maqueta">
-  <span class="mq-sello">VIEW-04 · v1 · 2026-12-19 · iteración 3</span>
-  <button type="button" class="mq-bar__btn" data-ir="datos">Explicación</button><button type="button" class="mq-bar__btn" data-ir="form">Datos opcionales</button><button type="button" class="mq-bar__btn" data-ir="vacio">No consiente</button><button type="button" class="mq-bar__btn" data-ir="cargando">Cargando</button><button type="button" class="mq-bar__btn" data-ir="error">Teléfono inválido</button>
+  <span class="mq-sello">VIEW-04 · v2 · 2026-12-20 · iteración 4</span>
+<button type="button" class="mq-bar__btn" data-ir="filtro">Pregunta filtro</button><button type="button" class="mq-bar__btn" data-ir="ya-respondio">Ya había respondido</button><button type="button" class="mq-bar__btn" data-ir="datos">Parte 1 · participar</button><button type="button" class="mq-bar__btn" data-ir="no-acepto">No aceptó</button><button type="button" class="mq-bar__btn" data-ir="form">Parte 2 · datos personales</button><button type="button" class="mq-bar__btn" data-ir="vacio">Sin datos personales</button><button type="button" class="mq-bar__btn" data-ir="abandonada">Abandonada</button><button type="button" class="mq-bar__btn" data-ir="cargando">Cargando</button><button type="button" class="mq-bar__btn" data-ir="error">Teléfono inválido</button>
 </nav>
 <div class="emu-telefono">
 <header class="emu-barra"><span class="emu-emblema" aria-hidden="true"><svg class="emu-emblema__trazo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5.8 11.4Q6.4 6.2 13 6.9" stroke-dasharray="0.01 3"/><circle cx="6" cy="17" r="2.6"/><circle cx="18" cy="7" r="3.4" fill="currentColor" stroke="none"/></svg></span><h1 class="emu-barra__nombre">Trayecto</h1><span class="emu-chip">Sin señal</span><details class="menu"><summary class="menu__btn" aria-label="Más opciones"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="none" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></summary><div class="menu__list"><a class="menu__item" href="#" aria-disabled="true">Diagnóstico (no incluido en esta maqueta)</a><a class="menu__item" href="#" aria-disabled="true">Versión del cuestionario (no incluido en esta maqueta)</a><a class="menu__item" href="app-ingreso.html">Cerrar sesión</a></div></details></header>
 <div class="emu-contenido">
-<section class="mq-estado" data-estado="datos" aria-label="Explicación">
-<h2>Antes de pedir datos personales</h2><dl class="emu-resumen"><dt>Teléfono · optativo</dt><dd>Sirve para detectar si la persona ya respondió. El número no se guarda en el servidor.</dd><dt>Nombre · optativo</dt><dd>Finalidad por definir.</dd><dt>DNI · optativo</dt><dd>Finalidad por definir.</dd></dl><p class="nota">Si no consiente, la encuesta sigue igual, sin estos datos.</p><div class="emu-acciones"><a class="btn" href="?estado=vacio" data-ir="vacio">No consiente</a><a class="btn btn--primario" href="?estado=form" data-ir="form">Consiente</a></div><aside class="mq-nota" role="note"><strong>Pregunta abierta:</strong> ¿Para qué se usan el nombre y el DNI en esta encuesta? La pantalla tiene que decir la finalidad de cada dato, y la especificación no la da.</aside>
+<section class="mq-estado" data-estado="filtro" aria-label="Pregunta filtro">
+<h2>Antes de empezar</h2><p class="emu-pregunta">Buen día. Antes de empezar: ¿ya le hicieron esta encuesta sobre cómo viaja en la ciudad?</p><div class="emu-acciones"><a class="btn" href="?estado=ya-respondio" data-ir="ya-respondio">Sí</a><a class="btn btn--primario" href="?estado=datos" data-ir="datos">No</a><a class="btn" href="?estado=datos" data-ir="datos">No me acuerdo</a></div><aside class="mq-nota" role="note"><strong>REQ-HIS-Pregunta-Filtro:</strong> el administrador ajusta el texto de la pregunta filtro en cada encuesta.</aside>
 </section>
-<section class="mq-estado" data-estado="form" aria-label="Datos opcionales">
-<fieldset class="emu-grupo"><legend>Datos opcionales de la persona</legend><p class="emu-requisito">Cada dato se pide sólo si la persona consiente. El correo no se pide.</p></fieldset><div class="form-field"><label class="form-label" for="tel">Teléfono (optativo)</label><input class="input" id="tel" type="tel" value="341 555 0182"></div><div class="form-field"><label class="form-label" for="nom">Nombre (optativo)</label><input class="input" id="nom" type="text" value=""></div><div class="form-field"><label class="form-label" for="dni">DNI (optativo)</label><input class="input" id="dni" type="text" value=""></div><div class="emu-acciones"><a class="btn btn--primario" href="app-encuesta.html">Seguir con la encuesta</a></div><aside class="mq-nota" role="note"><strong>Pregunta abierta:</strong> ¿Cuál es la pregunta filtro que acompaña al teléfono y qué dice? La especificación la nombra sin texto.</aside>
+<section class="mq-estado" data-estado="ya-respondio" aria-label="Ya había respondido">
+<div class="msg-state msg-state--empty"><h2 class="msg-state__title">Gracias, su respuesta ya está contada</h2><p class="msg-state__text">La encuesta termina. Queda registrada como «Ya había respondido», sin ningún dato de la persona.</p><a class="btn btn--primario" href="?estado=filtro" data-ir="filtro">Nueva encuesta</a></div>
 </section>
-<section class="mq-estado" data-estado="vacio" aria-label="No consiente">
-<div class="msg-state msg-state--empty"><span class="msg-state__icon-wrap"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 13 7 5h10l2 8v6H5z"/></svg></span><h2 class="msg-state__title">Sin datos personales</h2><p class="msg-state__text">La persona no consintió: no se guardan su teléfono, su nombre ni su DNI.</p><a class="btn btn--primario" href="app-encuesta.html">Seguir con la encuesta</a></div>
+<section class="mq-estado" data-estado="datos" aria-label="Parte 1 · participar">
+<progress class="emu-progreso" value="1" max="2">Parte 1 de 2</progress><h2>Parte 1 de 2: participar</h2><p class="nota">Para empezar, la persona acepta participar. Es obligatorio.</p><div class="emu-acciones"><a class="btn" href="?estado=no-acepto" data-ir="no-acepto">No acepta</a><a class="btn btn--primario" href="?estado=form" data-ir="form">Acepta participar</a></div><aside class="mq-nota" role="note"><strong>Ejemplo:</strong> el texto de la explicación lo define el administrador.</aside>
+</section>
+<section class="mq-estado" data-estado="no-acepto" aria-label="No aceptó">
+<div class="msg-state msg-state--empty"><h2 class="msg-state__title">No aceptó</h2><p class="msg-state__text">Se registra sólo eso, con encuestador, fecha y hora, sin ningún dato de la persona. Sirve para la tasa de respuesta.</p><a class="btn btn--primario" href="?estado=filtro" data-ir="filtro">Nueva encuesta</a></div>
+</section>
+<section class="mq-estado" data-estado="form" aria-label="Parte 2 · datos personales">
+<progress class="emu-progreso" value="2" max="2">Parte 2 de 2</progress><h2>Parte 2 de 2: datos personales</h2><dl class="emu-resumen"><dt>Teléfono · opcional</dt><dd>Sirve para detectar si la persona ya respondió.</dd><dt>Email · opcional</dt><dd>Sirve para detectar si la persona ya respondió.</dd><dt>Nombre · opcional</dt><dd>Finalidad por definir.</dd></dl><p class="nota">Se piden al final de la encuesta, en el paso de contacto.</p><div class="emu-acciones"><a class="btn" href="?estado=vacio" data-ir="vacio">No acepta datos personales</a><a class="btn btn--primario" href="app-encuesta.html">Acepta y sigue</a></div><aside class="mq-nota" role="note"><strong>Pregunta abierta:</strong> ¿Para qué se usa el nombre? La especificación no da su finalidad.</aside>
+</section>
+<section class="mq-estado" data-estado="vacio" aria-label="Sin datos personales">
+<div class="msg-state msg-state--empty"><h2 class="msg-state__title">Sin datos personales</h2><p class="msg-state__text">La encuesta sigue sin teléfono, nombre ni email. El viaje se anota sólo con calle y altura.</p><a class="btn btn--primario" href="app-encuesta.html">Seguir con la encuesta</a></div>
+</section>
+<section class="mq-estado" data-estado="abandonada" aria-label="Abandonada">
+<div class="msg-state msg-state--empty"><h2 class="msg-state__title">Abandonada en el paso 2</h2><p class="msg-state__text">Se registra «Abandonada en el paso N», sin las respuestas, y no entra en la estadística.</p><a class="btn btn--primario" href="?estado=filtro" data-ir="filtro">Nueva encuesta</a></div><aside class="mq-nota" role="note"><strong>Ejemplo:</strong> N es el paso donde la persona dejó la encuesta.</aside>
 </section>
 <section class="mq-estado" data-estado="cargando" aria-label="Cargando" aria-busy="true">
 <div class="panel"><div class="panel-body"><p class="nota">Preparando la explicación del cuestionario…</p><div class="skel"></div><div class="skel"></div><div class="skel skel--corto"></div></div></div>

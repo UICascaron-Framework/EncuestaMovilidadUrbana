@@ -63,3 +63,15 @@
 .emu-cifra__valor { display: block; font-size: var(--fs-display); line-height: var(--lh-tight); font-weight: 700; }
 .emu-filtros { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); }
 .emu-filtros .form-field { flex: 1 1 12rem; margin: 0; }
+
+/* Versión 4 · componentes nuevos (pie de versión, error en el control, ajustes en dos capas). Sin colores literales. */
+.alerta--info { background: var(--primario-tint); color: var(--ink); }
+.emu-pie { padding: var(--space-1) var(--space-3); font-size: var(--fs-sm); color: var(--muted); text-align: center; border-top: 1px solid var(--line); }
+.emu-pie a { color: var(--primario); }
+.emu-control--error .input { border-color: var(--danger); border-width: 2px; }
+.emu-control--error .form-error { display: flex; gap: var(--space-1); align-items: flex-start; }
+.emu-resumen__ir { margin-inline-start: var(--space-2); color: var(--primario); }
+.emu-ajuste { display: flex; justify-content: space-between; gap: var(--space-2); align-items: center; padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.emu-ajuste__fijo { color: var(--muted); font-size: var(--fs-sm); display: inline-flex; gap: var(--space-1); align-items: center; }
+.emu-pregunta { font-size: var(--fs-lg, 1.125rem); color: var(--ink); }
+.emu-qr { display: block; margin: var(--space-2) auto; color: var(--ink); }

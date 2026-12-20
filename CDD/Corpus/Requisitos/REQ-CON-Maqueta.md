@@ -69,16 +69,21 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 | VIEW-02 | Desbloqueo | `datos` | Sesión vigente: huella o PIN |
 | VIEW-02 | Clave incorrecta | `error` | Usuario o clave no coinciden, o cuenta inhabilitada o dada de baja |
 | VIEW-02 | Sin señal | `sin-senal` | Ingresar pide señal; con la sesión vencida se sigue encuestando |
-| VIEW-03 | Cambiar la clave | `vacio` | Clave provisoria a cambiar antes de encuestar |
+| VIEW-03 | Código de alta | `vacio` | Código de un solo uso con QR o en texto, o la cuenta del teléfono; sin clave provisoria (LAZ-0020) |
+| VIEW-03 | Elegir la clave | `clave` | La persona elige su clave |
 | VIEW-03 | Configurar desbloqueo | `desbloqueo` | Desbloqueo obligatorio con huella o PIN |
 | VIEW-03 | Bajando datos | `cargando` | Descarga del cuestionario vigente y de las localidades |
 | VIEW-03 | Listo | `datos` | Versión del cuestionario y localidades en el teléfono |
 | VIEW-03 | Sin descarga | `error` | La descarga falla: el primer ingreso necesita señal hasta el final |
-| VIEW-04 | Explicación | `datos` | Finalidad de cada dato y si es optativo; no promete la llamada de control |
-| VIEW-04 | Datos opcionales | `form` | Teléfono, nombre y DNI optativos; pregunta filtro sin texto |
-| VIEW-04 | No consiente | `vacio` | Sigue la encuesta sin teléfono, nombre ni DNI |
+| VIEW-04 | Parte 1 · participar | `datos` | Aceptar participar, obligatorio para empezar |
+| VIEW-04 | Parte 2 · datos personales | `form` | Teléfono, email y nombre opcionales, con su finalidad |
+| VIEW-04 | Sin datos personales | `vacio` | Sigue sin teléfono, nombre ni email; el viaje con calle y altura |
 | VIEW-04 | Cargando | `cargando` | Esqueletos mientras se arma la explicación |
 | VIEW-04 | Teléfono inválido | `error` | Formato inválido; se corrige o se deja vacío |
+| VIEW-04 | Pregunta filtro | `filtro` | La pregunta filtro con «Sí», «No» y «No me acuerdo»; abre en este estado |
+| VIEW-04 | Ya había respondido | `ya-respondio` | Con «Sí», la encuesta termina y queda «Ya había respondido» |
+| VIEW-04 | No aceptó | `no-acepto` | Parte 1 rechazada: se registra «No aceptó», sin datos |
+| VIEW-04 | Abandonada | `abandonada` | Se registra «Abandonada en el paso N», sin las respuestas |
 | VIEW-05 | Sin cuestionario | `vacio` | Sin definición en el teléfono: ingresar con señal |
 | VIEW-05 | Cargando | `cargando` | Abre la versión del cuestionario |
 | VIEW-05 | Paso 1 | `datos` | Requisito de cada pregunta antes del campo; localidades homónimas con su provincia |
@@ -86,20 +91,31 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 | VIEW-05 | Resumen | `resumen` | Resumen que se confirma con la persona antes de guardar |
 | VIEW-05 | Guardada | `exito` | Guardada con su versión; «Por enviar» sube |
 | VIEW-05 | Error | `error` | No se pudo guardar en el teléfono; lo respondido queda |
+| VIEW-05 | Paso 2 | `viaje` | El viaje habitual con calle y número, para qué y días por semana |
+| VIEW-05 | Recuperada | `recuperada` | «Recuperamos la encuesta en el paso 2» |
+| VIEW-05 | Paso 3 | `como-viaja` | Cómo viaja |
+| VIEW-05 | Paso 4 | `contacto` | Contacto opcional: nombre, teléfono y email |
+| VIEW-05 | Cambiar desde el resumen | `salto` | La página del dato con «Volver al resumen» |
 | VIEW-06 | Sin señal, con pendientes | `datos` | «Por enviar: 3», chip «Sin señal» y botón para sincronizar |
 | VIEW-06 | Con señal, con pendientes | `con-senal` | «Por enviar: 3», chip «Con señal»; «Sincronizar ahora» empieza el envío y lleva a «Enviando» (LAZ-0003) |
 | VIEW-06 | Nada por enviar | `vacio` | «Por enviar: 0»: todo confirmado |
 | VIEW-06 | Enviando | `cargando` | Envío en curso, con el chip «Con señal» |
 | VIEW-06 | Rechazada o con error | `error` | Rechazada con su motivo y con error en Diagnóstico; no se reintentan |
+| VIEW-06 | Sincronizada | `sincronizada` | «Datos sincronizados» con el comprobante y «Última sincronización: hoy 18:42» |
+| VIEW-06 | Sincronización incompleta | `incompleta` | «incompleta: se enviaron 8 de 12.» |
+| VIEW-06 | Estados en el teléfono | `anulada` | Los estados del teléfono de la tabla de P3, con «Anulada» y su motivo |
+| VIEW-06 | Encuesta cerrada | `cerrada` | Aviso del período sin freno y «sólo enviar» |
 | VIEW-07 | Sin encuestadores | `vacio` | Lista vacía y alta del primero |
 | VIEW-07 | Cargando | `cargando` | Esqueletos de la lista |
 | VIEW-07 | Con datos | `datos` | Tabla con estado y clave; resetear, inhabilitar y dar de baja en el menú de la fila |
-| VIEW-07 | Alta | `alta` | Alta con clave provisoria; pregunta por cómo llega la clave |
+| VIEW-07 | Alta | `alta` | Alta con código de un solo uso; el reseteo genera un código nuevo (LAZ-0018, LAZ-0020) |
 | VIEW-07 | Error | `error` | Falla al recuperar la lista |
 | VIEW-08 | Sin respuestas | `vacio` | Nada recibido en el período activo |
 | VIEW-08 | Cargando | `cargando` | Esqueletos del seguimiento |
 | VIEW-08 | Con datos | `datos` | Cifras, filtros por día, encuestador y localidad, y marcas «observada» y «fuera de período» |
 | VIEW-08 | Error | `error` | Falla al recuperar el seguimiento |
+| VIEW-09 | Ajustes | `datos` | Tema claro, oscuro o del sistema; lo sugerido y lo fijo con el candado «lo definió el administrador» |
+| VIEW-09 | Diagnóstico | `diagnostico` | Detalle de la versión del formulario |
 
 ### Cambios de la versión 4 (devolución 0004 del PO)
 

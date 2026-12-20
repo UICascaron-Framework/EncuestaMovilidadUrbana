@@ -37,4 +37,4 @@ Con señal, el encuestador ingresa con la clave provisoria, la cambia y configur
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
-| v2 | LAZ-0020 (devolución 0004) | Alta con código de un solo uso, con QR y en texto, con vencimiento configurable, o con la . Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |
+| v2 | LAZ-0020 (devolución 0004) | Alta con código de un solo uso, con QR y en texto, con vencimiento configurable, o con la cuenta del teléfono. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |
