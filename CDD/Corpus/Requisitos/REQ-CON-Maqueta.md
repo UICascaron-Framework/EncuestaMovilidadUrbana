@@ -63,7 +63,7 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 | VIEW-01 | Arrancando | `cargando` | Emblema y nombre de la marca, con su bajada, y aviso de preparación; abre en este estado |
 | VIEW-01 | Sin sesión | `vacio` | Teléfono sin sesión: pide ingresar, que necesita señal |
 | VIEW-01 | Con sesión | `datos` | Sesión vigente: pide desbloquear con la seguridad del teléfono |
-| VIEW-01 | Actualización fallida | `error` | La definición nueva no verifica y sigue la versión anterior |
+| VIEW-01 | Error al arrancar | `error` | Error genérico de arranque, con texto de ejemplo |
 | VIEW-02 | Formulario | `vacio` | Usuario y clave contra el servidor; pregunta por la clave olvidada |
 | VIEW-02 | Verificando | `cargando` | Esqueletos mientras el servidor verifica |
 | VIEW-02 | Desbloqueo | `datos` | Sesión vigente: huella o PIN |
@@ -87,7 +87,7 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 | VIEW-05 | Sin cuestionario | `vacio` | Sin definición en el teléfono: ingresar con señal |
 | VIEW-05 | Cargando | `cargando` | Abre la versión del cuestionario |
 | VIEW-05 | Paso 1 | `datos` | Requisito de cada pregunta antes del campo; localidades homónimas con su provincia |
-| VIEW-05 | Fuera de regla | `form-error` | Distancia fuera de rango: no avanza y dice qué falta |
+| VIEW-05 | Dato no válido | `form-error` | El control del año de nacimiento dice cuál dato y por qué, y deja confirmarlo |
 | VIEW-05 | Resumen | `resumen` | Resumen que se confirma con la persona antes de guardar |
 | VIEW-05 | Guardada | `exito` | Guardada con su versión; «Por enviar» sube |
 | VIEW-05 | Error | `error` | No se pudo guardar en el teléfono; lo respondido queda |
@@ -104,7 +104,8 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 | VIEW-06 | Sincronizada | `sincronizada` | «Datos sincronizados» con el comprobante y «Última sincronización: hoy 18:42» |
 | VIEW-06 | Sincronización incompleta | `incompleta` | «incompleta: se enviaron 8 de 12.» |
 | VIEW-06 | Estados en el teléfono | `anulada` | Los estados del teléfono de la tabla de P3, con «Anulada» y su motivo |
-| VIEW-06 | Encuesta cerrada | `cerrada` | Aviso del período sin freno y «sólo enviar» |
+| VIEW-06 | Período terminado | `periodo` | Aviso sin freno: «El período terminó el 31/03. Lo que tomes queda para que el administrador decida» |
+| VIEW-06 | La encuesta cerró | `cerrada` | «La encuesta cerró: sólo enviar» |
 | VIEW-07 | Sin encuestadores | `vacio` | Lista vacía y alta del primero |
 | VIEW-07 | Cargando | `cargando` | Esqueletos de la lista |
 | VIEW-07 | Con datos | `datos` | Tabla con estado y clave; resetear, inhabilitar y dar de baja en el menú de la fila |
