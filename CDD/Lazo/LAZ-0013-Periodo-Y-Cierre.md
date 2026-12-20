@@ -6,13 +6,13 @@ clase: cambio
 estado: especificado
 alcance: normalizado
 ids:
-  - REQ-ENT-Respuesta
-  - REQ-EPI-Toma-Sin-Senal
-  - REQ-REG-Periodo-Activo
-  - REQ-REG-Reloj
-  - REQ-CON-Maqueta
+  - REQ-ENT-Respuesta@v2
+  - REQ-EPI-Toma-Sin-Senal@v2
+  - REQ-REG-Periodo-Activo@v2
+  - REQ-REG-Reloj@v2
+  - REQ-CON-Maqueta@v4
 deuda:
-normalizado:
+normalizado: 1.5
 parcela:
 ---
 # LAZ-0013 · Período de la encuesta y cierre

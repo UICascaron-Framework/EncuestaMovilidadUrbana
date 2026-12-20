@@ -6,8 +6,8 @@ clase: cambio
 estado: especificado
 alcance: corpus
 ids:
-  - REQ-HIS-Encuestadores
-  - REQ-CON-Maqueta
+  - REQ-HIS-Encuestadores@v2
+  - REQ-CON-Maqueta@v4
 antecede: LAZ-0005
 deuda:
 normalizado:

@@ -6,9 +6,9 @@ clase: cambio
 estado: especificado
 alcance: corpus
 ids:
-  - REQ-HIS-Tomar-Encuesta
-  - REQ-REG-Sesion-Sin-Senal
-  - REQ-CON-Maqueta
+  - REQ-HIS-Tomar-Encuesta@v2
+  - REQ-REG-Sesion-Sin-Senal@v2
+  - REQ-CON-Maqueta@v4
 antecede: LAZ-0006
 deuda:
 normalizado:

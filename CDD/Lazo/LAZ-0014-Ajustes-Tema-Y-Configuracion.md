@@ -6,11 +6,11 @@ clase: requerimiento
 estado: especificado
 alcance: normalizado
 ids:
-  - REQ-EPI-Configuracion
-  - REQ-HIS-Ajustes-Del-Usuario
-  - REQ-CON-Maqueta
+  - REQ-EPI-Configuracion@v1
+  - REQ-HIS-Ajustes-Del-Usuario@v1
+  - REQ-CON-Maqueta@v4
 deuda:
-normalizado:
+normalizado: 1.5
 parcela:
 ---
 # LAZ-0014 · Ajustes del usuario, tema y configuración en dos capas

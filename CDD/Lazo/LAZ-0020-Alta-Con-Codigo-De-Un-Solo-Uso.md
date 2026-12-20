@@ -6,13 +6,13 @@ clase: cambio
 estado: especificado
 alcance: normalizado
 ids:
-  - REQ-HIS-Encuestadores
-  - REQ-HIS-Primer-Ingreso
-  - REQ-REG-Sesion-Sin-Senal
-  - REQ-CON-Maqueta
+  - REQ-HIS-Encuestadores@v2
+  - REQ-HIS-Primer-Ingreso@v2
+  - REQ-REG-Sesion-Sin-Senal@v2
+  - REQ-CON-Maqueta@v4
 antecede: LAZ-0007
 deuda:
-normalizado:
+normalizado: 1.5
 parcela:
 ---
 # LAZ-0020 · Alta con código de un solo uso o con la cuenta del teléfono

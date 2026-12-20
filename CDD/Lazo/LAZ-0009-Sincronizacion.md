@@ -6,11 +6,11 @@ clase: cambio
 estado: especificado
 alcance: corpus
 ids:
-  - REQ-ENT-Respuesta
-  - REQ-EPI-Envio-Sin-Perdida
-  - REQ-HIS-Envio-Automatico
-  - REQ-HIS-Forzar-Sincronizacion
-  - REQ-CON-Maqueta
+  - REQ-ENT-Respuesta@v2
+  - REQ-EPI-Envio-Sin-Perdida@v2
+  - REQ-HIS-Envio-Automatico@v2
+  - REQ-HIS-Forzar-Sincronizacion@v2
+  - REQ-CON-Maqueta@v4
 deuda:
 normalizado:
 parcela:

@@ -6,8 +6,8 @@ clase: cambio
 estado: especificado
 alcance: corpus
 ids:
-  - REQ-REG-Requisito-Visible
-  - REQ-CON-Maqueta
+  - REQ-REG-Requisito-Visible@v2
+  - REQ-CON-Maqueta@v4
 deuda:
 normalizado:
 parcela:

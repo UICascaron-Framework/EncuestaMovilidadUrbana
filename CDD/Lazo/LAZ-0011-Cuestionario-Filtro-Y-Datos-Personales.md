@@ -6,20 +6,20 @@ clase: cambio
 estado: especificado
 alcance: normalizado
 ids:
-  - REQ-CAT-Frecuencias
-  - REQ-CAT-Medios
-  - REQ-CAT-Motivos
-  - REQ-CON-Definicion-Del-Cuestionario
-  - REQ-ENT-Respuesta
-  - REQ-EPI-Datos-De-La-Persona
-  - REQ-HIS-Consentimiento
-  - REQ-HIS-Pregunta-Filtro
-  - REQ-HIS-Tomar-Encuesta
-  - REQ-REG-Datos-Personales
-  - REQ-REG-Repetidos-Por-Huella
-  - REQ-CON-Maqueta
+  - REQ-CAT-Frecuencias@v2
+  - REQ-CAT-Medios@v2
+  - REQ-CAT-Motivos@v2
+  - REQ-CON-Definicion-Del-Cuestionario@v2
+  - REQ-ENT-Respuesta@v2
+  - REQ-EPI-Datos-De-La-Persona@v2
+  - REQ-HIS-Consentimiento@v2
+  - REQ-HIS-Pregunta-Filtro@v1
+  - REQ-HIS-Tomar-Encuesta@v2
+  - REQ-REG-Datos-Personales@v2
+  - REQ-REG-Repetidos-Por-Huella@v2
+  - REQ-CON-Maqueta@v4
 deuda:
-normalizado:
+normalizado: 1.5
 parcela:
 ---
 # LAZ-0011 · Cuestionario por hábitos, pregunta filtro, consentimiento en dos partes y datos personales

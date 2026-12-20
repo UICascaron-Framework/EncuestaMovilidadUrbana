@@ -6,9 +6,9 @@ clase: cambio
 estado: especificado
 alcance: corpus
 ids:
-  - REQ-CON-Envio-De-Respuestas
-  - REQ-ENT-Respuesta
-  - REQ-CON-Maqueta
+  - REQ-CON-Envio-De-Respuestas@v2
+  - REQ-ENT-Respuesta@v2
+  - REQ-CON-Maqueta@v4
 deuda:
 normalizado:
 parcela:

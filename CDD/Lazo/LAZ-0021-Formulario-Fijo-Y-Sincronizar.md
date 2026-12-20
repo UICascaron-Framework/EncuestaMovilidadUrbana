@@ -6,9 +6,9 @@ clase: cambio
 estado: especificado
 alcance: corpus
 ids:
-  - REQ-HIS-Actualizar-Cuestionario
-  - REQ-HIS-Forzar-Sincronizacion
-  - REQ-CON-Maqueta
+  - REQ-HIS-Actualizar-Cuestionario@v2
+  - REQ-HIS-Forzar-Sincronizacion@v2
+  - REQ-CON-Maqueta@v4
 antecede: LAZ-0008
 deuda:
 normalizado:

@@ -6,9 +6,9 @@ clase: cambio
 estado: especificado
 alcance: corpus
 ids:
-  - REQ-HIS-Anular-Encuesta
-  - REQ-HIS-Tomar-Encuesta
-  - REQ-CON-Maqueta
+  - REQ-HIS-Anular-Encuesta@v1
+  - REQ-HIS-Tomar-Encuesta@v2
+  - REQ-CON-Maqueta@v4
 deuda:
 normalizado:
 parcela:

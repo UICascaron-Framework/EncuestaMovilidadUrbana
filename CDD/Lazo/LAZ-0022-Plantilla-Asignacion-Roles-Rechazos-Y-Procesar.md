@@ -6,17 +6,17 @@ clase: cambio
 estado: especificado
 alcance: normalizado
 ids:
-  - REQ-ENT-Asignacion
-  - REQ-ENT-Corte
-  - REQ-ENT-Encuestador
-  - REQ-EPI-Administracion
-  - REQ-EPI-Seguimiento-Y-Publicacion
-  - REQ-HIS-Encuestadores
-  - REQ-HIS-Procesar-Y-Reprocesar
-  - REQ-HIS-Rechazar-Entregas
-  - REQ-CON-Maqueta
+  - REQ-ENT-Asignacion@v1
+  - REQ-ENT-Corte@v2
+  - REQ-ENT-Encuestador@v3
+  - REQ-EPI-Administracion@v2
+  - REQ-EPI-Seguimiento-Y-Publicacion@v2
+  - REQ-HIS-Encuestadores@v2
+  - REQ-HIS-Procesar-Y-Reprocesar@v1
+  - REQ-HIS-Rechazar-Entregas@v1
+  - REQ-CON-Maqueta@v4
 deuda:
-normalizado:
+normalizado: 1.5
 parcela:
 ---
 # LAZ-0022 · Plantilla, asignación, roles, rechazos y procesar

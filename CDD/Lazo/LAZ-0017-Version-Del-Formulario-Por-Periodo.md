@@ -6,12 +6,12 @@ clase: cambio
 estado: especificado
 alcance: normalizado
 ids:
-  - REQ-EPI-Version-Conservada
-  - REQ-HIS-Actualizar-Cuestionario
-  - REQ-CON-Maqueta
+  - REQ-EPI-Version-Conservada@v2
+  - REQ-HIS-Actualizar-Cuestionario@v2
+  - REQ-CON-Maqueta@v4
 antecede: LAZ-0004
 deuda:
-normalizado:
+normalizado: 1.5
 parcela:
 ---
 # LAZ-0017 · El formulario vale para su período
