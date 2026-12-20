@@ -1,6 +1,6 @@
 ---
 id: REQ-HIS-Envio-Automatico
-version: 1
+version: 2
 epica: REQ-EPI-Envio-Sin-Perdida
 gobierno: parcela
 tipo: referencia
@@ -24,6 +24,8 @@ Cuando vuelve la señal, lo guardado sale solo al servidor; la app muestra siemp
 - Dadas N encuestas guardadas sin señal, cuando vuelve la conexión, entonces salen sin que el encuestador haga nada y «Por enviar» baja a 0 cuando cada una queda confirmada, rechazada o con error (REQ-REG-Estado-De-Lo-No-Confirmado).
 - Dada cualquier pantalla de la app, cuando hay encuestas sin confirmar, entonces «Por enviar: N» está a la vista.
 
+- (v2, LAZ-0009) El modo automático es configurable; el manual sigue siempre (D10, D12).
+
 ## 3. Trazas
 
 - Sube de: REQ-EPI-Envio-Sin-Perdida.
@@ -35,3 +37,4 @@ Cuando vuelve la señal, lo guardado sale solo al servidor; la app muestra siemp
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v2 | LAZ-0009 (devolución 0004) | El modo automático es configurable. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |

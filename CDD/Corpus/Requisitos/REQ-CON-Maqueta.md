@@ -1,6 +1,6 @@
 ---
 id: REQ-CON-Maqueta
-version: 3
+version: 4
 gobierno: humano           # la aprobación de la maqueta es K3
 aprobado: mesa Validacion-Maqueta/mesa-01 2026-12-19 versión: 3 sha256: d4a1f3e0a1f04f821e6e0e73925eb2e1f20574853fdf2ecc784a0054c89ccdad delegacion: CDD/Testimonios/13-Respuestas.md
 estilo: Estilo-Web         # alias del conocimiento de estilo (lock)
@@ -53,6 +53,7 @@ Línea base: seis pantallas de la app (teléfono, convención móvil de UICascar
 | VIEW-06 Sin señal y envío pendiente | `maqueta/app-envios.html` | REQ-HIS-Envio-Automatico, REQ-HIS-Forzar-Sincronizacion, REQ-REG-Estado-De-Lo-No-Confirmado |
 | VIEW-07 Encuestadores (panel) | `maqueta/panel-encuestadores.html` | REQ-HIS-Encuestadores, REQ-ENT-Encuestador, REQ-REG-Baja-Corta-Sesion (ADR-0005) |
 | VIEW-08 Seguimiento (panel) | `maqueta/panel-seguimiento.html` | REQ-HIS-Seguimiento, REQ-REG-Fuera-De-Regla, REQ-REG-Repetidos-Por-Huella |
+| VIEW-09 Ajustes del usuario (nueva) | `maqueta/app-ajustes.html` | REQ-HIS-Ajustes-Del-Usuario, REQ-EPI-Configuracion |
 
 <!-- Tabla VIEW·estado: una fila por estado de cada vista. La columna data-estado lleva exactamente
 los valores de data-estados de la vista; cada uno tiene su section.mq-estado. -->
@@ -62,43 +63,75 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 | VIEW-01 | Arrancando | `cargando` | Emblema y nombre de la marca, con su bajada, y aviso de preparación; abre en este estado |
 | VIEW-01 | Sin sesión | `vacio` | Teléfono sin sesión: pide ingresar, que necesita señal |
 | VIEW-01 | Con sesión | `datos` | Sesión vigente: pide desbloquear con la seguridad del teléfono |
-| VIEW-01 | Actualización fallida | `error` | La definición nueva no verifica y sigue la versión anterior |
+| VIEW-01 | Error al arrancar | `error` | Error genérico de arranque, con texto de ejemplo |
 | VIEW-02 | Formulario | `vacio` | Usuario y clave contra el servidor; pregunta por la clave olvidada |
 | VIEW-02 | Verificando | `cargando` | Esqueletos mientras el servidor verifica |
 | VIEW-02 | Desbloqueo | `datos` | Sesión vigente: huella o PIN |
 | VIEW-02 | Clave incorrecta | `error` | Usuario o clave no coinciden, o cuenta inhabilitada o dada de baja |
 | VIEW-02 | Sin señal | `sin-senal` | Ingresar pide señal; con la sesión vencida se sigue encuestando |
-| VIEW-03 | Cambiar la clave | `vacio` | Clave provisoria a cambiar antes de encuestar |
+| VIEW-03 | Código de alta | `vacio` | Código de un solo uso con QR o en texto, o la cuenta del teléfono; sin clave provisoria (LAZ-0020) |
+| VIEW-03 | Elegir la clave | `clave` | La persona elige su clave |
 | VIEW-03 | Configurar desbloqueo | `desbloqueo` | Desbloqueo obligatorio con huella o PIN |
 | VIEW-03 | Bajando datos | `cargando` | Descarga del cuestionario vigente y de las localidades |
 | VIEW-03 | Listo | `datos` | Versión del cuestionario y localidades en el teléfono |
 | VIEW-03 | Sin descarga | `error` | La descarga falla: el primer ingreso necesita señal hasta el final |
-| VIEW-04 | Explicación | `datos` | Finalidad de cada dato y si es optativo; no promete la llamada de control |
-| VIEW-04 | Datos opcionales | `form` | Teléfono, nombre y DNI optativos; pregunta filtro sin texto |
-| VIEW-04 | No consiente | `vacio` | Sigue la encuesta sin teléfono, nombre ni DNI |
+| VIEW-04 | Parte 1 · participar | `datos` | Aceptar participar, obligatorio para empezar |
+| VIEW-04 | Parte 2 · datos personales | `form` | Teléfono, email y nombre opcionales, con su finalidad |
+| VIEW-04 | Sin datos personales | `vacio` | Sigue sin teléfono, nombre ni email; el viaje con calle y altura |
 | VIEW-04 | Cargando | `cargando` | Esqueletos mientras se arma la explicación |
 | VIEW-04 | Teléfono inválido | `error` | Formato inválido; se corrige o se deja vacío |
+| VIEW-04 | Pregunta filtro | `filtro` | La pregunta filtro con «Sí», «No» y «No me acuerdo»; abre en este estado |
+| VIEW-04 | Ya había respondido | `ya-respondio` | Con «Sí», la encuesta termina y queda «Ya había respondido» |
+| VIEW-04 | No aceptó | `no-acepto` | Parte 1 rechazada: se registra «No aceptó», sin datos |
+| VIEW-04 | Abandonada | `abandonada` | Se registra «Abandonada en el paso N», sin las respuestas |
 | VIEW-05 | Sin cuestionario | `vacio` | Sin definición en el teléfono: ingresar con señal |
 | VIEW-05 | Cargando | `cargando` | Abre la versión del cuestionario |
 | VIEW-05 | Paso 1 | `datos` | Requisito de cada pregunta antes del campo; localidades homónimas con su provincia |
-| VIEW-05 | Fuera de regla | `form-error` | Distancia fuera de rango: no avanza y dice qué falta |
+| VIEW-05 | Dato no válido | `form-error` | El control del año de nacimiento dice cuál dato y por qué, y deja confirmarlo |
 | VIEW-05 | Resumen | `resumen` | Resumen que se confirma con la persona antes de guardar |
 | VIEW-05 | Guardada | `exito` | Guardada con su versión; «Por enviar» sube |
 | VIEW-05 | Error | `error` | No se pudo guardar en el teléfono; lo respondido queda |
+| VIEW-05 | Paso 2 | `viaje` | El viaje habitual con calle y número, para qué y días por semana |
+| VIEW-05 | Recuperada | `recuperada` | «Recuperamos la encuesta en el paso 2» |
+| VIEW-05 | Paso 3 | `como-viaja` | Cómo viaja |
+| VIEW-05 | Paso 4 | `contacto` | Contacto opcional: nombre, teléfono y email |
+| VIEW-05 | Cambiar desde el resumen | `salto` | La página del dato con «Volver al resumen» |
 | VIEW-06 | Sin señal, con pendientes | `datos` | «Por enviar: 3», chip «Sin señal» y botón para sincronizar |
 | VIEW-06 | Con señal, con pendientes | `con-senal` | «Por enviar: 3», chip «Con señal»; «Sincronizar ahora» empieza el envío y lleva a «Enviando» (LAZ-0003) |
 | VIEW-06 | Nada por enviar | `vacio` | «Por enviar: 0»: todo confirmado |
 | VIEW-06 | Enviando | `cargando` | Envío en curso, con el chip «Con señal» |
 | VIEW-06 | Rechazada o con error | `error` | Rechazada con su motivo y con error en Diagnóstico; no se reintentan |
+| VIEW-06 | Sincronizada | `sincronizada` | «Datos sincronizados» con el comprobante y «Última sincronización: hoy 18:42» |
+| VIEW-06 | Sincronización incompleta | `incompleta` | «incompleta: se enviaron 8 de 12.» |
+| VIEW-06 | Estados en el teléfono | `anulada` | Los estados del teléfono de la tabla de P3, con «Anulada» y su motivo |
+| VIEW-06 | Período terminado | `periodo` | Aviso sin freno: «El período terminó el 31/03. Lo que tomes queda para que el administrador decida» |
+| VIEW-06 | La encuesta cerró | `cerrada` | «La encuesta cerró: sólo enviar» |
 | VIEW-07 | Sin encuestadores | `vacio` | Lista vacía y alta del primero |
 | VIEW-07 | Cargando | `cargando` | Esqueletos de la lista |
 | VIEW-07 | Con datos | `datos` | Tabla con estado y clave; resetear, inhabilitar y dar de baja en el menú de la fila |
-| VIEW-07 | Alta | `alta` | Alta con clave provisoria; pregunta por cómo llega la clave |
+| VIEW-07 | Alta | `alta` | Alta con código de un solo uso; el reseteo genera un código nuevo (LAZ-0018, LAZ-0020) |
 | VIEW-07 | Error | `error` | Falla al recuperar la lista |
 | VIEW-08 | Sin respuestas | `vacio` | Nada recibido en el período activo |
 | VIEW-08 | Cargando | `cargando` | Esqueletos del seguimiento |
 | VIEW-08 | Con datos | `datos` | Cifras, filtros por día, encuestador y localidad, y marcas «observada» y «fuera de período» |
 | VIEW-08 | Error | `error` | Falla al recuperar el seguimiento |
+| VIEW-09 | Ajustes | `datos` | Tema claro, oscuro o del sistema; lo sugerido y lo fijo con el candado «lo definió el administrador» |
+| VIEW-09 | Diagnóstico | `diagnostico` | Detalle de la versión del formulario |
+
+### Cambios de la versión 4 (devolución 0004 del PO)
+
+- app-consentimiento: la pantalla filtro, con «Buen día. Antes de empezar: ¿ya le hicieron esta encuesta sobre cómo viaja en la ciudad?» y «Sí», «No» y «No me acuerdo»; el consentimiento en dos partes (LAZ-0011).
+- app-encuesta (VIEW-05): los pasos nuevos (LAZ-0011); el error en el control (LAZ-0012); el resumen con salto y vuelta y la anulación (LAZ-0015); «Recuperamos la encuesta en el paso 2» (LAZ-0019); el pie de versión (LAZ-0016); sale el ejemplo «520 km».
+- app-envios (VIEW-06): «Sincronizar · 3 por enviar»; «Datos sincronizados» con el comprobante e «incompleta: se enviaron 8 de 12.»; «Última sincronización: hoy 18:42»; los estados del teléfono de la tabla de P3, con «Anulada, con el motivo»; el aviso del período y «sólo enviar» (LAZ-0009, LAZ-0010, LAZ-0013, LAZ-0021).
+- app-primer-ingreso (VIEW-03) y app-ingreso (VIEW-02): el código o el QR, la cuenta del teléfono y elegir la clave; la clave provisoria desaparece (LAZ-0020).
+- app-splash (VIEW-01): el criterio 3 pasa a «baja al sincronizar»; no hay vista de versión nueva (LAZ-0017).
+- app-ajustes (VIEW-09, nueva): tema claro u oscuro y lo sugerido; lo fijo con el candado «lo definió el administrador» (LAZ-0014).
+- panel-seguimiento (VIEW-08): sólo los rótulos de la tabla de P3, con «Fecha dudosa, para revisar», «Rechazada por el administrador, con el motivo» y «Llegó después de procesar», y el filtro por encuestador (LAZ-0010, LAZ-0022).
+- panel-encuestadores (VIEW-07): sólo el alta y el reseteo con código (LAZ-0018, LAZ-0020).
+
+**Deuda con destino a la maqueta del panel (LAZ-0002):** la plantilla de encuestadores, la encuesta con su período y su asignación, rechazar entregas, procesar y reprocesar, y la configuración (LAZ-0022, LAZ-0013, LAZ-0014).
+
+**Deuda del framework (va como diseño en la maqueta, no como falta):** el tema oscuro, el ingreso con la cuenta del teléfono, la configuración en dos capas y el componente de pie.
 
 ## 3. Tokens y hojas
 
@@ -118,6 +151,9 @@ La escala por rol se carga ÚLTIMA y no lleva colores. Regla completa: Knowledge
 | `maqueta/assets/propio.css` | Componentes propios del producto, prefijo `emu-`, y la regla de `mq-nota` que `maqueta.css` no trae | 3 |
 | `maqueta/assets/maqueta.css` | Instrumento `mq-` (sólo maqueta) | 4 |
 | `maqueta/assets/escala.css` | Escala por rol y correcciones por selector de componente | Última |
+
+
+**Tema oscuro (`html[data-theme="dark"]`, versión 4).** La regla es del PO (P5): el usuario elige el tema; el administrador elige el base y no lo puede fijar; el oscuro entra en esta versión. La paleta es decisión de especialidad, aviso de regla 9: se toma la del perfil d que `tokens.css` ya trae en `:root[data-theme="dark"]`. Contraste medido (WCAG 2.x, 20/12): `--ink #e7ebf0` sobre `--bg #14181d` 14,89:1 y sobre `--surface #1c2128` 13,52:1; `--muted #a3adba`/`--surface` 7,12:1; `--sobre-primario #0B1A24`/`--primario #8CC4E6` 9,39:1; `--primario`/`--surface` 8,6:1; `--danger #f2b8bd`/`--surface` 9,53:1 y /`--danger-tint #3b1d21` 8,94:1; `--borde-control #7f8a99`/`--surface` 4,62:1 (control, 3:1). Todos pasan AA.
 
 ## 4. Guardias
 
@@ -202,6 +238,7 @@ cambió la maqueta, hace falta firma nueva; la guardia no lo mira y su verde no 
 | 3 | 2026-12-19 | mesa 01 (delegación) | H34: «Desbloqueo» no tiene ningún control activo; la sesión vencida sí puede seguir | — | Ninguno: pregunta al dueño del producto en LAZ-0006 | — |
 | 3 | 2026-12-19 | mesa 01 (delegación) | C1c-02: la salida de «Desbloqueo» | — | Ninguno: pregunta al dueño del producto en LAZ-0006, con la evidencia de C1c-02 | — |
 | 3 | 2026-12-19 | mesa 01 (delegación) | Convención para los estados de error y de bloqueo (H32) | — | Ninguno. En un estado de error o de bloqueo que impide avanzar, toda acción no disponible se dibuja no disponible, con `aria-disabled` y aviso; esto deja sin efecto la forma mínima registrada para M-02 en la iteración 1 ("Siguiente" del error lleva al resumen). Esa forma cambiaba la regla de VIEW-05 «Fuera de regla» («no avanza y dice qué falta»), y un cambio de regla no es Camino A. La maqueta de `63e77a9` la dibuja activa: es la deuda de H32 | — |
+| 4 | 2026-12-20 | devolución 0004 del PO | Las decisiones de §3 y §5 de la devolución (D1 a D21) | B | Contrato versión 4 (§2, §3); la maqueta se construye después | LAZ-0009, LAZ-0010, LAZ-0011, LAZ-0012, LAZ-0013, LAZ-0014, LAZ-0015, LAZ-0016, LAZ-0017, LAZ-0018, LAZ-0019, LAZ-0020, LAZ-0021, LAZ-0022 |
 
 Capturas de la iteración 1: `<COM>/Validacion-Maqueta/verificacion/`, la matriz a 360 y 1440 px de lo que vio la mesa.
 
@@ -212,6 +249,16 @@ Capturas de lo observado en la iteración 3: `<COM>/Validacion-Maqueta/verificac
 Cada deuda aprobada de la iteración 3 es condición del paso 0 de la próxima maqueta: quien la juzgue comprueba que quedó corregida.
 
 La mesa 01 aprueba en la iteración 3 la maqueta del commit `63e77a9` del principal, con la deuda de las filas anteriores.
+
+
+**Ciclo nuevo (versión 4).** La iteración 4 abre un ciclo: el tope de tres iteraciones de corrección se cuenta de nuevo desde ella.
+
+**Camino P, parche chico (regla del PO, devolución 0004, Pregunta P, aprobada el 20/12/2026: «sí, va»).**
+- **La mesa puede corregir y aprobar** si el parche no toca nada de lo que decidió el PO: la historia, las reglas, los nombres de la pregunta 3, los textos de la 11 y lo demás de esta devolución.
+- **El parche queda en el acta de la firma,** con el antes y el después, y le llega al PO como aviso de regla 9. Si no le gusta, lo revierte.
+- **Si toca algo que decidió el PO, vuelve a él,** aunque sea chico.
+
+La firma de la versión 4 la da otra mesa; la línea `aprobado:` firma la versión 3 y no se reescribe hasta entonces.
 
 ## 6. Hallazgos al dueño
 

@@ -1,6 +1,6 @@
 ---
 id: REQ-REG-Datos-Personales
-version: 1
+version: 2
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -23,6 +23,8 @@ El teléfono, el nombre y el DNI de la persona son opcionales y el correo no se 
 - Dada una persona que da su teléfono, cuando la respuesta llega al servidor, entonces el servidor guarda sólo la huella con clave, nunca el número.
 - Dado un panel o un corte, cuando se muestra, entonces no aparece ningún teléfono, nombre ni DNI.
 
+- (v2, LAZ-0011) Sin datos personales, la dirección se toma como «calle y altura» (D14).
+
 ## 3. Trazas
 
 - Sube de: REQ-HIS-Consentimiento.
@@ -34,3 +36,4 @@ El teléfono, el nombre y el DNI de la persona son opcionales y el correo no se 
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v2 | LAZ-0011 (devolución 0004) | Sin datos personales, la dirección se toma como «calle y altura» (D14).. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |

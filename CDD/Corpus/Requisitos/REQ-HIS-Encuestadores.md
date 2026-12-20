@@ -1,6 +1,6 @@
 ---
 id: REQ-HIS-Encuestadores
-version: 1
+version: 2
 epica: REQ-EPI-Administracion
 gobierno: parcela
 tipo: referencia
@@ -25,6 +25,8 @@ Un administrador da de alta encuestadores, resetea su contraseña, los da de baj
 - Dado un encuestador, cuando el administrador le resetea la contraseña, entonces queda una clave provisoria que cambia en su próximo ingreso con señal.
 - Dado un encuestador, cuando el administrador lo da de baja o lo inhabilita, entonces su sesión en el teléfono se corta.
 
+- (v2, LAZ-0018, LAZ-0020, LAZ-0022) El reseteo genera un código nuevo; el administrador ve y revoca equipos (D18); la plantilla de encuestadores (D2).
+
 ## 3. Trazas
 
 - Sube de: REQ-EPI-Administracion.
@@ -36,3 +38,4 @@ Un administrador da de alta encuestadores, resetea su contraseña, los da de baj
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v2 | LAZ-0018, LAZ-0020, LAZ-0022 (devolución 0004) | El reseteo genera un código nuevo. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |

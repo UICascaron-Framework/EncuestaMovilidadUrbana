@@ -1,6 +1,6 @@
 ---
 id: REQ-ENT-Encuestador
-version: 2
+version: 3
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -22,6 +22,8 @@ Un encuestador es una cuenta del servidor (ingreso por la API, intake 1.4 §4), 
 
 - Dado un encuestador inhabilitado o dado de baja, cuando su teléfono intenta enviar, entonces el emisor no le da sesión.
 
+- (v3, LAZ-0022) El encuestador es de la plantilla; la vigencia está en la asignación (D2).
+
 ## 3. Trazas
 
 - Sube de: REQ-HIS-Encuestadores.
@@ -33,3 +35,4 @@ Un encuestador es una cuenta del servidor (ingreso por la API, intake 1.4 §4), 
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v3 | LAZ-0022 (devolución 0004) | El encuestador es de la plantilla. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |

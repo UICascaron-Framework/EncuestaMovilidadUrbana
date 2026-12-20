@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="assets/propio.css">
 <link rel="stylesheet" href="assets/maqueta.css">
 <link rel="stylesheet" href="assets/escala.css">
+<script src="assets/tema.js"></script>
 <script src="assets/maqueta.js" defer></script>
 <script src="assets/recorrido.js" defer></script>
 </head>
@@ -16,8 +17,8 @@
 <main class="mq-superficie" data-vista="VIEW-01" data-cu="REQ-REG-Sesion-Sin-Senal REQ-HIS-Actualizar-Cuestionario" data-actor="Encuestador"
       data-estados="cargando vacio datos error" data-estado="cargando">
 <nav class="mq-bar" aria-label="Estados de la maqueta">
-  <span class="mq-sello">VIEW-01 · v1 · 2026-12-19 · iteración 3</span>
-  <button type="button" class="mq-bar__btn" data-ir="cargando">Arrancando</button><button type="button" class="mq-bar__btn" data-ir="vacio">Sin sesión</button><button type="button" class="mq-bar__btn" data-ir="datos">Con sesión</button><button type="button" class="mq-bar__btn" data-ir="error">Actualización fallida</button>
+  <span class="mq-sello">VIEW-01 · v2 · 2026-12-20 · iteración 4</span>
+  <button type="button" class="mq-bar__btn" data-ir="cargando">Arrancando</button><button type="button" class="mq-bar__btn" data-ir="vacio">Sin sesión</button><button type="button" class="mq-bar__btn" data-ir="datos">Con sesión</button><button type="button" class="mq-bar__btn" data-ir="error">Error al arrancar</button>
 </nav>
 <div class="emu-telefono">
 <section class="mq-estado" data-estado="cargando" aria-label="Arrancando" aria-busy="true">
@@ -29,9 +30,9 @@
 <section class="mq-estado" data-estado="datos" aria-label="Con sesión">
 <div class="emu-splash"><span class="emu-emblema emu-emblema--grande" aria-hidden="true"><svg class="emu-emblema__trazo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5.8 11.4Q6.4 6.2 13 6.9" stroke-dasharray="0.01 3"/><circle cx="6" cy="17" r="2.6"/><circle cx="18" cy="7" r="3.4" fill="currentColor" stroke="none"/></svg></span><h1 class="emu-splash__titulo">Trayecto<span class="emu-splash__bajada">Encuesta de movilidad</span></h1><p class="nota">Sesión vigente. Desbloqueá el teléfono para seguir.</p><a class="btn btn--primario" href="app-ingreso.html?estado=datos">Desbloquear</a></div>
 </section>
-<section class="mq-estado" data-estado="error" aria-label="Actualización fallida">
+<section class="mq-estado" data-estado="error" aria-label="Error al arrancar">
 <h1 class="emu-splash__titulo emu-splash__titulo--error">Trayecto<span class="emu-splash__bajada">Encuesta de movilidad</span></h1>
-<div class="alerta alerta--error" role="alert"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg><p>La actualización del cuestionario no se pudo verificar. Seguís con la versión 3, la que ya tenías.</p></div><div class="emu-acciones"><a class="btn btn--primario" href="app-consentimiento.html">Continuar</a></div>
+<div class="alerta alerta--error" role="alert"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg><p>La app no pudo arrancar. Cerrala y volvé a abrirla: lo guardado en el teléfono no se pierde.</p></div><div class="emu-acciones"><a class="btn btn--primario" href="app-consentimiento.html">Continuar</a></div><aside class="mq-nota" role="note"><strong>Ejemplo:</strong> el texto del error de arranque.</aside>
 </section>
 </div>
 </main>

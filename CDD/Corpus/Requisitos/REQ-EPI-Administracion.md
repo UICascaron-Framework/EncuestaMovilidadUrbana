@@ -1,6 +1,6 @@
 ---
 id: REQ-EPI-Administracion
-version: 1
+version: 2
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -22,6 +22,8 @@ La coordinación administra las localidades y los encuestadores, y valida y ve l
 
 - Dado un administrador con cuenta, cuando entra al panel de control, entonces puede dar de alta, cambiar y dar de baja localidades, administrar encuestadores y validar y ver ediciones.
 
+- (v2, LAZ-0022) Dos roles: el administrador es el único que entra al panel; sale «coordinación» (D3).
+
 ## 3. Trazas
 
 - Sube de: VIS §4.
@@ -33,3 +35,4 @@ La coordinación administra las localidades y los encuestadores, y valida y ve l
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v2 | LAZ-0022 (devolución 0004) | Dos roles: el administrador es el único que entra al panel. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |

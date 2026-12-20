@@ -1,6 +1,6 @@
 ---
 id: REQ-EPI-Datos-De-La-Persona
-version: 1
+version: 2
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -22,6 +22,8 @@ La persona encuestada da su teléfono, su nombre y su DNI sólo si quiere y con 
 
 - Dados los repetidos sembrados, cuando llegan al servidor, entonces se detecta el 100 %, sin falsas alarmas, y el número nunca está en el servidor (CE-5).
 
+- (v2, LAZ-0011) Entra el email y sale el DNI; cambia lo decidido el 9/12 (D14).
+
 ## 3. Trazas
 
 - Sube de: VIS §4.
@@ -33,3 +35,4 @@ La persona encuestada da su teléfono, su nombre y su DNI sólo si quiere y con 
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v2 | LAZ-0011 (devolución 0004) | Entra el email y sale el DNI. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |

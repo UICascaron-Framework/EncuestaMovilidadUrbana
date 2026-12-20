@@ -1,6 +1,6 @@
 ---
 id: REQ-CON-Definicion-Del-Cuestionario
-version: 1
+version: 2
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -22,6 +22,8 @@ El cuestionario es una definición JSON firmada, con identificador de edición, 
 
 - Dada una definición, cuando no cumple el esquema o su firma no verifica, entonces la app, el servidor y el panel la rechazan igual.
 
+- (v2, LAZ-0011) Pregunta por hábitos, no por un diario; 0+4 pasos: el año de nacimiento, el viaje habitual con calle y número, cómo viaja y el contacto opcional al final; lo que calcula el sistema no se pregunta (D13).
+
 ## 3. Trazas
 
 - Sube de: REQ-HIS-Actualizar-Cuestionario.
@@ -34,3 +36,4 @@ El cuestionario es una definición JSON firmada, con identificador de edición, 
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v2 | LAZ-0011 (devolución 0004) | Pregunta por hábitos, no por un diario. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |

@@ -1,6 +1,6 @@
 ---
 id: REQ-ENT-Respuesta
-version: 1
+version: 2
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -23,6 +23,8 @@ Una respuesta guarda la fecha de toma y la de llegada, el encuestador, la edici�
 - Dada una respuesta, cuando llega al servidor, entonces tiene la edición, la versión, la localidad con su provincia, la hora de toma y la de llegada.
 - Dada una respuesta, cuando se guarda, entonces no guarda el nombre obligatorio de la demo: el nombre es opcional y sigue REQ-REG-Datos-Personales.
 
+- (v2, LAZ-0010, LAZ-0011, LAZ-0013, LAZ-0009) Los estados son los de la tabla de P3 de la devolución (D9); guarda la hora de toma y la de llegada (D6); el email y no el DNI (D14); una clave única por encuesta (D10).
+
 ## 3. Trazas
 
 - Sube de: REQ-HIS-Tomar-Encuesta.
@@ -35,3 +37,4 @@ Una respuesta guarda la fecha de toma y la de llegada, el encuestador, la edici�
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v2 | LAZ-0010, LAZ-0011, LAZ-0013, LAZ-0009 (devolución 0004) | Los estados son los de la tabla de P3 de la devolución (D9). Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |
