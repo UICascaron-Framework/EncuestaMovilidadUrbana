@@ -4,10 +4,15 @@
 
 ## Índice
 
+- [2026-12-20](#2026-12-20)
 - [2026-12-19](#2026-12-19)
 - [2026-12-18](#2026-12-18)
 - [2026-12-11](#2026-12-11)
 - [2026-12-10](#2026-12-10)
+
+## 2026-12-20
+
+- devolución 0004 del PO · LAZ-0009 a LAZ-0022 · REQ-CON-Maqueta v4 (§2 con VIEW-09 app-ajustes y los cambios de vistas, §3 tema oscuro, §5 iteración 4 y camino P). Suben a v2: REQ-HIS-Actualizar-Cuestionario, REQ-EPI-Version-Conservada, REQ-REG-Periodo-Activo, REQ-REG-Reloj, REQ-EPI-Toma-Sin-Senal, REQ-ENT-Respuesta, REQ-CON-Envio-De-Respuestas, REQ-CON-Definicion-Del-Cuestionario, REQ-HIS-Tomar-Encuesta, REQ-HIS-Consentimiento, REQ-EPI-Datos-De-La-Persona, REQ-REG-Datos-Personales, REQ-REG-Repetidos-Por-Huella, REQ-CAT-Motivos, REQ-CAT-Medios, REQ-CAT-Frecuencias, REQ-REG-Rangos-De-La-Respuesta, REQ-REG-Requisito-Visible, REQ-HIS-Forzar-Sincronizacion, REQ-HIS-Envio-Automatico, REQ-EPI-Envio-Sin-Perdida, REQ-REG-Sesion-Sin-Senal, REQ-HIS-Primer-Ingreso, REQ-HIS-Encuestadores, REQ-EPI-Administracion, REQ-EPI-Seguimiento-Y-Publicacion, REQ-ENT-Corte; REQ-ENT-Encuestador a v3. Altas v1: REQ-ENT-Asignacion, REQ-HIS-Rechazar-Entregas, REQ-HIS-Procesar-Y-Reprocesar, REQ-EPI-Configuracion, REQ-HIS-Ajustes-Del-Usuario, REQ-HIS-Anular-Encuesta, REQ-HIS-Pregunta-Filtro.
 
 ## 2026-12-19
 

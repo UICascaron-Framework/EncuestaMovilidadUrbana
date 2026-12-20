@@ -1,6 +1,6 @@
 ---
 id: REQ-REG-Sesion-Sin-Senal
-version: 1
+version: 2
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -23,6 +23,8 @@ Sólo el ingreso pide señal. La sesión dura 180 días sin uso, como criterio d
 - Dada una sesión vencida sin señal, cuando el encuestador toma encuestas, entonces la app las guarda y las envía después del reingreso.
 - Dado un teléfono sin desbloqueo configurado, cuando el encuestador quiere encuestar, entonces la app se lo exige primero.
 
+- (v2, LAZ-0019, LAZ-0020) Al desbloquear vuelve a donde estaba (D17); no hay clave provisoria (D18).
+
 ## 3. Trazas
 
 - Sube de: REQ-HIS-Primer-Ingreso.
@@ -35,3 +37,4 @@ Sólo el ingreso pide señal. La sesión dura 180 días sin uso, como criterio d
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v2 | LAZ-0019, LAZ-0020 (devolución 0004) | Al desbloquear vuelve a donde estaba (D17). Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |

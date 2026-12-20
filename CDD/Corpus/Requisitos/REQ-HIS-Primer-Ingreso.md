@@ -1,6 +1,6 @@
 ---
 id: REQ-HIS-Primer-Ingreso
-version: 1
+version: 2
 epica: REQ-EPI-Toma-Sin-Senal
 gobierno: parcela
 tipo: referencia
@@ -24,6 +24,8 @@ Con señal, el encuestador ingresa con la clave provisoria, la cambia y configur
 - Dado un encuestador recién dado de alta, cuando ingresa por primera vez con señal, entonces la app le exige cambiar la contraseña y configurar el desbloqueo antes de encuestar.
 - Dado un ingreso exitoso, cuando termina, entonces el teléfono tiene el cuestionario vigente y las localidades para trabajar sin señal.
 
+- (v2, LAZ-0020) Alta con código de un solo uso, con QR y en texto, con vencimiento configurable, o con la cuenta del teléfono; el administrador habilita una o las dos (D18).
+
 ## 3. Trazas
 
 - Sube de: REQ-EPI-Toma-Sin-Senal.
@@ -35,3 +37,4 @@ Con señal, el encuestador ingresa con la clave provisoria, la cambia y configur
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v2 | LAZ-0020 (devolución 0004) | Alta con código de un solo uso, con QR y en texto, con vencimiento configurable, o con la . Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |

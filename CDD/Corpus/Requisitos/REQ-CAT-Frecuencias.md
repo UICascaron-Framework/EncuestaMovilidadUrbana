@@ -1,6 +1,6 @@
 ---
 id: REQ-CAT-Frecuencias
-version: 1
+version: 2
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -22,6 +22,8 @@ Con qué frecuencia usa esos medios: todos los días, algunos días por semana u
 
 - Dada una respuesta, cuando se guarda, entonces tiene una frecuencia del catálogo.
 
+- (v2, LAZ-0011) Se revisa contra el cuestionario por hábitos (D13).
+
 ## 3. Trazas
 
 - Sube de: REQ-HIS-Tomar-Encuesta.
@@ -34,3 +36,4 @@ Con qué frecuencia usa esos medios: todos los días, algunos días por semana u
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v2 | LAZ-0011 (devolución 0004) | Se revisa contra el cuestionario por hábitos (D13).. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |

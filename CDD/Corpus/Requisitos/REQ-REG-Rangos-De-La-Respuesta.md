@@ -1,6 +1,6 @@
 ---
 id: REQ-REG-Rangos-De-La-Respuesta
-version: 1
+version: 2
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -23,6 +23,8 @@ La edad va de 16 a 110; se elige al menos un medio y una frecuencia; la distanci
 - Dada una edad de 15 o de 111, cuando se avanza, entonces se rechaza; con 16 y con 110, se acepta.
 - Dada una distancia de 500,1 km o un tiempo de 0 o de 601 minutos, cuando se avanza, entonces se rechaza.
 
+- (v2, LAZ-0012) La edad no tiene tope; un dato real que una regla deja afuera lo confirma el encuestador y la encuesta llega «Observada: confirmado por el encuestador» (D11).
+
 ## 3. Trazas
 
 - Sube de: REQ-HIS-Tomar-Encuesta.
@@ -35,3 +37,4 @@ La edad va de 16 a 110; se elige al menos un medio y una frecuencia; la distanci
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v2 | LAZ-0012 (devolución 0004) | La edad no tiene tope. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |

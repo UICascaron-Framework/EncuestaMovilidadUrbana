@@ -1,6 +1,6 @@
 ---
 id: REQ-REG-Repetidos-Por-Huella
-version: 1
+version: 2
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -23,6 +23,8 @@ Para quien da el teléfono hay pregunta filtro y control de repetidos por la hue
 - Dados los repetidos sembrados, cuando llegan, entonces se detecta el 100 %, sin falsas alarmas (CE-5).
 - Dada una posible repetida, cuando se calcula un corte, entonces cuenta una vez.
 
+- (v2, LAZ-0011) Los repetidos se detectan por teléfono o email; llegan «Posible repetida» y cuál cuenta lo decide el administrador (D14, D9).
+
 ## 3. Trazas
 
 - Sube de: REQ-HIS-Consentimiento.
@@ -34,3 +36,4 @@ Para quien da el teléfono hay pregunta filtro y control de repetidos por la hue
 | Versión | Parcela | Cambio |
 |---|---|---|
 | v1 | siembra | Alta |
+| v2 | LAZ-0011 (devolución 0004) | Los repetidos se detectan por teléfono o email. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |
