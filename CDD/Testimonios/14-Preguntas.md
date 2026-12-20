@@ -35,3 +35,10 @@ El normalizado (`CDD/Intake.md`) pasa a la 1.5 en borrador con la devolución 00
 - **Pregunta.** El 20/12 a las 00:24 contestaste «sí, va tu propuesta» a la propuesta de Mi-Claudia. ¿Eso aprueba el consentimiento en dos partes y esos dos registros?
 - **Propuesta.** Sí: queda como decisión tuya (D8).
 - **Otra opción.** No o en parte: decís qué cambia.
+
+### P4 · Los nombres de los estados
+
+- **Cómo sería la jornada.** En la plaza, una señora dice que ya la encuestaron ayer: la encuesta queda «Ya había respondido». Otra, tomada sin señal el viernes, llega el lunes cuando el administrador ya procesó el corte: queda «Llegó después de procesar».
+- **Pregunta.** Los rótulos «Llegó después de procesar», «Ya había respondido», «Anulada por el encuestador», «Sincronización incompleta» y «Observada: confirmado por el encuestador» salen sólo de la tabla de P3 de la devolución 0004: ninguno de tus mensajes los dice. ¿Van así?
+- **Propuesta.** Adoptar la tabla de P3 tal cual.
+- **Otra opción.** Cambiar los rótulos que digas; el resto queda como está.
