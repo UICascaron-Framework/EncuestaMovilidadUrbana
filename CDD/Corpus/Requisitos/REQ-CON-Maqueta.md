@@ -2,7 +2,7 @@
 id: REQ-CON-Maqueta
 version: 4
 gobierno: humano           # la aprobación de la maqueta es K3
-aprobado: mesa Validacion-Maqueta/mesa-01 2026-12-19 versión: 3 sha256: d4a1f3e0a1f04f821e6e0e73925eb2e1f20574853fdf2ecc784a0054c89ccdad delegacion: CDD/Testimonios/13-Respuestas.md
+aprobado: mesa Validacion-Maqueta/mesa-02 2026-12-21 versión: 4 sha256: 56ff5f258e5e6a5bd85c893100f50c88783c9d7f68fce22af0487cac216b4f2c delegacion: CDD/Testimonios/13-Respuestas.md
 estilo: Estilo-Web         # alias del conocimiento de estilo (lock)
 rutas:
   - maqueta/**
@@ -20,9 +20,9 @@ rutas:
 
 ## 1. Alcance
 
-El objeto de esta maqueta son las ocho vistas de §2 y la entrada que las enlaza (`maqueta/index.html`):
+El objeto de esta maqueta son las nueve vistas de §2 y la entrada que las enlaza (`maqueta/index.html`):
 
-- seis vistas de la app, en el teléfono: VIEW-01 a VIEW-06;
+- siete vistas de la app, en el teléfono: VIEW-01 a VIEW-06 y VIEW-09;
 - dos vistas del panel de control, en el escritorio con reflujo a 360 px: VIEW-07 y VIEW-08.
 
 Cada vista entra con los estados de la tabla VIEW·estado de §2, y sólo con ellos.
@@ -33,11 +33,11 @@ Queda fuera de esta maqueta, cada punto con el registro del lazo que lo descarta
 |---|---|
 | La pantalla de ingreso al panel | LAZ-0001 |
 | Las pantallas de cuatro historias del panel | LAZ-0002 |
-| Una encuesta empezada cuando llega una versión nueva del cuestionario | LAZ-0004 |
+| Una encuesta empezada cuando llega una versión nueva del cuestionario | resuelto en la versión 4 por LAZ-0017 |
 | La confirmación de dar de baja, resetear e inhabilitar a un encuestador | LAZ-0005 |
-| El destino de «Ingresar» con clave válida y de «Desbloquear» | LAZ-0006 |
-| La clave provisoria que muestra el alta de un encuestador | LAZ-0007 |
-| Los criterios 1 y 2 de `REQ-HIS-Actualizar-Cuestionario`: la definición nueva sin reinstalar y el pedido de reinstalar | LAZ-0008 |
+| El destino de «Ingresar» con clave válida y de «Desbloquear» | resuelto en la versión 4 por LAZ-0019 |
+| La clave provisoria que muestra el alta de un encuestador | resuelto en la versión 4 por LAZ-0020 |
+| Los criterios 1 y 2 de `REQ-HIS-Actualizar-Cuestionario`: la definición nueva sin reinstalar y el pedido de reinstalar | resuelto en la versión 4 por LAZ-0021 |
 
 ## 2. Pantallas
 
@@ -45,8 +45,8 @@ Línea base: seis pantallas de la app (teléfono, convención móvil de UICascar
 
 | Pantalla | Archivo | Historia |
 |---|---|---|
-| VIEW-01 Inicio de la app (marca) | `maqueta/app-splash.html` | REQ-REG-Sesion-Sin-Senal, REQ-HIS-Actualizar-Cuestionario (sólo su criterio 3, «Actualización fallida»; los criterios 1 y 2 quedan fuera de esta maqueta por LAZ-0008) |
-| VIEW-02 Ingreso con usuario y clave, y desbloqueo | `maqueta/app-ingreso.html` | REQ-REG-Sesion-Sin-Senal, REQ-ENT-Encuestador (ADR-0003) |
+| VIEW-01 Inicio de la app (marca) | `maqueta/app-splash.html` | REQ-REG-Sesion-Sin-Senal, REQ-HIS-Actualizar-Cuestionario (la definición baja al sincronizar; sin estados de actualización, LAZ-0017) |
+| VIEW-02 Ingreso y desbloqueo: la clave propia, un código de alta o la cuenta del teléfono (D18) | `maqueta/app-ingreso.html` | REQ-REG-Sesion-Sin-Senal, REQ-ENT-Encuestador (ADR-0003) |
 | VIEW-03 Primer ingreso | `maqueta/app-primer-ingreso.html` | REQ-HIS-Primer-Ingreso |
 | VIEW-04 Consentimiento | `maqueta/app-consentimiento.html` | REQ-HIS-Consentimiento, REQ-REG-Datos-Personales, REQ-REG-Repetidos-Por-Huella |
 | VIEW-05 Tomar una encuesta | `maqueta/app-encuesta.html` | REQ-HIS-Tomar-Encuesta, REQ-REG-Requisito-Visible, REQ-REG-Rangos-De-La-Respuesta, REQ-HIS-Terminar-Con-Su-Version |
@@ -64,7 +64,7 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 | VIEW-01 | Sin sesión | `vacio` | Teléfono sin sesión: pide ingresar, que necesita señal |
 | VIEW-01 | Con sesión | `datos` | Sesión vigente: pide desbloquear con la seguridad del teléfono |
 | VIEW-01 | Error al arrancar | `error` | Error genérico de arranque, con texto de ejemplo |
-| VIEW-02 | Formulario | `vacio` | Usuario y clave contra el servidor; pregunta por la clave olvidada |
+| VIEW-02 | Formulario | `vacio` | Usuario y la clave que eligió la persona, «Tengo un código de alta» y «Entrar con la cuenta del teléfono»; quien olvidó la clave pide al administrador un código nuevo (LAZ-0018, LAZ-0020) |
 | VIEW-02 | Verificando | `cargando` | Esqueletos mientras el servidor verifica |
 | VIEW-02 | Desbloqueo | `datos` | Sesión vigente: huella o PIN |
 | VIEW-02 | Clave incorrecta | `error` | Usuario o clave no coinciden, o cuenta inhabilitada o dada de baja |
@@ -128,6 +128,8 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 - app-ajustes (VIEW-09, nueva): tema claro u oscuro y lo sugerido; lo fijo con el candado «lo definió el administrador» (LAZ-0014).
 - panel-seguimiento (VIEW-08): sólo los rótulos de la tabla de P3, con «Fecha dudosa, para revisar», «Rechazada por el administrador, con el motivo» y «Llegó después de procesar», y el filtro por encuestador (LAZ-0010, LAZ-0022).
 - panel-encuestadores (VIEW-07): sólo el alta y el reseteo con código (LAZ-0018, LAZ-0020).
+
+- Mesa 02 (2026-12-21): parches A y P del Dictamen de `Validacion-Maqueta/mesa-02/` (§3.1 a §3.3), con el antes y el después en su acta; el pie de versión va en las vistas con barra inferior; los tres botones de la pregunta filtro con el mismo peso; las filas de LAZ-0004, 0006, 0007 y 0008 de «Fuera de esta maqueta» dicen en qué registro de la versión 4 se resolvieron.
 
 **Deuda con destino a la maqueta del panel (LAZ-0002):** la plantilla de encuestadores, la encuesta con su período y su asignación, rechazar entregas, procesar y reprocesar, y la configuración (LAZ-0022, LAZ-0013, LAZ-0014).
 
@@ -239,6 +241,7 @@ cambió la maqueta, hace falta firma nueva; la guardia no lo mira y su verde no 
 | 3 | 2026-12-19 | mesa 01 (delegación) | C1c-02: la salida de «Desbloqueo» | — | Ninguno: pregunta al dueño del producto en LAZ-0006, con la evidencia de C1c-02 | — |
 | 3 | 2026-12-19 | mesa 01 (delegación) | Convención para los estados de error y de bloqueo (H32) | — | Ninguno. En un estado de error o de bloqueo que impide avanzar, toda acción no disponible se dibuja no disponible, con `aria-disabled` y aviso; esto deja sin efecto la forma mínima registrada para M-02 en la iteración 1 ("Siguiente" del error lleva al resumen). Esa forma cambiaba la regla de VIEW-05 «Fuera de regla» («no avanza y dice qué falta»), y un cambio de regla no es Camino A. La maqueta de `63e77a9` la dibuja activa: es la deuda de H32 | — |
 | 4 | 2026-12-20 | devolución 0004 del PO | Las decisiones de §3 y §5 de la devolución (D1 a D21) | B | Contrato versión 4 (§2, §3); la maqueta se construye después | LAZ-0009, LAZ-0010, LAZ-0011, LAZ-0012, LAZ-0013, LAZ-0014, LAZ-0015, LAZ-0016, LAZ-0017, LAZ-0018, LAZ-0019, LAZ-0020, LAZ-0021, LAZ-0022 |
+| 5 | 2026-12-21 | mesa 02 (delegación) | Hallazgos de C1, C2 y C3 sobre la versión 4, y H10 a H14 del juicio 04 | A y P | Parches del Dictamen de la mesa 02, §3.1 a §3.3 (A: texto, marcado y blancos táctiles; P: tiempo del viaje fuera del cuestionario, peso de los botones del filtro, pie de versión, VIEW-02 y la tabla de §1 alineadas con la D18) | — |
 
 Capturas de la iteración 1: `<COM>/Validacion-Maqueta/verificacion/`, la matriz a 360 y 1440 px de lo que vio la mesa.
 

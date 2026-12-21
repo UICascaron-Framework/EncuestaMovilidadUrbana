@@ -1,6 +1,6 @@
 ---
 id: ADR-0001
-version: 2
+version: 3
 gobierno: humano             # material: humano; aditiva y reversible: parcela
 estado: propuesto            # K2: lo aprueba el PO en lote en la primera Review
 rutas: []
@@ -43,7 +43,7 @@ Opción 1, propuesta por el conductor del Arranque (K2: dependencia y esquema). 
 - Cada pieza del inventario (§5) entra por la parcela del requisito que la recibe, y la parcela cita la ruta y el commit de origen.
 - Lo que el intake cambia se cambia en esa parcela, con la prueba que falla antes y pasa después.
 - `Session` y el `SessionId` de `Localidad` y `RespuestaDeEncuesta` no pasan: la demo guardaba los datos por sesión del dispositivo, y acá las localidades son de la coordinación y la sesión es del emisor de cuentas.
-- `infra/keycloak` **no pasa** (actualizado el 2026-12-18): el intake 1.4 saca Keycloak por la ronda 11, y el ingreso es con usuario y clave contra la API del servidor. La propia UICascaron lo sacó de su demo en la versión 0.2.0. Antes decía que pasaba con un realm propio de 180 días.
+- `infra/keycloak` **no pasa** (actualizado el 2026-12-18): el intake 1.4 saca Keycloak por la ronda 11, y el ingreso es contra la API del servidor, sin clave provisoria (D18, intake 1.5). La propia UICascaron lo sacó de su demo en la versión 0.2.0. Antes decía que pasaba con un realm propio de 180 días.
 - `semilla/` no pasa, aunque el plan la nombra como material (§5.3). Es un binario de la demo, firmado con su clave: el índice y el paquete los genera la compilación del ejemplo y los firma su par propio, y la v1 entra por la fila de las definiciones.
 - Dos cambios son propuestas K1 de la mesa, que confirma la parcela: `minutos` dice «por día» desde la v1; y el nombre sale de la definición y pasa, opcional y cifrado, al paso de consentimiento.
 - `DefinicionValidator` y el motor de definiciones son del framework, y se consumen como paquete.
