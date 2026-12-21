@@ -1,6 +1,6 @@
 ---
-cdd_version: 0.16.0         # primer «## X.Y.Z» del CHANGELOG de IA.CDD
-cdd_commit: 84b99c6        # git -C <FW> rev-parse --short HEAD
+cdd_version: 0.16.10        # primer «## X.Y.Z» del CHANGELOG de IA.CDD
+cdd_commit: 1093709        # git -C <FW> rev-parse --short HEAD
 producto: EMU              # prefijo de las parcelas
 complementario: ../EncuestaMovilidadUrbana.Documentacion   # relativa al principal; vacío = hermano <Producto>.Documentacion
 inputs: versionados        # versionados | custodiados (INPUTs del dueño; cdd.py arraigo U8/U9)
