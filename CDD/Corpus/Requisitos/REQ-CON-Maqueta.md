@@ -2,7 +2,7 @@
 id: REQ-CON-Maqueta
 version: 4
 gobierno: humano           # la aprobación de la maqueta es K3
-aprobado: mesa Validacion-Maqueta/mesa-01 2026-12-19 versión: 3 sha256: d4a1f3e0a1f04f821e6e0e73925eb2e1f20574853fdf2ecc784a0054c89ccdad delegacion: CDD/Testimonios/13-Respuestas.md
+aprobado: mesa Validacion-Maqueta/mesa-02 2026-12-21 versión: 4 sha256: 56ff5f258e5e6a5bd85c893100f50c88783c9d7f68fce22af0487cac216b4f2c delegacion: CDD/Testimonios/13-Respuestas.md
 estilo: Estilo-Web         # alias del conocimiento de estilo (lock)
 rutas:
   - maqueta/**
@@ -129,6 +129,8 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 - panel-seguimiento (VIEW-08): sólo los rótulos de la tabla de P3, con «Fecha dudosa, para revisar», «Rechazada por el administrador, con el motivo» y «Llegó después de procesar», y el filtro por encuestador (LAZ-0010, LAZ-0022).
 - panel-encuestadores (VIEW-07): sólo el alta y el reseteo con código (LAZ-0018, LAZ-0020).
 
+- Mesa 02 (2026-12-21): parches A y P del Dictamen de `Validacion-Maqueta/mesa-02/` (§3.1 a §3.3), con el antes y el después en su acta; el pie de versión va en las vistas con barra inferior; los tres botones de la pregunta filtro con el mismo peso; las filas de LAZ-0004, 0006, 0007 y 0008 de «Fuera de esta maqueta» dicen en qué registro de la versión 4 se resolvieron.
+
 **Deuda con destino a la maqueta del panel (LAZ-0002):** la plantilla de encuestadores, la encuesta con su período y su asignación, rechazar entregas, procesar y reprocesar, y la configuración (LAZ-0022, LAZ-0013, LAZ-0014).
 
 **Deuda del framework (va como diseño en la maqueta, no como falta):** el tema oscuro, el ingreso con la cuenta del teléfono, la configuración en dos capas y el componente de pie.
@@ -239,6 +241,7 @@ cambió la maqueta, hace falta firma nueva; la guardia no lo mira y su verde no 
 | 3 | 2026-12-19 | mesa 01 (delegación) | C1c-02: la salida de «Desbloqueo» | — | Ninguno: pregunta al dueño del producto en LAZ-0006, con la evidencia de C1c-02 | — |
 | 3 | 2026-12-19 | mesa 01 (delegación) | Convención para los estados de error y de bloqueo (H32) | — | Ninguno. En un estado de error o de bloqueo que impide avanzar, toda acción no disponible se dibuja no disponible, con `aria-disabled` y aviso; esto deja sin efecto la forma mínima registrada para M-02 en la iteración 1 ("Siguiente" del error lleva al resumen). Esa forma cambiaba la regla de VIEW-05 «Fuera de regla» («no avanza y dice qué falta»), y un cambio de regla no es Camino A. La maqueta de `63e77a9` la dibuja activa: es la deuda de H32 | — |
 | 4 | 2026-12-20 | devolución 0004 del PO | Las decisiones de §3 y §5 de la devolución (D1 a D21) | B | Contrato versión 4 (§2, §3); la maqueta se construye después | LAZ-0009, LAZ-0010, LAZ-0011, LAZ-0012, LAZ-0013, LAZ-0014, LAZ-0015, LAZ-0016, LAZ-0017, LAZ-0018, LAZ-0019, LAZ-0020, LAZ-0021, LAZ-0022 |
+| 5 | 2026-12-21 | mesa 02 (delegación) | Hallazgos de C1, C2 y C3 sobre la versión 4, y H10 a H14 del juicio 04 | A y P | Parches del Dictamen de la mesa 02, §3.1 a §3.3 (A: texto, marcado y blancos táctiles; P: tiempo del viaje fuera del cuestionario, peso de los botones del filtro, pie de versión, VIEW-02 y la tabla de §1 alineadas con la D18) | — |
 
 Capturas de la iteración 1: `<COM>/Validacion-Maqueta/verificacion/`, la matriz a 360 y 1440 px de lo que vio la mesa.
 

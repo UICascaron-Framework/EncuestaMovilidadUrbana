@@ -1,6 +1,6 @@
 ---
 id: REQ-REG-Datos-Personales
-version: 2
+version: 3
 gobierno: parcela
 tipo: referencia
 rutas: []
@@ -37,3 +37,4 @@ El teléfono, el nombre y el email de la persona son opcionales; el DNI no se pi
 |---|---|---|
 | v1 | siembra | Alta |
 | v2 | LAZ-0011 (devolución 0004) | Sin datos personales, la dirección se toma como «calle y altura» (D14).. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |
+| v3 | mesa 02 de la maqueta (Validacion-Maqueta/mesa-02/Dictamen.md §3.4) | Sale el DNI y entra el email opcional en el enunciado (propagación de la D14). |

@@ -1,6 +1,6 @@
 ---
 id: REQ-HIS-Primer-Ingreso
-version: 2
+version: 3
 epica: REQ-EPI-Toma-Sin-Senal
 gobierno: parcela
 tipo: referencia
@@ -38,3 +38,4 @@ Con señal, el encuestador entra la primera vez con el código de alta de un sol
 |---|---|---|
 | v1 | siembra | Alta |
 | v2 | LAZ-0020 (devolución 0004) | Alta con código de un solo uso, con QR y en texto, con vencimiento configurable, o con la cuenta del teléfono. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |
+| v3 | mesa 02 de la maqueta (Validacion-Maqueta/mesa-02/Dictamen.md §3.4) | El enunciado y los criterios dejan «usuario y clave» y la clave provisoria: el alta es sin clave provisoria, con código de un solo uso o con la cuenta del teléfono (propagación de la D18, ronda 14). |

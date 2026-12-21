@@ -1,6 +1,6 @@
 ---
 id: ADR-0001
-version: 2
+version: 3
 gobierno: humano             # material: humano; aditiva y reversible: parcela
 estado: propuesto            # K2: lo aprueba el PO en lote en la primera Review
 rutas: []

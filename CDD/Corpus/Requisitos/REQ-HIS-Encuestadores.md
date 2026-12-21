@@ -1,6 +1,6 @@
 ---
 id: REQ-HIS-Encuestadores
-version: 2
+version: 3
 epica: REQ-EPI-Administracion
 gobierno: parcela
 tipo: referencia
@@ -39,3 +39,4 @@ Un administrador da de alta encuestadores, resetea su cuenta, los da de baja y l
 |---|---|---|
 | v1 | siembra | Alta |
 | v2 | LAZ-0018, LAZ-0020, LAZ-0022 (devolución 0004) | El reseteo genera un código nuevo. Fuente: devolución 0004 del PO (UICascaron.Documentacion, Mis-Devoluciones/0004-Informe-Respuesta-Encuesta-Planteo-Idea) y los mandatos PROMPTs/00-Fase-Previa/01-Relevamiento/OUTPUTs/mandato-historia-encuesta-2026-12-19.md y mandato-preguntas-maqueta-2026-12-20.md del mismo repositorio. |
+| v3 | mesa 02 de la maqueta (Validacion-Maqueta/mesa-02/Dictamen.md §3.4) | El enunciado y los criterios dejan la clave provisoria: alta y reseteo con código de un solo uso (propagación de la D18, ronda 14). |
