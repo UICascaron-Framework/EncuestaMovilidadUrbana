@@ -16,7 +16,7 @@ rutas: []
 
 ## 1. Enunciado
 
-El teléfono, el nombre y el DNI de la persona son opcionales y el correo no se pide. Sin consentimiento no se guarda ninguno. En el teléfono van cifrados con la criptografía de .NET y la clave en el Keystore; en el servidor, el teléfono y el DNI sólo como huella con clave y el nombre cifrado. Ninguno aparece en paneles ni resultados.
+El teléfono, el nombre y el email de la persona son opcionales; el DNI no se pide (D14). Sin consentimiento no se guarda ninguno. En el teléfono van cifrados con la criptografía de .NET y la clave en el Keystore; en el servidor, el teléfono y el DNI sólo como huella con clave y el nombre cifrado. Ninguno aparece en paneles ni resultados.
 
 ## 2. Criterios
 

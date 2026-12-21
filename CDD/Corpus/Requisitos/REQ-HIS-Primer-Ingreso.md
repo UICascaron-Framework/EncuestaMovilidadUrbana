@@ -17,11 +17,11 @@ rutas: []
 
 ## 1. Enunciado
 
-Con señal, el encuestador ingresa con la clave provisoria, la cambia y configura el desbloqueo con huella o PIN; la app baja el cuestionario vigente y las localidades.
+Con señal, el encuestador entra la primera vez con el código de alta de un solo uso, y elige su clave, o con la cuenta del teléfono; configura el desbloqueo con huella o PIN, y la app baja el cuestionario vigente y las localidades.
 
 ## 2. Criterios
 
-- Dado un encuestador recién dado de alta, cuando ingresa por primera vez con señal, entonces la app le exige cambiar la contraseña y configurar el desbloqueo antes de encuestar.
+- Dado un encuestador recién dado de alta, cuando ingresa por primera vez con señal, entonces la app le pide el código de alta o la cuenta del teléfono, según lo que habilitó el administrador; con el código, elige su clave; y configura el desbloqueo antes de encuestar.
 - Dado un ingreso exitoso, cuando termina, entonces el teléfono tiene el cuestionario vigente y las localidades para trabajar sin señal.
 
 - (v2, LAZ-0020) Alta con código de un solo uso, con QR y en texto, con vencimiento configurable, o con la cuenta del teléfono; el administrador habilita una o las dos (D18).

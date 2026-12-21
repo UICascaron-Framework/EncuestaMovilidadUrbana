@@ -1,6 +1,6 @@
 ---
 id: ADR-0003
-version: 2
+version: 3
 gobierno: humano             # material: humano; aditiva y reversible: parcela
 estado: aceptado
 rutas: []
@@ -32,7 +32,7 @@ K3 del PO, con la firma del intake 1.2 del 2026-12-09.
 | Panel de control | .NET 10 con Blazor, con cuenta | intake §8 |
 | Panel público | .NET 10 con Blazor, estático y sin sesión | intake §8 |
 | Servidor y base | .NET 10 con SQLite | intake §8 |
-| Ingreso y desbloqueo | Usuario y clave contra la API del servidor (pieza B de la ADR-0002 de UICascaron), con renovación de 180 días sin uso como criterio de la demo; desbloqueo obligatorio con la seguridad del teléfono (pieza A); OIDC con un emisor externo, sólo teórico. Versión 2: antes decía Keycloak, que salió por la ronda 11 | intake §4, §8 |
+| Ingreso y desbloqueo | Alta sin clave provisoria (D18, K3 del dueño del producto, ronda 14): «Código de alta de un solo uso, con QR y en texto, y vencimiento configurable; o la cuenta del teléfono; el administrador habilita una o las dos; el reseteo genera un código nuevo; se ven y revocan equipos». Ingreso contra la API del servidor (pieza B de la ADR-0002 de UICascaron), con renovación de 180 días sin uso como criterio de la demo; desbloqueo obligatorio con la seguridad del teléfono (pieza A); OIDC con un emisor externo, sólo teórico. Versión 2: antes decía Keycloak, que salió por la ronda 11. Versión 3: antes decía usuario y clave; la D18 saca la clave provisoria | intake §4, §4.1 (D18), §8 |
 | Despliegue | Docker, en un host sin KVM, detrás de un túnel, con una sola dirección con rutas | intake §4, §8 |
 | Cifrado local | La criptografía de .NET, con la clave en el Keystore, sólo para los datos personales | intake §8 |
 | Costo | Sin gasto mensual nuevo; túneles existentes | intake §8 |

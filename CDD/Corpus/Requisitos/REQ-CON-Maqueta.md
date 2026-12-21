@@ -20,9 +20,9 @@ rutas:
 
 ## 1. Alcance
 
-El objeto de esta maqueta son las ocho vistas de §2 y la entrada que las enlaza (`maqueta/index.html`):
+El objeto de esta maqueta son las nueve vistas de §2 y la entrada que las enlaza (`maqueta/index.html`):
 
-- seis vistas de la app, en el teléfono: VIEW-01 a VIEW-06;
+- siete vistas de la app, en el teléfono: VIEW-01 a VIEW-06 y VIEW-09;
 - dos vistas del panel de control, en el escritorio con reflujo a 360 px: VIEW-07 y VIEW-08.
 
 Cada vista entra con los estados de la tabla VIEW·estado de §2, y sólo con ellos.
@@ -33,11 +33,11 @@ Queda fuera de esta maqueta, cada punto con el registro del lazo que lo descarta
 |---|---|
 | La pantalla de ingreso al panel | LAZ-0001 |
 | Las pantallas de cuatro historias del panel | LAZ-0002 |
-| Una encuesta empezada cuando llega una versión nueva del cuestionario | LAZ-0004 |
+| Una encuesta empezada cuando llega una versión nueva del cuestionario | resuelto en la versión 4 por LAZ-0017 |
 | La confirmación de dar de baja, resetear e inhabilitar a un encuestador | LAZ-0005 |
-| El destino de «Ingresar» con clave válida y de «Desbloquear» | LAZ-0006 |
-| La clave provisoria que muestra el alta de un encuestador | LAZ-0007 |
-| Los criterios 1 y 2 de `REQ-HIS-Actualizar-Cuestionario`: la definición nueva sin reinstalar y el pedido de reinstalar | LAZ-0008 |
+| El destino de «Ingresar» con clave válida y de «Desbloquear» | resuelto en la versión 4 por LAZ-0019 |
+| La clave provisoria que muestra el alta de un encuestador | resuelto en la versión 4 por LAZ-0020 |
+| Los criterios 1 y 2 de `REQ-HIS-Actualizar-Cuestionario`: la definición nueva sin reinstalar y el pedido de reinstalar | resuelto en la versión 4 por LAZ-0021 |
 
 ## 2. Pantallas
 
@@ -45,8 +45,8 @@ Línea base: seis pantallas de la app (teléfono, convención móvil de UICascar
 
 | Pantalla | Archivo | Historia |
 |---|---|---|
-| VIEW-01 Inicio de la app (marca) | `maqueta/app-splash.html` | REQ-REG-Sesion-Sin-Senal, REQ-HIS-Actualizar-Cuestionario (sólo su criterio 3, «Actualización fallida»; los criterios 1 y 2 quedan fuera de esta maqueta por LAZ-0008) |
-| VIEW-02 Ingreso con usuario y clave, y desbloqueo | `maqueta/app-ingreso.html` | REQ-REG-Sesion-Sin-Senal, REQ-ENT-Encuestador (ADR-0003) |
+| VIEW-01 Inicio de la app (marca) | `maqueta/app-splash.html` | REQ-REG-Sesion-Sin-Senal, REQ-HIS-Actualizar-Cuestionario (la definición baja al sincronizar; sin estados de actualización, LAZ-0017) |
+| VIEW-02 Ingreso y desbloqueo: la clave propia, un código de alta o la cuenta del teléfono (D18) | `maqueta/app-ingreso.html` | REQ-REG-Sesion-Sin-Senal, REQ-ENT-Encuestador (ADR-0003) |
 | VIEW-03 Primer ingreso | `maqueta/app-primer-ingreso.html` | REQ-HIS-Primer-Ingreso |
 | VIEW-04 Consentimiento | `maqueta/app-consentimiento.html` | REQ-HIS-Consentimiento, REQ-REG-Datos-Personales, REQ-REG-Repetidos-Por-Huella |
 | VIEW-05 Tomar una encuesta | `maqueta/app-encuesta.html` | REQ-HIS-Tomar-Encuesta, REQ-REG-Requisito-Visible, REQ-REG-Rangos-De-La-Respuesta, REQ-HIS-Terminar-Con-Su-Version |
@@ -64,7 +64,7 @@ los valores de data-estados de la vista; cada uno tiene su section.mq-estado. --
 | VIEW-01 | Sin sesión | `vacio` | Teléfono sin sesión: pide ingresar, que necesita señal |
 | VIEW-01 | Con sesión | `datos` | Sesión vigente: pide desbloquear con la seguridad del teléfono |
 | VIEW-01 | Error al arrancar | `error` | Error genérico de arranque, con texto de ejemplo |
-| VIEW-02 | Formulario | `vacio` | Usuario y clave contra el servidor; pregunta por la clave olvidada |
+| VIEW-02 | Formulario | `vacio` | Usuario y la clave que eligió la persona, «Tengo un código de alta» y «Entrar con la cuenta del teléfono»; quien olvidó la clave pide al administrador un código nuevo (LAZ-0018, LAZ-0020) |
 | VIEW-02 | Verificando | `cargando` | Esqueletos mientras el servidor verifica |
 | VIEW-02 | Desbloqueo | `datos` | Sesión vigente: huella o PIN |
 | VIEW-02 | Clave incorrecta | `error` | Usuario o clave no coinciden, o cuenta inhabilitada o dada de baja |
